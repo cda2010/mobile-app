@@ -1,0 +1,39 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button type="button" class="back" routerLink="/parrainage" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'J’ai un code' | t }}</h1>
+      <p>{{ 'Entrez le code de votre parrain' | t }}</p>
+    </header>
+
+    <div class="body">
+      @if (applied()) {
+        <div class="done">
+          <ion-icon name="checkmark-circle" />
+          <strong>{{ 'Code déjà appliqué' | t }}</strong>
+          <small>{{ applied() }}</small>
+        </div>
+      } @else {
+        <label class="field">
+          <span>{{ 'Code parrain' | t }}</span>
+          <ion-input
+            [ngModel]="code()"
+            (ngModelChange)="code.set(($event ?? '').toString().toUpperCase())"
+            [placeholder]="'Ex. AMINATA25' | t"
+            autocapitalize="characters"
+          />
+        </label>
+        <button
+          type="button"
+          class="cta"
+          [disabled]="!code().trim()"
+          (click)="apply()"
+        >
+          {{ 'Appliquer' | t }}
+        </button>
+      }
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,58 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Espace marchand' | t }}</h1>
+      <p>{{ store.profile().name }}</p>
+      <div class="balance">{{ fcfa(store.profile().todayTotal) }}</div>
+      <div class="sub">{{ 'marchand.today' | t }} · {{ countLabel() }}</div>
+    </header>
+
+    <div class="body">
+      <div class="qr-box">
+        <div class="qr-placeholder">
+          <ion-icon name="qr-code-outline" />
+          <strong>{{ store.profile().tillCode }}</strong>
+          <small>{{ 'Scannez ou saisissez ce code pour payer.' | t }}</small>
+        </div>
+      </div>
+
+      <button type="button" class="share" (click)="share()">
+        <ion-icon name="share-outline" />
+        {{ 'Partager le code' | t }}
+      </button>
+
+      <div class="actions">
+        <a class="act" routerLink="/marchand-history">
+          <span class="ai"><ion-icon name="time-outline" /></span>
+          <span>{{ 'Historique' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Encaissements reçus' | t }}</div>
+      @if (store.todayPayments().length === 0) {
+        <p class="empty">{{ 'Aucun encaissement.' | t }}</p>
+      } @else {
+        <div class="list">
+          @for (p of store.todayPayments(); track p.id) {
+            <div class="row">
+              <div>
+                <strong>{{ p.payer }}</strong>
+                <small>{{ timeLabel(p.at) }}</small>
+              </div>
+              <span class="amt">+ {{ fcfa(p.amount) }}</span>
+            </div>
+          }
+        </div>
+        <a class="more" routerLink="/marchand-history">{{ 'Voir l’historique' | t }}</a>
+      }
+    </div>
+  </div>
+</ion-content>

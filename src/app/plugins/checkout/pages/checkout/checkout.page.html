@@ -1,0 +1,81 @@
+<ion-content [fullscreen]="true">
+  @if (session(); as s) {
+    <header class="cm-gradient head">
+      <button type="button" class="back" (click)="cancel()" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Confirmez le paiement' | t }}</h1>
+      <p>{{ 'Vérifiez le récapitulatif, puis validez avec votre code secret.' | t }}</p>
+      <div class="total-pill">
+        <div>
+          <div class="kicker">{{ 'Total débité' | t }}</div>
+          <div class="total">{{ fcfa(total()) }}</div>
+        </div>
+        <div class="from">{{ 'Depuis' | t }} {{ s.accountLabel | t }}</div>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="party">
+        <span class="pi"><ion-icon [name]="s.partyIcon || 'card-outline'" /></span>
+        <div class="pt">
+          <div class="pk">{{ (s.partyLabel || 'Bénéficiaire') | t }}</div>
+          <strong>{{ (s.partyName || s.title) | t }}</strong>
+          @if (s.partySub || s.subtitle) {
+            <small>{{ (s.partySub || s.subtitle || '') | t }}</small>
+          }
+        </div>
+      </div>
+
+      <div class="rows">
+        @for (r of s.rows || []; track r.k) {
+          <div class="row">
+            <span class="k">{{ r.k | t }}</span>
+            <span class="v">{{ r.v | t }}</span>
+          </div>
+        }
+        @if (s.fee) {
+          <div class="row">
+            <span class="k">{{ 'Frais' | t }}</span>
+            <span class="v">{{ fcfa(s.fee) }}</span>
+          </div>
+        }
+        <div class="row total-row">
+          <span class="k strong">{{ 'Total débité' | t }}</span>
+          <span class="v accent">{{ fcfa(total()) }}</span>
+        </div>
+      </div>
+
+      <div class="note">
+        <ion-icon name="shield-checkmark-outline" />
+        <span>{{ 'Transaction sécurisée' | t }}</span>
+      </div>
+
+      <div class="pin-sec">
+        <div class="pin-label">{{ 'Saisissez votre code secret' | t }}</div>
+        <div class="dots">
+          @for (_ of [0, 1, 2, 3]; track _; let i = $index) {
+            <span class="dot" [class.on]="pinLen() > i"></span>
+          }
+        </div>
+        <button type="button" class="bio" (click)="onBiometric()" [disabled]="busy()">
+          <ion-icon name="finger-print-outline" />
+          {{ 'Valider par Face ID' | t }}
+        </button>
+      </div>
+
+      <div class="numpad">
+        @for (k of keys; track $index) {
+          <button
+            type="button"
+            class="key"
+            [disabled]="!k || busy()"
+            (click)="onPinKey(k)"
+          >
+            {{ k }}
+          </button>
+        }
+      </div>
+    </div>
+  }
+</ion-content>

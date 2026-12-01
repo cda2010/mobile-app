@@ -1,0 +1,57 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Frais scolaires' | t }}</h1>
+      <p>{{ 'Sélectionnez un établissement ou reprenez un paiement récent.' | t }}</p>
+    </header>
+
+    <div class="body">
+      <a class="cta-top" routerLink="/scolarite-pay">
+        <ion-icon name="card-outline" />
+        {{ 'Payer les frais' | t }}
+      </a>
+
+      <div class="label">{{ 'scolarite.pickSchool' | t }}</div>
+      <div class="list">
+        @for (s of store.schools(); track s.id) {
+          <button type="button" class="card" (click)="pickSchool(s.id)">
+            <span class="ico"><ion-icon name="school-outline" /></span>
+            <div class="titles">
+              <strong>{{ s.name }}</strong>
+              <small>{{ s.city }}</small>
+            </div>
+            <ion-icon name="chevron-forward" class="chev" />
+          </button>
+        }
+      </div>
+
+      <div class="label recent">{{ 'scolarite.recent' | t }}</div>
+      @if (store.recent().length === 0) {
+        <p class="empty">{{ 'Aucun paiement récent.' | t }}</p>
+      } @else {
+        <div class="list">
+          @for (p of store.recent(); track p.id) {
+            <button type="button" class="card recent-row" (click)="repeat(p)">
+              <div class="titles">
+                <strong>{{ p.studentName }}</strong>
+                <small>{{ p.schoolName }} · {{ p.term | t }}</small>
+              </div>
+              <div class="meta">
+                <span class="amt">{{ fcfa(p.amount) }}</span>
+                <small>{{ timeLabel(p.at) }}</small>
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

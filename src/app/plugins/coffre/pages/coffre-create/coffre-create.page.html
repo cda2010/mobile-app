@@ -1,0 +1,43 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button type="button" class="back" routerLink="/coffre" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Créer un coffre' | t }}</h1>
+      <p>{{ 'Mettez de côté pour un objectif.' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Nom du coffre' | t }}</div>
+      <div class="field">
+        <ion-icon name="lock-closed-outline" />
+        <ion-input
+          [ngModel]="name()"
+          (ngModelChange)="name.set($event ?? '')"
+          [placeholder]="'ex. Vacances' | t"
+        />
+      </div>
+
+      <div class="label">{{ 'Objectif' | t }}</div>
+      <div class="chips">
+        @for (g of goals; track g) {
+          <button type="button" class="chip" [class.on]="goal() === g" (click)="goal.set(g)">
+            {{ goalLabel(g) | t }}
+          </button>
+        }
+      </div>
+
+      <div class="label">{{ 'Montant cible' | t }}</div>
+      <cm-amount-slide
+        [amounts]="targets"
+        [selected]="target()"
+        (select)="target.set($event)"
+      />
+
+      <button type="button" class="cta" [disabled]="!canSubmit()" (click)="submit()">
+        {{ 'Créer' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,31 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button
+        type="button"
+        class="back"
+        routerLink="/insurance"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Documents' | t }}</h1>
+      <p>{{ 'Attestations et conditions générales.' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="cm-card group">
+        @for (d of docs; track d.label; let last = $last) {
+          <button type="button" class="row" [class.last]="last" (click)="send(d.label)">
+            <span class="icon"><ion-icon [name]="d.icon" /></span>
+            <span class="txt">
+              <strong>{{ d.label | t }}</strong>
+              <small>{{ d.sub | t }}</small>
+            </span>
+            <span class="val">PDF</span>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</ion-content>

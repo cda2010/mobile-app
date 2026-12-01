@@ -1,0 +1,65 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Mes cartes' | t }}</h1>
+      <p>{{ 'Gérez vos cartes physiques et virtuelles.' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="card" />
+          <span>{{ countLabel() }}</span>
+        </div>
+        <div class="badge soft">
+          <span>{{ store.activeCount() }} actives</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Mes cartes' | t }}</div>
+
+      @if (store.list().length === 0) {
+        <div class="empty">
+          <ion-icon name="card-outline" />
+          <strong>{{ 'Aucune carte enregistrée.' | t }}</strong>
+        </div>
+      } @else {
+        <div class="list">
+          @for (c of store.list(); track c.id) {
+            <button type="button" class="card" (click)="open(c.id)">
+              <div class="top">
+                <span class="ico"><ion-icon name="card-outline" /></span>
+                <div class="titles">
+                  <strong>{{ c.label | t }}</strong>
+                  <small>{{ masked(c) }} · {{ c.network }}</small>
+                </div>
+                <span
+                  class="pill"
+                  [class.ok]="c.status === 'ACTIVE'"
+                  [class.frozen]="c.status === 'FROZEN'"
+                  [class.expired]="c.status === 'EXPIRED'"
+                >
+                  {{ statusLabel(c) | t }}
+                </span>
+              </div>
+              <div class="meta">
+                {{ 'Type' | t }} · {{ typeLabel(c) | t }}
+              </div>
+              <div class="foot">
+                <span>{{ c.network }}</span>
+                <ion-icon name="chevron-forward" />
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

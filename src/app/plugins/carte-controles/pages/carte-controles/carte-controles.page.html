@@ -1,0 +1,89 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Contrôles carte' | t }}</h1>
+      <p>{{ 'Autorisez ou bloquez les usages de votre carte.' | t }}</p>
+      <div class="pan">{{ store.maskedPan() }}</div>
+      <div class="status-row">
+        <span class="pill" [class.frozen]="store.state().frozen">
+          <ion-icon [name]="store.state().frozen ? 'snow-outline' : 'checkmark-circle'" />
+          {{ (store.state().frozen ? 'carte.frozen' : 'carte.active') | t }}
+        </span>
+        <span class="limit">
+          {{ 'Plafond journalier' | t }} · {{ fcfa(store.state().dailyLimit) }}
+        </span>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="freeze-card" [class.on]="store.state().frozen">
+        <div class="freeze-text">
+          <strong>{{ 'Geler la carte' | t }}</strong>
+          <small>{{ 'carte.freezeHint' | t }}</small>
+        </div>
+        <ion-toggle
+          [checked]="store.state().frozen"
+          (ionChange)="store.setFrozen($event.detail.checked)"
+        />
+      </div>
+
+      @if (store.state().frozen) {
+        <p class="warn">{{ 'Carte gelée — aucun paiement autorisé.' | t }}</p>
+      }
+
+      <div class="label">{{ 'Paramètres d’utilisation' | t }}</div>
+      <div class="toggles">
+        <div class="toggle-row" [class.off]="store.state().frozen">
+          <div>
+            <strong>{{ 'carte.ecom' | t }}</strong>
+            <small>{{ 'Achats e-commerce et abonnements' | t }}</small>
+          </div>
+          <ion-toggle
+            [checked]="store.state().ecommerceEnabled"
+            [disabled]="store.state().frozen"
+            (ionChange)="store.setEcommerce($event.detail.checked)"
+          />
+        </div>
+        <div class="toggle-row" [class.off]="store.state().frozen">
+          <div>
+            <strong>{{ 'carte.abroad' | t }}</strong>
+            <small>{{ 'Transactions hors zone UEMOA' | t }}</small>
+          </div>
+          <ion-toggle
+            [checked]="store.state().abroadEnabled"
+            [disabled]="store.state().frozen"
+            (ionChange)="store.setAbroad($event.detail.checked)"
+          />
+        </div>
+        <div class="toggle-row" [class.off]="store.state().frozen">
+          <div>
+            <strong>{{ 'carte.contactless' | t }}</strong>
+            <small>{{ 'Paiements sans contact NFC' | t }}</small>
+          </div>
+          <ion-toggle
+            [checked]="store.state().contactlessEnabled"
+            [disabled]="store.state().frozen"
+            (ionChange)="store.setContactless($event.detail.checked)"
+          />
+        </div>
+      </div>
+
+      <div class="label">{{ 'Plafonds et limites' | t }}</div>
+      <a class="cta" routerLink="/carte-controles-limits">
+        <span>
+          <ion-icon name="speedometer-outline" />
+          {{ 'Modifier le plafond' | t }}
+        </span>
+        <ion-icon name="chevron-forward" />
+      </a>
+    </div>
+  </div>
+</ion-content>

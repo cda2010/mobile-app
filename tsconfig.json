@@ -1,0 +1,39 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "baseUrl": "./",
+    "outDir": "./dist/out-tsc",
+    "forceConsistentCasingInFileNames": true,
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "sourceMap": true,
+    "declaration": false,
+    "experimentalDecorators": true,
+    "moduleResolution": "bundler",
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "ES2022",
+    "lib": ["ES2022", "dom"],
+    "useDefineForClassFields": false,
+    "paths": {
+      "@core/*": ["src/app/core/*"],
+      "@shared/*": ["src/app/shared/*"],
+      "@shell/*": ["src/app/shell/*"],
+      "@plugins/*": ["src/app/plugins/*"],
+      "@journey/*": ["src/app/journey/*"],
+      "@coris/plugin-sdk": ["libs/plugin-sdk/src/index.ts"],
+      "@coris/payment2-sdk": ["libs/payment2-sdk/src/index.ts"],
+      "@coris/mobile-ui": ["libs/mobile-ui/src/index.ts"],
+      "@payment2/gateway-core": ["../payment-2/packages/gateway-core/src/index.ts"]
+    }
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true
+  }
+}

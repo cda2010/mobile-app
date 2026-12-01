@@ -1,0 +1,63 @@
+<ion-content [fullscreen]="true">
+  @if (statement(); as s) {
+    <div class="page">
+      <header class="cm-gradient pattern head">
+        <button type="button" class="back" routerLink="/releves" [attr.aria-label]="'Retour' | t">
+          <ion-icon name="arrow-back" />
+        </button>
+        <h1>{{ s.periodLabel }}</h1>
+        <p>{{ 'Relevés bancaires' | t }}</p>
+        <div class="balance">{{ fcfa(s.closing) }}</div>
+        <div class="sub">{{ 'Solde final' | t }}</div>
+      </header>
+
+      <div class="body">
+        <div class="sheet">
+          <div class="kv">
+            <span>{{ 'Solde initial' | t }}</span>
+            <strong>{{ fcfa(s.opening) }}</strong>
+          </div>
+          <div class="kv">
+            <span>{{ 'Solde final' | t }}</span>
+            <strong>{{ fcfa(s.closing) }}</strong>
+          </div>
+          <div class="kv last">
+            <span>{{ 'Variation' | t }}</span>
+            <strong [class.pos]="s.closing >= s.opening" [class.neg]="s.closing < s.opening">
+              {{ formatPts(s.closing - s.opening) }}
+            </strong>
+          </div>
+        </div>
+
+        <button type="button" class="cta" (click)="downloadPdf()">
+          <ion-icon name="download-outline" />
+          {{ 'Télécharger le PDF' | t }}
+        </button>
+
+        <div class="label hist">{{ 'Mouvements' | t }}</div>
+        @if (lines().length === 0) {
+          <p class="empty-hist">{{ 'Aucun mouvement sur cette période.' | t }}</p>
+        } @else {
+          <div class="hist-list">
+            @for (l of lines(); track l.id) {
+              <div class="hist-row">
+                <div>
+                  <strong>{{ l.label }}</strong>
+                  <small>{{ timeLabel(l.at) }}</small>
+                </div>
+                <span class="amt" [class.pos]="l.amount > 0" [class.neg]="l.amount < 0">
+                  {{ formatPts(l.amount) }}
+                </span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="empty-wrap">
+      <p>{{ 'Aucun relevé disponible.' | t }}</p>
+      <a routerLink="/releves">{{ 'E-relevés' | t }}</a>
+    </div>
+  }
+</ion-content>

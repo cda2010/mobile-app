@@ -1,0 +1,103 @@
+.head { padding: calc(2.8rem + env(safe-area-inset-top)) 1.25rem 1.35rem; }
+.back {
+  width: 40px; height: 40px; border-radius: 50%; border: 0;
+  background: rgba(255,255,255,0.16); color: #fff; display: grid; place-items: center; font-size: 1.2rem;
+}
+h1 {
+  margin: 0.85rem 0 0.25rem; font-size: 1.55rem; font-weight: 800;
+  letter-spacing: -0.03em; color: #fff;
+}
+.head > p {
+  margin: 0 0 0.9rem; font-size: 0.78rem; font-weight: 500; line-height: 1.45;
+  color: rgba(255,255,255,0.72);
+}
+.source {
+  width: 100%; display: flex; align-items: center; gap: 0.7rem; padding: 0.8rem;
+  border: 0; border-radius: 14px; background: rgba(255,255,255,0.12); color: #fff; text-align: left;
+}
+.source .accent { color: var(--cm-accent); font-size: 1.3rem; }
+.source .st { flex: 1; min-width: 0; }
+.source small {
+  display: block; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em;
+  text-transform: uppercase; color: rgba(255,255,255,0.66);
+}
+.source strong { display: block; margin-top: 0.15rem; font-size: 1.05rem; font-weight: 800; }
+.limit {
+  height: 5px; border-radius: 3px; background: rgba(255,255,255,0.2);
+  overflow: hidden; margin-top: 0.9rem;
+}
+.limit > div { height: 100%; background: var(--cm-accent); }
+.limit-line {
+  margin-top: 0.45rem; font-size: 0.7rem; font-weight: 600; color: rgba(255,255,255,0.76);
+}
+.body { padding: 1.25rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom)); }
+.scan {
+  margin-top: 0.5rem; border-radius: 22px; aspect-ratio: 1; background: var(--cm-ink);
+  position: relative; display: grid; place-items: center; overflow: hidden;
+}
+.frame {
+  position: absolute; width: 64%; aspect-ratio: 1; border-radius: 18px;
+  border: 2px solid rgba(255,255,255,0.24);
+}
+.line {
+  position: absolute; width: 64%; height: 2px; background: var(--cm-accent);
+}
+.scan span {
+  position: absolute; bottom: 1rem; font-size: 0.78rem; font-weight: 600;
+  color: rgba(255,255,255,0.7);
+}
+.primary {
+  margin-top: 1.25rem; width: 100%; height: 56px; border: 0; border-radius: 16px;
+  background: var(--cm-blue); color: var(--cm-on-blue); font-size: 1rem; font-weight: 800;
+  display: flex; align-items: center; justify-content: center; gap: 0.45rem;
+}
+.link {
+  width: 100%; height: 50px; border: 0; background: transparent;
+  color: var(--cm-link); font-weight: 700; font-size: 0.9rem;
+}
+.qr-card {
+  margin-top: 0.5rem; background: #fff; border: 1px solid var(--cm-line);
+  border-radius: 22px; padding: 1.35rem; display: flex; flex-direction: column;
+  align-items: center; gap: 1rem;
+}
+.qr { border-radius: 16px; background: #fff; }
+.id { text-align: center; }
+.id small {
+  display: block; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em;
+  text-transform: uppercase; color: #8b9ba7;
+}
+.id strong {
+  display: block; margin-top: 0.3rem; font-size: 1.25rem; font-weight: 800;
+  letter-spacing: 0.03em; color: var(--cm-ink);
+}
+.actions { display: flex; gap: 0.65rem; margin-top: 1.1rem; }
+.outline, .solid, .request {
+  flex: 1; height: 52px; border-radius: 14px; font-size: 0.9rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; gap: 0.45rem;
+}
+.outline { border: 1.5px solid var(--cm-line); background: #fff; color: var(--cm-ink); }
+.solid { border: 0; background: var(--cm-blue); color: var(--cm-on-blue); }
+.request {
+  flex: none; width: 100%; margin-top: 0.65rem; border: 0;
+  background: var(--cm-canvas); color: var(--cm-link); font-weight: 800;
+}
+.sheet-bg { position: fixed; inset: 0; background: rgba(6,40,58,0.45); z-index: 20; }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 21;
+  background: #fff; border-radius: 22px 22px 0 0;
+  padding: 1.25rem 1.1rem calc(1.5rem + env(safe-area-inset-bottom));
+  max-height: 70vh; overflow: auto;
+}
+.sheet h3 { margin: 0 0 1rem; font-size: 1.2rem; font-weight: 800; color: var(--cm-ink); }
+.sheet-row {
+  width: 100%; display: flex; align-items: center; gap: 0.75rem; border: 0;
+  background: transparent; padding: 0.75rem; border-radius: 16px; text-align: left; margin-bottom: 0.25rem;
+}
+.sheet-row.on { background: var(--cm-canvas); }
+.si {
+  width: 42px; height: 42px; border-radius: 14px; background: var(--cm-canvas);
+  display: grid; place-items: center; color: var(--cm-ink); font-size: 1.15rem;
+}
+.stxt { flex: 1; min-width: 0; }
+.stxt strong, .sheet-row > strong { display: block; font-size: 0.9rem; color: var(--cm-ink); }
+.stxt small { display: block; margin-top: 0.15rem; font-size: 0.72rem; color: var(--cm-label); }

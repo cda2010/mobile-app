@@ -1,0 +1,84 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Demander de l’argent' | t }}</h1>
+      <p>{{ 'Demandez de l’argent à vos proches.' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="cash-outline" />
+          <span>{{ countLabel() }}</span>
+        </div>
+        @if (store.pendingCount() > 0) {
+          <div class="badge soft">
+            <span>{{
+              'demande.pending' | t: { count: store.pendingCount() }
+            }}</span>
+          </div>
+          <div class="badge soft">
+            <span>{{ fcfa(store.totalPending()) }}</span>
+          </div>
+        }
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/demande-argent-create">
+          <span class="ai"><ion-icon name="add-circle-outline" /></span>
+          <span>{{ 'Nouvelle demande' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Mes demandes' | t }}</div>
+
+      @if (store.list().length === 0) {
+        <div class="empty">
+          <ion-icon name="cash-outline" />
+          <strong>{{ 'Aucune demande pour le moment.' | t }}</strong>
+          <small>{{ 'Créez votre première demande.' | t }}</small>
+          <a class="cta" routerLink="/demande-argent-create">{{
+            'Créer une demande' | t
+          }}</a>
+        </div>
+      } @else {
+        <div class="list">
+          @for (r of store.list(); track r.id) {
+            <button type="button" class="card" (click)="open(r.id)">
+              <div class="top">
+                <span class="ico"><ion-icon name="hand-left-outline" /></span>
+                <div class="titles">
+                  <strong>{{ r.label | t }}</strong>
+                  <small>{{ timeLabel(r.createdAt) }}</small>
+                </div>
+                <span
+                  class="pill"
+                  [class.pending]="r.status === 'PENDING'"
+                  [class.paid]="r.status === 'PAID'"
+                  [class.cancelled]="r.status === 'CANCELLED'"
+                >
+                  {{ statusLabel(r) | t }}
+                </span>
+              </div>
+              <div class="meta">{{ fcfa(r.amount) }}</div>
+              @if (r.note) {
+                <div class="note">{{ r.note | t }}</div>
+              }
+              <div class="foot">
+                <span>{{ 'Détail de la demande' | t }}</span>
+                <ion-icon name="chevron-forward" />
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

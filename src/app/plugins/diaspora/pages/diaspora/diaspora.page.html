@@ -1,0 +1,78 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Recevoir un envoi' | t }}</h1>
+      <p>{{ 'Envois entrants diaspora' | t }}</p>
+      @if (store.pendingCount() > 0) {
+        <div class="stats">
+          <div class="badge">
+            <ion-icon name="airplane" />
+            <span>{{ pendingLabel() }}</span>
+          </div>
+        </div>
+      }
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Comment ça marche' | t }}</div>
+      <div class="steps">
+        @for (step of steps; track step.key; let i = $index) {
+          <div class="step">
+            <span class="num">{{ i + 1 }}</span>
+            <span class="ico"><ion-icon [name]="step.icon" /></span>
+            <p>{{ step.key | t }}</p>
+          </div>
+        }
+      </div>
+
+      <a class="track-cta" routerLink="/diaspora-track">
+        <ion-icon name="search-outline" />
+        <span>{{ 'Suivre un envoi' | t }}</span>
+        <ion-icon name="chevron-forward" class="arrow" />
+      </a>
+
+      <div class="label">{{ 'Envois en attente' | t }}</div>
+
+      @if (store.pending().length === 0) {
+        <div class="empty">
+          <ion-icon name="airplane-outline" />
+          <strong>{{ 'Aucun envoi en attente.' | t }}</strong>
+          <small>{{ 'Saisissez la référence reçue par SMS ou e-mail.' | t }}</small>
+          <a class="cta" routerLink="/diaspora-track">{{ 'Suivre un envoi' | t }}</a>
+        </div>
+      } @else {
+        <div class="list">
+          @for (t of store.pending(); track t.id) {
+            <div class="card">
+              <div class="top">
+                <span class="ico"><ion-icon [name]="providerIcon(t)" /></span>
+                <div class="titles">
+                  <strong>{{ t.sender }}</strong>
+                  <small>{{ t.corridor }} · {{ providerLabel(t) }}</small>
+                </div>
+                <span
+                  class="pill"
+                  [class.ready]="t.status === 'READY'"
+                  [class.pending]="t.status === 'PENDING'"
+                >
+                  {{ statusLabel(t.status) }}
+                </span>
+              </div>
+              <div class="meta">
+                {{ 'Référence' | t }} {{ t.reference }} · {{ fcfa(t.amount) }}
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

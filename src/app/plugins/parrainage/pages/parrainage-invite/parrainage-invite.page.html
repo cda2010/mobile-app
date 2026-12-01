@@ -1,0 +1,40 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button type="button" class="back" routerLink="/parrainage" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Inviter un proche' | t }}</h1>
+      <p>{{ 'Nom et téléphone' | t }}</p>
+    </header>
+
+    <div class="body">
+      <label class="field">
+        <span>{{ 'Nom' | t }}</span>
+        <ion-input
+          [ngModel]="name()"
+          (ngModelChange)="name.set($event ?? '')"
+          [placeholder]="'Nom' | t"
+        />
+      </label>
+      <label class="field">
+        <span>{{ 'Téléphone' | t }}</span>
+        <ion-input
+          type="tel"
+          inputmode="tel"
+          [ngModel]="phone()"
+          (ngModelChange)="phone.set($event ?? '')"
+          [placeholder]="'Téléphone' | t"
+        />
+      </label>
+      <button
+        type="button"
+        class="cta"
+        [disabled]="!name().trim()"
+        (click)="save()"
+      >
+        {{ 'Inviter' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

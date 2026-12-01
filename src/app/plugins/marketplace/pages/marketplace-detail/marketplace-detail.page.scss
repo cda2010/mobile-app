@@ -1,0 +1,65 @@
+.page { min-height: 100%; background: var(--cm-canvas); }
+.head {
+  padding: calc(1.2rem + env(safe-area-inset-top)) 1.25rem 1.5rem;
+}
+.top { display: flex; justify-content: space-between; align-items: center; }
+.back, .fav {
+  width: 40px; height: 40px; border-radius: 20px; border: 0;
+  background: rgba(255,255,255,0.14); color: #fff;
+  display: grid; place-items: center; font-size: 1.15rem;
+}
+.fav.on { color: #ff8a80; }
+.ico {
+  width: 56px; height: 56px; border-radius: 18px; margin-top: 1rem;
+  background: rgba(255,255,255,0.16); color: #fff;
+  display: grid; place-items: center; font-size: 1.6rem;
+}
+h1 {
+  margin: 0.85rem 0 0; font-size: 1.35rem; font-weight: 800;
+  letter-spacing: -0.03em; color: #fff; line-height: 1.25;
+}
+.head > p {
+  margin: 0.4rem 0 0; opacity: 0.82; font-weight: 500; font-size: 0.8rem;
+}
+.pill {
+  display: inline-block; margin-top: 0.75rem;
+  padding: 0.25rem 0.6rem; border-radius: 999px;
+  background: rgba(255,255,255,0.2); color: #fff;
+  font-size: 0.68rem; font-weight: 800;
+}
+.body { padding: 1.15rem 1.25rem calc(2rem + env(safe-area-inset-bottom)); }
+.price-card {
+  padding: 1rem; border-radius: 16px; background: #fff;
+  border: 1px solid var(--cm-line);
+}
+.kicker {
+  display: block; font-size: 0.7rem; font-weight: 800;
+  letter-spacing: 0.05em; text-transform: uppercase; color: var(--cm-label);
+}
+.price-card strong {
+  display: block; margin-top: 0.25rem; font-size: 1.45rem; font-weight: 800;
+  color: var(--cm-ink);
+}
+.price-card s {
+  display: inline-block; margin-top: 0.2rem; font-size: 0.85rem;
+  font-weight: 600; color: var(--cm-faint);
+}
+.desc {
+  margin: 1rem 0 1.25rem; font-size: 0.9rem; font-weight: 550;
+  line-height: 1.45; color: var(--cm-ink);
+}
+.cta {
+  width: 100%; height: 52px; border: 0; border-radius: 14px;
+  background: var(--cm-blue); color: #fff;
+  font-size: 0.95rem; font-weight: 800; font-family: inherit;
+}
+.link {
+  display: block; margin-top: 0.9rem; text-align: center;
+  font-size: 0.82rem; font-weight: 750; color: var(--cm-link);
+  text-decoration: none;
+}
+.empty {
+  display: flex; flex-direction: column; align-items: center; gap: 0.75rem;
+  padding: 4rem 1.5rem; text-align: center;
+}
+.empty a { color: var(--cm-link); font-weight: 750; }

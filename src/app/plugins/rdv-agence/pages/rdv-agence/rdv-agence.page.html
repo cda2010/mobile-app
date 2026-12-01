@@ -1,0 +1,75 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Rendez-vous agence' | t }}</h1>
+      <p>{{ 'Réserver un créneau en agence.' | t }}</p>
+      <div class="badge">
+        <ion-icon name="calendar" />
+        <span>{{ countLabel() }}</span>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/rdv-agence-book">
+          <span class="ai"><ion-icon name="add-circle-outline" /></span>
+          <span>{{ 'Prendre rendez-vous' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'À venir' | t }}</div>
+      @if (store.upcoming().length === 0) {
+        <p class="empty">{{ 'Aucun rendez-vous.' | t }}</p>
+      } @else {
+        <div class="list">
+          @for (a of store.upcoming(); track a.id) {
+            <div class="card">
+              <div class="top">
+                <span class="ico"><ion-icon name="business-outline" /></span>
+                <div class="titles">
+                  <strong>{{ a.branch }}</strong>
+                  <small>{{ a.motif | t }}</small>
+                </div>
+                <span class="pill">{{ statusLabel(a.status) | t }}</span>
+              </div>
+              <div class="meta">
+                {{ formatDate(a.date) }} · {{ a.time }}
+              </div>
+            </div>
+          }
+        </div>
+      }
+
+      <div class="label past">{{ 'Passés' | t }}</div>
+      @if (store.past().length === 0) {
+        <p class="empty">{{ 'Aucun rendez-vous.' | t }}</p>
+      } @else {
+        <div class="list">
+          @for (a of store.past(); track a.id) {
+            <div class="card muted">
+              <div class="top">
+                <span class="ico"><ion-icon name="business-outline" /></span>
+                <div class="titles">
+                  <strong>{{ a.branch }}</strong>
+                  <small>{{ a.motif | t }}</small>
+                </div>
+                <span class="pill">{{ statusLabel(a.status) | t }}</span>
+              </div>
+              <div class="meta">
+                {{ formatDate(a.date) }} · {{ a.time }}
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

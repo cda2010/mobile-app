@@ -1,0 +1,46 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/marchand"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Historique' | t }}</h1>
+      <p>{{ 'Encaissements reçus' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="storefront-outline" />
+          <span>{{ countLabel() }}</span>
+        </div>
+        <div class="badge soft">
+          <span>{{ 'marchand.today' | t }} · {{ fcfa(store.profile().todayTotal) }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      @if (store.payments().length === 0) {
+        <div class="empty">
+          <ion-icon name="receipt-outline" />
+          <strong>{{ 'Aucun encaissement.' | t }}</strong>
+        </div>
+      } @else {
+        <div class="list">
+          @for (p of store.payments(); track p.id) {
+            <div class="row">
+              <div>
+                <strong>{{ p.payer }}</strong>
+                <small>{{ timeLabel(p.at) }}</small>
+              </div>
+              <span class="amt">+ {{ fcfa(p.amount) }}</span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,47 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Livret & intérêts' | t }}</h1>
+      <p>{{ 'Solde' | t }}</p>
+      <div class="balance">{{ fcfa(store.state().balance) }}</div>
+      <div class="sub">
+        {{ 'livret.rate' | t: { rate: store.state().rateApr } }}
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/livret-simulate">
+          <span class="ai"><ion-icon name="calculator-outline" /></span>
+          <span>{{ 'Simuler' | t }}</span>
+        </a>
+      </div>
+
+      <div class="sheet">
+        <div class="kv">
+          <span>{{ 'Taux annuel' | t }}</span>
+          <strong>{{ 'livret.rate' | t: { rate: store.state().rateApr } }}</strong>
+        </div>
+        <div class="kv last">
+          <span>{{ 'Intérêts cumulés (année)' | t }}</span>
+          <strong class="pos">{{ fcfa(store.state().accruedYtd) }}</strong>
+        </div>
+      </div>
+
+      <div class="hint">
+        <ion-icon name="information-circle-outline" />
+        <span>
+          Les intérêts sont calculés sur votre solde moyen créditeur. Utilisez le simulateur pour estimer vos gains futurs.
+        </span>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,46 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button type="button" class="back" routerLink="/meal-ticket" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Ajouter un ticket' | t }}</h1>
+      <p>{{ 'Nouveau ticket' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Nom du ticket' | t }}</div>
+      <div class="field">
+        <ion-icon name="pricetag-outline" />
+        <ion-input
+          [ngModel]="label()"
+          (ngModelChange)="label.set($event ?? '')"
+          [placeholder]="'ex. Ticket pro' | t"
+        />
+      </div>
+
+      <div class="label">{{ 'Émetteur' | t }}</div>
+      <div class="products">
+        @for (n of issuers; track n.id; let i = $index; let last = $last) {
+          <button
+            type="button"
+            class="product"
+            [class.on]="issuerIdx() === i"
+            [class.last]="last"
+            (click)="issuerIdx.set(i)"
+          >
+            <span class="pi"><ion-icon [name]="n.icon" /></span>
+            <span class="pt"><strong>{{ n.label | t }}</strong></span>
+            @if (issuerIdx() === i) {
+              <ion-icon name="checkmark-circle" color="success" />
+            }
+          </button>
+        }
+      </div>
+
+      <button type="button" class="cta" [disabled]="!canSubmit()" (click)="submit()">
+        {{ 'Ajouter le ticket' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

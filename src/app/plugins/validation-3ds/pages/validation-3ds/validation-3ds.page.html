@@ -1,0 +1,115 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      @if (showDetail()) {
+        <button
+          type="button"
+          class="back"
+          (click)="closeDetail()"
+          [attr.aria-label]="'Retour' | t"
+        >
+          <ion-icon name="arrow-back" />
+        </button>
+      } @else {
+        <button
+          type="button"
+          class="back"
+          routerLink="/tabs/services"
+          [attr.aria-label]="'Retour' | t"
+        >
+          <ion-icon name="arrow-back" />
+        </button>
+      }
+      <h1>{{ 'Validation paiements' | t }}</h1>
+      <p>{{ 'Validez vos paiements en ligne en toute sécurité.' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="shield-checkmark" />
+          <span>{{ pendingLabel() }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      @if (showDetail() && detail(); as a) {
+        <div class="detail">
+          <div class="amount">{{ fcfa(a.amount) }}</div>
+          <div class="merchant">{{ a.merchant }}</div>
+
+          <div class="info-grid">
+            <div class="info-row">
+              <span>{{ 'Canal' | t }}</span>
+              <strong>{{ a.channel }}</strong>
+            </div>
+            <div class="info-row">
+              <span>{{ 'Date' | t }}</span>
+              <strong>{{ timeLabel(a.at) }}</strong>
+            </div>
+            <div class="info-row">
+              <span>{{ 'Statut' | t }}</span>
+              <strong>{{ statusLabel(a) | t }}</strong>
+            </div>
+          </div>
+
+          @if (a.status === 'PENDING') {
+            <div class="actions">
+              <button type="button" class="cta ok" (click)="approve(a.id)">
+                <ion-icon name="checkmark-circle-outline" />
+                {{ 'Approuver' | t }}
+              </button>
+              <button type="button" class="cta decline" (click)="decline(a.id)">
+                <ion-icon name="close-circle-outline" />
+                {{ 'Refuser' | t }}
+              </button>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="label">{{ 'En attente' | t }}</div>
+
+        @if (store.pending().length === 0) {
+          <div class="empty">
+            <ion-icon name="shield-checkmark-outline" />
+            <strong>{{ '3ds.empty' | t }}</strong>
+          </div>
+        } @else {
+          <div class="list">
+            @for (a of store.pending(); track a.id) {
+              <button type="button" class="card" (click)="open(a.id)">
+                <div class="top">
+                  <span class="ico"><ion-icon name="shield-checkmark-outline" /></span>
+                  <div class="titles">
+                    <strong>{{ a.merchant }}</strong>
+                    <small>{{ a.channel }} · {{ timeLabel(a.at) }}</small>
+                  </div>
+                  <span class="amt">{{ fcfa(a.amount) }}</span>
+                </div>
+                <div class="foot">
+                  <span>{{ 'En attente' | t }}</span>
+                  <ion-icon name="chevron-forward" />
+                </div>
+              </button>
+            }
+          </div>
+        }
+
+        @if (store.list().length > store.pending().length) {
+          <div class="label hist">{{ 'Historique' | t }}</div>
+          <div class="hist-list">
+            @for (a of store.list(); track a.id) {
+              @if (a.status !== 'PENDING') {
+                <div class="hist-row" (click)="open(a.id)" role="button" tabindex="0">
+                  <div>
+                    <strong>{{ a.merchant }}</strong>
+                    <small>{{ timeLabel(a.at) }} · {{ statusLabel(a) | t }}</small>
+                  </div>
+                  <span>{{ fcfa(a.amount) }}</span>
+                </div>
+              }
+            }
+          </div>
+        }
+      }
+    </div>
+  </div>
+</ion-content>

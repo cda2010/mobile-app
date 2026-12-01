@@ -1,0 +1,47 @@
+@if (!hideHeader) {
+  <ion-header class="ion-no-border" [class.chrome-minimal]="minimalChrome">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <cm-journey-back-button
+          defaultHref="/tabs/services"
+          [inJourney]="inGatewayJourney"
+          (abandon)="onClearProducts()"
+          (restored)="onJourneyRestored($event)"
+        />
+      </ion-buttons>
+      @if (!minimalChrome) {
+        <ion-title>{{ title | t }}</ion-title>
+      }
+    </ion-toolbar>
+  </ion-header>
+}
+
+<ion-content [fullscreen]="immersive">
+  <div class="cm-page" [class.cm-page-flush]="immersive">
+    @if (loading()) {
+      <p2-loader [label]="'Chargement du parcours…' | t" />
+    } @else {
+      <p2-journey-renderer
+        #renderer
+        [busy]="busy()"
+        [catalogSections]="catalogSections()"
+        [productSections]="productSections()"
+        [gatewayScreen]="session.gatewayScreen()"
+        [catalogTitle]="catalogTitle()"
+        [catalogHasMore]="catalogHasMore()"
+        [catalogLoading]="catalogLoading() || busy()"
+        [catalogSelectedCategoryId]="catalogSelectedCategoryId()"
+        (createOrder)="onCreateOrder()"
+        (confirmOtp)="onConfirmOtp($event)"
+        (done)="onDone()"
+        (catalogSearch)="onCatalogSearch($event)"
+        (catalogFilterCategory)="onFilterCategory($event)"
+        (catalogLoadMore)="onLoadMore()"
+        (billerSelect)="onBillerSelect($event)"
+        (productSelect)="onProductSelect($event)"
+        (clearProducts)="onClearProducts()"
+        (gatewayFormSubmit)="onGatewayFormSubmit($event)"
+      />
+    }
+  </div>
+</ion-content>

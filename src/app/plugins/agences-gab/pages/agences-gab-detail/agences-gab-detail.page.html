@@ -1,0 +1,65 @@
+<ion-content [fullscreen]="true">
+  @if (location(); as loc) {
+    <div class="page">
+      <header class="cm-gradient pattern head">
+        <button
+          type="button"
+          class="back"
+          routerLink="/agences-gab"
+          [attr.aria-label]="'Retour' | t"
+        >
+          <ion-icon name="arrow-back" />
+        </button>
+        <h1>{{ loc.name }}</h1>
+        <p>{{ loc.city }} · {{ typeLabel() | t }}</p>
+        <div class="sub">
+          <span [class.ok]="loc.openNow" [class.off]="!loc.openNow">
+            {{ openStatus(loc.openNow) }}
+          </span>
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="sheet">
+          <div class="kv">
+            <span>{{ 'Adresse' | t }}</span>
+            <strong>{{ loc.address }}</strong>
+          </div>
+          <div class="kv">
+            <span>{{ 'Ville' | t }}</span>
+            <strong>{{ loc.city }}</strong>
+          </div>
+          <div class="kv">
+            <span>{{ 'Type' | t }}</span>
+            <strong>{{ typeLabel() | t }}</strong>
+          </div>
+          @if (loc.lat != null && loc.lng != null) {
+            <div class="kv last">
+              <span>GPS</span>
+              <strong>{{ loc.lat }}, {{ loc.lng }}</strong>
+            </div>
+          }
+        </div>
+
+        @if (loc.services.length) {
+          <div class="label">{{ 'Services disponibles' | t }}</div>
+          <div class="services">
+            @for (svc of loc.services; track svc) {
+              <span class="svc">{{ svc }}</span>
+            }
+          </div>
+        }
+
+        <button type="button" class="cta" (click)="showRoute()">
+          <ion-icon name="navigate-outline" />
+          {{ 'Itinéraire (démo)' | t }}
+        </button>
+      </div>
+    </div>
+  } @else {
+    <div class="empty-wrap">
+      <p>{{ 'Aucun point trouvé.' | t }}</p>
+      <a routerLink="/agences-gab">{{ 'Agences & GAB' | t }}</a>
+    </div>
+  }
+</ion-content>

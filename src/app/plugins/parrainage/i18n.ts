@@ -1,0 +1,53 @@
+/** i18n du plugin `parrainage`. */
+export const MESSAGES = {
+  fr: {
+    'parrainage.invited': '{{count}} invitations',
+    'parrainage.invitedOne': '{{count}} invitation',
+    'parrainage.earned': '{{points}} pts gagnés',
+    'parrainage.shareOk': 'Lien / code prêt à partager',
+    'parrainage.copyOk': 'Code copié',
+    'parrainage.inviteOk': 'Invitation envoyée (démo)',
+    'parrainage.how1': 'Partagez votre code avec un proche',
+    'parrainage.how2': 'Il s’inscrit et valide son compte',
+    'parrainage.how3': 'Vous gagnez tous les deux des points'
+  },
+  en: {
+    'parrainage.invited': '{{count}} invites',
+    'parrainage.invitedOne': '{{count}} invite',
+    'parrainage.earned': '{{points}} pts earned',
+    'parrainage.shareOk': 'Ready to share',
+    'parrainage.copyOk': 'Code copied',
+    'parrainage.inviteOk': 'Invite sent (demo)',
+    'parrainage.how1': 'Share your code with a friend',
+    'parrainage.how2': 'They sign up and verify their account',
+    'parrainage.how3': 'You both earn points',
+    Parrainage: 'Referrals',
+    'Inviter un proche': 'Invite a friend',
+    'Mon code': 'My code',
+    'Comment ça marche': 'How it works',
+    'Mes filleuls': 'My referrals',
+    Partager: 'Share',
+    Copier: 'Copy',
+    'J’ai un code': 'I have a code',
+    Appliquer: 'Apply',
+    Inviter: 'Invite',
+    Nom: 'Name',
+    Téléphone: 'Phone',
+    'En attente': 'Pending',
+    Inscrit: 'Joined',
+    'Bonus versé': 'Rewarded',
+    'Aucun filleul pour le moment.': 'No referrals yet.',
+    'Invitez et gagnez des points': 'Invite and earn points',
+    'Touchez une ligne pour faire avancer le statut (démo).':
+      'Tap a row to advance status (demo).',
+    'Entrez le code de votre parrain': 'Enter your sponsor’s code',
+    'Code parrain': 'Referral code',
+    'Ex. AMINATA25': 'e.g. AMINATA25',
+    'Code déjà appliqué': 'Code already applied',
+    'Nom et téléphone': 'Name and phone',
+    Vous: 'You',
+    Filleul: 'Invitee',
+    Parrainer: 'Refer',
+    'Chargement…': 'Loading…'
+  }
+};

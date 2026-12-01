@@ -1,0 +1,62 @@
+<ion-content [fullscreen]="true">
+  @if (budget(); as b) {
+    <div class="page">
+      <header class="cm-gradient pattern head">
+        <button type="button" class="back" routerLink="/budget" [attr.aria-label]="'Retour' | t">
+          <ion-icon name="arrow-back" />
+        </button>
+        <h1>{{ b.name | t }}</h1>
+        <p>{{ categoryLabel() | t }} · {{ 'Plafond' | t }} {{ fcfa(b.limit) }}</p>
+        <div class="balance">{{ fcfa(b.spent) }}</div>
+        <div class="sub">{{ 'Dépensé' | t }} · {{ 'Restant' | t }} {{ fcfa(store.remainingOf(b)) }}</div>
+        <div class="bar">
+          <div
+            class="fill"
+            [class.over]="store.isOver(b)"
+            [style.width.%]="progress()"
+          ></div>
+        </div>
+        <div class="pct">
+          {{
+            (store.isOver(b) ? 'budget.over' : 'budget.progress')
+              | t: { pct: progress() }
+          }}
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="label">{{ 'Montant de la dépense' | t }}</div>
+        <cm-amount-slide
+          [amounts]="amounts"
+          [selected]="amount()"
+          (select)="amount.set($event)"
+        />
+
+        <button type="button" class="cta" (click)="addExpense()">
+          {{ 'Enregistrer une dépense' | t }}
+        </button>
+
+        <div class="label hist">{{ 'Historique' | t }}</div>
+        @if (history().length === 0) {
+          <p class="empty-hist">{{ 'Aucune dépense encore.' | t }}</p>
+        } @else {
+          <div class="hist-list">
+            @for (e of history(); track e.id) {
+              <div class="hist-row">
+                <div>
+                  <strong>− {{ fcfa(e.amount) }}</strong>
+                  <small>{{ timeLabel(e.at) }}</small>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="empty-wrap">
+      <p>{{ 'Aucune enveloppe pour le moment.' | t }}</p>
+      <a routerLink="/budget-create">{{ 'Créer une enveloppe' | t }}</a>
+    </div>
+  }
+</ion-content>

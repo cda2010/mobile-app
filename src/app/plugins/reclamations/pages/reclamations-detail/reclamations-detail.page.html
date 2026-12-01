@@ -1,0 +1,55 @@
+<ion-content [fullscreen]="true">
+  @if (ticket(); as t) {
+    <div class="page">
+      <header class="cm-gradient pattern head">
+        <button type="button" class="back" routerLink="/reclamations" [attr.aria-label]="'Retour' | t">
+          <ion-icon name="arrow-back" />
+        </button>
+        <h1>{{ t.subject }}</h1>
+        <p>{{ formatDate(t.createdAt) }}</p>
+        <span class="status-pill" [class]="t.status">{{ statusLabel(t.status) | t }}</span>
+      </header>
+
+      <div class="body">
+        <div class="label">{{ 'Message' | t }}</div>
+        <div class="thread">
+          @for (m of t.messages; track m.id) {
+            <div class="msg" [class.bank]="m.author === 'bank'">
+              <div class="meta">
+                <strong>{{ authorLabel(m.author) }}</strong>
+                <small>{{ formatDate(m.at) }}</small>
+              </div>
+              <p>{{ m.body }}</p>
+            </div>
+          }
+        </div>
+
+        @if (t.status !== 'CLOSED') {
+          <div class="label">{{ 'Ajouter un message' | t }}</div>
+          <div class="field area">
+            <ion-textarea
+              [ngModel]="draft()"
+              (ngModelChange)="draft.set($event ?? '')"
+              [placeholder]="'Votre message…' | t"
+              [autoGrow]="true"
+              rows="3"
+            />
+          </div>
+          <button
+            type="button"
+            class="cta"
+            [disabled]="draft().trim().length < 3"
+            (click)="sendMessage()"
+          >
+            {{ 'Envoyer' | t }}
+          </button>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="empty-wrap">
+      <p>{{ 'Aucune réclamation.' | t }}</p>
+      <a routerLink="/reclamations">{{ 'Mes réclamations' | t }}</a>
+    </div>
+  }
+</ion-content>

@@ -1,0 +1,75 @@
+<ion-content [fullscreen]="true">
+  @if (subscription(); as s) {
+    <div class="page">
+      <header class="cm-gradient pattern head">
+        <button type="button" class="back" routerLink="/abonnements" [attr.aria-label]="'Retour' | t">
+          <ion-icon name="arrow-back" />
+        </button>
+        <h1>{{ s.label | t }}</h1>
+        <p>{{ s.merchant }} · {{ freqLabel() }}</p>
+        <div class="balance">{{ fcfa(s.amount) }}</div>
+        <div class="sub">
+          {{ freqLabel() }} ·
+          <span
+            [class.active]="s.status === 'ACTIVE'"
+            [class.paused]="s.status === 'PAUSED'"
+            [class.cancelled]="s.status === 'CANCELLED'"
+          >
+            {{ statusLabel() }}
+          </span>
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="sheet">
+          <div class="kv">
+            <span>{{ 'Commerçant' | t }}</span>
+            <strong>{{ s.merchant }}</strong>
+          </div>
+          <div class="kv">
+            <span>{{ 'Fréquence' | t }}</span>
+            <strong>{{ freqLabel() }}</strong>
+          </div>
+          <div class="kv">
+            <span>{{ 'Prochain prélèvement' | t }}</span>
+            <strong>{{ formatDate(s.nextDebit) }}</strong>
+          </div>
+          <div class="kv">
+            <span>{{ 'Montant' | t }}</span>
+            <strong>{{ fcfa(s.amount) }}</strong>
+          </div>
+          <div class="kv last">
+            <span>{{ 'Statut' | t }}</span>
+            <strong>{{ statusLabel() }}</strong>
+          </div>
+        </div>
+
+        @if (s.status !== 'CANCELLED') {
+          <div class="actions">
+            @if (s.status === 'ACTIVE') {
+              <button type="button" class="act" [disabled]="busy()" (click)="pause()">
+                <ion-icon name="pause-circle-outline" />
+                {{ 'Suspendre' | t }}
+              </button>
+            }
+            @if (s.status === 'PAUSED') {
+              <button type="button" class="act primary" [disabled]="busy()" (click)="resume()">
+                <ion-icon name="play-circle-outline" />
+                {{ 'Reprendre' | t }}
+              </button>
+            }
+            <button type="button" class="act danger" [disabled]="busy()" (click)="cancel()">
+              <ion-icon name="close-circle-outline" />
+              {{ 'Résilier' | t }}
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="empty-wrap">
+      <p>{{ 'abonnements.empty' | t }}</p>
+      <a routerLink="/abonnements">{{ 'Mes abonnements' | t }}</a>
+    </div>
+  }
+</ion-content>

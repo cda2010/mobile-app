@@ -1,0 +1,41 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Retrait sans carte' | t }}</h1>
+      <p>{{ 'Montant du retrait' | t }}</p>
+    </header>
+
+    <div class="body">
+      <cm-amount-slide
+        [label]="'Montant du retrait'"
+        [amounts]="amounts"
+        [selected]="amount()"
+        (select)="amount.set($event)"
+      />
+
+      @if (lastCode()) {
+        <div class="code-preview">
+          <small>{{ 'Code GAB' | t }}</small>
+          <strong>{{ lastCode() }}</strong>
+        </div>
+      }
+
+      <button type="button" class="cta" (click)="generate()">
+        {{ 'Générer un code' | t }}
+      </button>
+
+      <a class="link" routerLink="/retrait-code-active">
+        {{ 'Voir mes codes' | t }}
+        <ion-icon name="chevron-forward" />
+      </a>
+    </div>
+  </div>
+</ion-content>

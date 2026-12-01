@@ -1,0 +1,44 @@
+<ion-content [fullscreen]="true">
+  @if (split(); as s) {
+    <div class="page">
+      <header class="cm-gradient pattern head">
+        <button type="button" class="back" routerLink="/split" [attr.aria-label]="'Retour' | t">
+          <ion-icon name="arrow-back" />
+        </button>
+        <h1>{{ s.title | t }}</h1>
+        <p>{{ 'Détail du partage' | t }}</p>
+        <div class="balance">{{ fcfa(s.totalAmount) }}</div>
+        <div class="sub">
+          {{ progressLabel() }} ·
+          <span [class.settled]="s.status === 'SETTLED'">{{ statusLabel() | t }}</span>
+        </div>
+        <div class="bar">
+          <div class="fill" [style.width.%]="progress()"></div>
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="label">{{ 'Participants' | t }}</div>
+        <div class="participants">
+          @for (p of s.participants; track $index; let i = $index) {
+            <button type="button" class="row" (click)="togglePaid(i)">
+              <div class="info">
+                <strong>{{ p.name | t }}</strong>
+                <small>{{ fcfa(p.amount) }}</small>
+              </div>
+              <span class="pill" [class.paid]="p.paid" [class.unpaid]="!p.paid">
+                {{ (p.paid ? 'Payé' : 'Non payé') | t }}
+              </span>
+            </button>
+          }
+        </div>
+        <p class="hint">{{ 'Marquer comme payé' | t }} · tap</p>
+      </div>
+    </div>
+  } @else {
+    <div class="empty-wrap">
+      <p>{{ 'Aucun partage pour le moment.' | t }}</p>
+      <a routerLink="/split-create">{{ 'Créer un partage' | t }}</a>
+    </div>
+  }
+</ion-content>

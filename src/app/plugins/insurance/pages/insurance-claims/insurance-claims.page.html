@@ -1,0 +1,32 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button
+        type="button"
+        class="back"
+        routerLink="/insurance"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Déclarer un sinistre' | t }}</h1>
+      <p>{{ 'Décrivez l’événement. Un conseiller vous rappelle sous 24 h.' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Type' | t }}</div>
+      <div class="types">
+        @for (claim of types; track claim.id; let i = $index) {
+          <button type="button" class="type" [class.on]="selected() === i" (click)="selected.set(i)">
+            <ion-icon [name]="claim.icon" />
+            <span>{{ claim.label | t }}</span>
+          </button>
+        }
+      </div>
+
+      <button type="button" class="cta" (click)="submit()">
+        {{ 'Envoyer la déclaration' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

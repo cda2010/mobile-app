@@ -1,0 +1,87 @@
+.page {
+  min-height: 100%;
+  background: var(--cm-canvas);
+  display: flex;
+  flex-direction: column;
+}
+.head {
+  padding: calc(1.2rem + env(safe-area-inset-top)) 1.25rem 1.2rem;
+  flex: none;
+}
+.back {
+  width: 40px; height: 40px; border-radius: 20px; border: 0;
+  background: rgba(255,255,255,0.14); color: #fff;
+  display: grid; place-items: center; font-size: 1.15rem;
+}
+h1 {
+  margin: 1rem 0 0; font-size: 1.55rem; font-weight: 800;
+  letter-spacing: -0.03em; color: #fff;
+}
+.head > p {
+  margin: 0.35rem 0 0; opacity: 0.82; font-weight: 500; font-size: 0.8rem;
+}
+.faq {
+  flex: none; padding: 0.85rem 1.25rem 0.5rem; background: var(--cm-canvas);
+}
+.faq-label {
+  margin-bottom: 0.45rem; font-size: 0.68rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--cm-label);
+}
+.faq-chips {
+  display: flex; flex-wrap: wrap; gap: 0.4rem;
+}
+.faq-chip {
+  max-width: 100%; padding: 0.4rem 0.75rem; border-radius: 999px;
+  border: 1px solid var(--cm-line); background: #fff;
+  font-size: 0.72rem; font-weight: 700; color: var(--cm-ink);
+  font-family: inherit; text-align: left;
+}
+.chat {
+  flex: 1; padding: 0.75rem 1.25rem 1rem;
+  display: flex; flex-direction: column; gap: 0.65rem;
+  overflow-y: auto;
+}
+.bubble-wrap {
+  display: flex; align-items: flex-end; gap: 0.45rem;
+  max-width: 88%;
+}
+.bubble-wrap.user {
+  align-self: flex-end; flex-direction: row-reverse;
+}
+.bubble-wrap.agent { align-self: flex-start; }
+.avatar {
+  width: 28px; height: 28px; border-radius: 50%; flex: none;
+  background: var(--cm-blue); color: var(--cm-on-blue);
+  display: grid; place-items: center; font-size: 0.85rem;
+}
+.bubble {
+  padding: 0.65rem 0.85rem; border-radius: 16px;
+  background: #fff; border: 1px solid var(--cm-line);
+}
+.bubble-wrap.user .bubble {
+  background: var(--cm-blue); border-color: var(--cm-blue); color: var(--cm-on-blue);
+}
+.bubble p {
+  margin: 0; font-size: 0.85rem; font-weight: 600; line-height: 1.45;
+}
+.bubble small {
+  display: block; margin-top: 0.25rem; font-size: 0.62rem; font-weight: 650; opacity: 0.7;
+}
+.scroll-anchor { height: 1px; }
+.composer {
+  flex: none; padding: 0.65rem 1.25rem calc(0.75rem + env(safe-area-inset-bottom));
+  background: #fff; border-top: 1px solid var(--cm-line);
+}
+.field {
+  display: flex; align-items: center; gap: 0.5rem;
+  padding: 0.25rem 0.35rem 0.25rem 0.85rem; border-radius: 999px;
+  background: var(--cm-canvas); border: 1px solid var(--cm-line);
+}
+.field ion-input { flex: 1; --padding-start: 0; --padding-end: 0; font-size: 0.88rem; }
+.send {
+  width: 40px; height: 40px; border-radius: 50%; border: 0; flex: none;
+  background: var(--cm-blue); color: var(--cm-on-blue);
+  display: grid; place-items: center; font-size: 1.1rem;
+  font-family: inherit;
+}
+.send:disabled { background: var(--cm-line); color: var(--cm-faint); }

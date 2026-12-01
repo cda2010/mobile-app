@@ -1,0 +1,84 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button type="button" class="back" routerLink="/split" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Nouveau partage' | t }}</h1>
+      <p>{{ 'Partagez vos dépenses entre amis.' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Titre' | t }}</div>
+      <div class="field">
+        <ion-icon name="restaurant-outline" />
+        <ion-input
+          [ngModel]="title()"
+          (ngModelChange)="title.set($event ?? '')"
+          [placeholder]="'ex. Dîner entre amis' | t"
+        />
+      </div>
+
+      <div class="label">{{ 'Montant total' | t }}</div>
+      <cm-amount-slide
+        [amounts]="amounts"
+        [selected]="total()"
+        (select)="total.set($event)"
+      />
+
+      <div class="label">{{ 'Participants' | t }}</div>
+      <div class="mode">
+        <button
+          type="button"
+          class="chip"
+          [class.on]="!useCustomNames()"
+          (click)="useCustomNames.set(false)"
+        >
+          {{ 'Part égalitaire' | t }}
+        </button>
+        <button
+          type="button"
+          class="chip"
+          [class.on]="useCustomNames()"
+          (click)="useCustomNames.set(true)"
+        >
+          {{ 'Noms (un par ligne)' | t }}
+        </button>
+      </div>
+
+      @if (!useCustomNames()) {
+        <div class="label">{{ 'Nombre de personnes' | t }}</div>
+        <div class="chips">
+          @for (n of peopleCounts; track n) {
+            <button
+              type="button"
+              class="chip"
+              [class.on]="peopleCount() === n"
+              (click)="peopleCount.set(n)"
+            >
+              {{ n }}
+            </button>
+          }
+        </div>
+      } @else {
+        <div class="field area">
+          <ion-textarea
+            [ngModel]="customNames()"
+            (ngModelChange)="customNames.set($event ?? '')"
+            rows="4"
+            [autoGrow]="true"
+          />
+        </div>
+      }
+
+      <div class="preview">
+        <span>{{ previewNames().length }} {{ 'Participants' | t }}</span>
+        <strong>≈ {{ fcfa(perPerson()) }} / pers.</strong>
+      </div>
+
+      <button type="button" class="cta" [disabled]="!canSubmit()" (click)="submit()">
+        {{ 'Créer' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

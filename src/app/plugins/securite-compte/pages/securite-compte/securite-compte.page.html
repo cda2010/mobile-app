@@ -1,0 +1,86 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Sécurité & appareils' | t }}</h1>
+      <p>{{ 'Gérez vos appareils et consentements.' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Connexion biométrique' | t }}</div>
+      <div class="toggle-row">
+        <div>
+          <strong>{{ 'Connexion biométrique' | t }}</strong>
+          <small>Face ID / empreinte digitale</small>
+        </div>
+        @if (bioVisible()) {
+          <ion-toggle
+            [checked]="store.biometricsEnabled()"
+            (ionChange)="toggleBiometrics($event)"
+          />
+        }
+      </div>
+
+      <div class="label">{{ 'Appareils connectés' | t }}</div>
+      @if (store.erreur(); as erreur) {
+        <p class="erreur">{{ erreur }}</p>
+      }
+      @if (store.chargement()) {
+        <p class="attente">{{ 'Chargement…' | t }}</p>
+      }
+      <div class="list">
+        @for (d of store.devices(); track d.id) {
+          <div class="device" [class.current]="d.current">
+            <span class="ico"><ion-icon [name]="d.plateforme === 'WEB' ? 'laptop-outline' : 'phone-portrait'" /></span>
+            <div class="info">
+              <strong>{{ d.name }}</strong>
+              <small>
+                @if (d.current) {
+                  {{ 'Appareil actuel' | t }}
+                } @else {
+                  {{ 'Dernière activité' | t }} · {{ formatDate(d.lastSeen) }}
+                }
+              </small>
+            </div>
+            @if (!d.current) {
+              <button type="button" class="revoke" (click)="revoke(d.id, d.name)">
+                {{ 'Révoquer' | t }}
+              </button>
+            } @else {
+              <span class="pill">{{ 'Cet appareil' | t }}</span>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="label">{{ 'Consentements' | t }}</div>
+      <div class="toggle-row">
+        <div>
+          <strong>{{ 'Offres marketing' | t }}</strong>
+          <small>Promotions et nouveautés par e-mail / SMS</small>
+        </div>
+        <ion-toggle
+          [checked]="store.consents().marketing"
+          (ionChange)="toggleConsent('marketing')"
+        />
+      </div>
+      <div class="toggle-row">
+        <div>
+          <strong>{{ 'Partage partenaires' | t }}</strong>
+          <small>Offres ciblées de partenaires agréés</small>
+        </div>
+        <ion-toggle
+          [checked]="store.consents().partners"
+          (ionChange)="toggleConsent('partners')"
+        />
+      </div>
+    </div>
+  </div>
+</ion-content>

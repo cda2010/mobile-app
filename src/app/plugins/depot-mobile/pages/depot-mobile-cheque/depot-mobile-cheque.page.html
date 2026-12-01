@@ -1,0 +1,50 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/depot-mobile"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Dépôt chèque' | t }}</h1>
+      <p>{{ 'Montant du dépôt' | t }}</p>
+    </header>
+
+    <div class="body">
+      <cm-amount-slide
+        [label]="'Montant du dépôt'"
+        [amounts]="amounts"
+        [selected]="amount()"
+        (select)="amount.set($event)"
+      />
+
+      <div class="photos">
+        <button
+          type="button"
+          class="photo"
+          [class.done]="faceCaptured()"
+          (click)="captureFace()"
+        >
+          <ion-icon [name]="faceCaptured() ? 'checkmark-circle' : 'camera-outline'" />
+          {{ 'Photo face' | t }}
+        </button>
+        <button
+          type="button"
+          class="photo"
+          [class.done]="versoCaptured()"
+          (click)="captureVerso()"
+        >
+          <ion-icon [name]="versoCaptured() ? 'checkmark-circle' : 'camera-outline'" />
+          {{ 'Photo verso' | t }}
+        </button>
+      </div>
+
+      <button type="button" class="cta" [disabled]="!canSubmit()" (click)="submit()">
+        {{ 'Soumettre le chèque' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

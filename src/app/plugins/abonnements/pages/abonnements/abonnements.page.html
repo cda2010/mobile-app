@@ -1,0 +1,76 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Abonnements & prélèvements' | t }}</h1>
+      <p>{{ 'Prélèvements récurrents' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="repeat" />
+          <span>{{ countLabel() }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="chips">
+        @for (f of filters; track f) {
+          <button
+            type="button"
+            class="chip"
+            [class.on]="store.filter() === f"
+            (click)="setFilter(f)"
+          >
+            {{ filterLabel(f) }}
+          </button>
+        }
+      </div>
+
+      <div class="label">{{ 'Mes abonnements' | t }}</div>
+
+      @if (store.filtered().length === 0) {
+        <div class="empty">
+          <ion-icon name="repeat-outline" />
+          <strong>{{ 'abonnements.empty' | t }}</strong>
+          <small>{{ 'abonnements.emptyHint' | t }}</small>
+        </div>
+      } @else {
+        <div class="list">
+          @for (s of store.filtered(); track s.id) {
+            <button type="button" class="card" (click)="open(s.id)">
+              <div class="top">
+                <span class="ico"><ion-icon name="repeat-outline" /></span>
+                <div class="titles">
+                  <strong>{{ s.label | t }}</strong>
+                  <small>{{ s.merchant }} · {{ freqLabel(s.frequency) }}</small>
+                </div>
+                <span
+                  class="pill"
+                  [class.active]="s.status === 'ACTIVE'"
+                  [class.paused]="s.status === 'PAUSED'"
+                  [class.cancelled]="s.status === 'CANCELLED'"
+                >
+                  {{ statusLabel(s.status) }}
+                </span>
+              </div>
+              <div class="meta">
+                {{ fcfa(s.amount) }} · {{ nextLabel(s.nextDebit) }}
+              </div>
+              <div class="foot">
+                <span>{{ s.merchant }}</span>
+                <ion-icon name="chevron-forward" />
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

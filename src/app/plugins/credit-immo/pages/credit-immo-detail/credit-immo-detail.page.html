@@ -1,0 +1,50 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/credit-immo"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      @if (loan(); as l) {
+        <h1>{{ l.propertyLabel | t }}</h1>
+        <p>{{ 'Taux' | t }} · {{ l.rate }} % · {{ 'Fin du prêt' | t }} {{ dateLabel(l.endDate) }}</p>
+        <div class="hero">
+          <span>{{ 'Capital restant' | t }}</span>
+          <strong>{{ fcfa(l.remainingCapital) }}</strong>
+        </div>
+      }
+    </header>
+
+    <div class="body">
+      @if (loan(); as l) {
+        <div class="summary">
+          <div class="row">
+            <span>{{ 'Prochaine mensualité' | t }}</span>
+            <strong>{{ fcfa(l.nextInstallment) }}</strong>
+          </div>
+        </div>
+
+        <div class="label">{{ 'Échéancier' | t }}</div>
+        <div class="sched">
+          @for (s of schedule(); track s.number) {
+            <div class="row-card">
+              <div class="num">#{{ s.number }}</div>
+              <div class="info">
+                <strong>{{ dateLabel(s.dueDate) }}</strong>
+                <small>
+                  {{ 'Capital' | t }} {{ fcfa(s.capital) }} · {{ 'Intérêts' | t }}
+                  {{ fcfa(s.interest) }}
+                </small>
+              </div>
+              <div class="amt">{{ fcfa(s.amount) }}</div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

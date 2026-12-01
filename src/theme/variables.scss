@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Boutons = cyan ; bandeau = spec (#009FE3 + dégradé #0079B8→#005C88→#00456A) */
+  --ion-color-primary: #009fe3;
+  --ion-color-primary-rgb: 0, 159, 227;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0079b8;
+  --ion-color-primary-tint: #33b6ec;
+
+  --ion-color-secondary: #06283a;
+  --ion-color-secondary-rgb: 6, 40, 58;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-shade: #052232;
+  --ion-color-secondary-tint: #1f3e4e;
+
+  --ion-color-success: #0e8f63;
+  --ion-color-warning: #ffdd00;
+  --ion-color-danger: #b4472a;
+
+  --ion-color-light: #f2f8fc;
+  --ion-color-medium: #7c8b96;
+  --ion-color-dark: #06283a;
+
+  --ion-background-color: #f2f8fc;
+  --ion-text-color: #06283a;
+  --ion-toolbar-background: transparent;
+  --ion-tab-bar-background: rgba(255, 255, 255, 0.94);
+  --ion-card-background: #ffffff;
+
+  --ion-font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --cm-ink: #06283a;
+  --cm-muted: #4a5a66;
+  --cm-faint: #7c8b96;
+  --cm-dim: #94a5b1;
+  --cm-label: #8b9ba7;
+  --cm-line: #e3edf4;
+  --cm-line-soft: #eef4f8;
+  --cm-surface: #ffffff;
+  --cm-canvas: #f2f8fc;
+  --cm-blue: #009fe3;
+  --cm-blue-light: #33b6ec;
+  --cm-blue-dark: #0079b8;
+  --cm-blue-soft: #e6f7fd;
+  --cm-link: #0079ad;
+  --cm-on-blue: #ffffff;
+  --cm-accent: #ffdd00;
+  --cm-on-accent: #06283a;
+  --cm-mint: #0e8f63;
+  --cm-mint-soft: #e3f3ea;
+  --cm-debit: #b4472a;
+  --cm-radius: 10px;
+  --cm-radius-md: 14px;
+  --cm-radius-lg: 16px;
+  --cm-radius-xl: 18px;
+  --cm-shadow: 0 5px 14px rgba(6, 40, 58, 0.12);
+  --cm-shadow-soft: 0 2px 10px rgba(6, 40, 58, 0.05);
+  --cm-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --cm-display: 'Manrope', sans-serif;
+  --cm-header-bg: #009fe3;
+  --cm-header-grad: linear-gradient(156deg, #0079b8 0%, #005c88 48%, #00456a 100%);
+  --cm-header-glow:
+    radial-gradient(88% 78% at 84% -14%, rgba(150, 219, 252, 0.3) 0%, rgba(126, 206, 246, 0.14) 32%, rgba(126, 206, 246, 0) 66%),
+    radial-gradient(78% 70% at 4% 112%, rgba(255, 221, 0, 0.22) 0%, rgba(255, 221, 0, 0) 66%);
+  --cm-header-shadow: 0 14px 34px rgba(0, 114, 173, 0.42);
+}
+
+ion-content {
+  --background: var(--cm-canvas);
+}
+
+ion-header ion-toolbar {
+  --background: transparent;
+  --border-width: 0;
+  --min-height: 56px;
+  --color: var(--cm-ink);
+}
+
+ion-title {
+  font-family: var(--cm-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-size: 1.05rem;
+}
+
+ion-tabs ion-tab-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(74px + env(safe-area-inset-bottom));
+  border-radius: 0;
+  --border: 0;
+  --background: transparent;
+  background: transparent;
+  border-top: 0;
+  box-shadow: none;
+  padding: 0 0 env(safe-area-inset-bottom);
+  overflow: visible;
+  contain: none;
+}
+
+ion-tab-button {
+  --color: var(--cm-dim);
+  --color-selected: var(--cm-blue);
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: transparent;
+}
+
+ion-button {
+  --border-radius: 16px;
+  --box-shadow: none;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: -0.01em;
+  height: 56px;
+  font-size: 1rem;
+}
+
+ion-button[color='primary'] {
+  --background: var(--cm-blue);
+  --background-activated: var(--cm-blue-dark);
+  --color: var(--cm-on-blue);
+  --border-radius: 16px;
+}
+
+ion-button:active {
+  transform: scale(0.985);
+}
+
+ion-button[fill='outline'] {
+  --border-width: 1.5px;
+  --border-color: rgba(255, 255, 255, 0.45);
+}
+
+ion-button[fill='outline']:not(.share-outline) {
+  --color: var(--cm-on-blue);
+}
+
+ion-progress-bar {
+  --background: #d3dfe7;
+  --progress-background: var(--cm-accent);
+  border-radius: 999px;
+  height: 4px;
+}
+
+ion-back-button {
+  --color: var(--cm-ink);
+}
+
+ion-searchbar {
+  --background: #fff;
+  --border-radius: 14px;
+  --box-shadow: none;
+  --placeholder-color: var(--cm-label);
+}

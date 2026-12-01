@@ -1,0 +1,73 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Partage de frais' | t }}</h1>
+      <p>{{ 'Partagez vos dépenses entre amis.' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="people-outline" />
+          <span>{{ countLabel() }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/split-create">
+          <span class="ai"><ion-icon name="add-circle-outline" /></span>
+          <span>{{ 'Nouveau partage' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Mes partages' | t }}</div>
+
+      @if (store.list().length === 0) {
+        <div class="empty">
+          <ion-icon name="people-outline" />
+          <strong>{{ 'Aucun partage pour le moment.' | t }}</strong>
+          <small>{{ 'Créez votre premier partage.' | t }}</small>
+          <a class="cta" routerLink="/split-create">{{ 'Créer un partage' | t }}</a>
+        </div>
+      } @else {
+        <div class="list">
+          @for (s of store.list(); track s.id) {
+            <button type="button" class="card" (click)="open(s.id)">
+              <div class="top">
+                <span class="ico"><ion-icon name="people-outline" /></span>
+                <div class="titles">
+                  <strong>{{ s.title | t }}</strong>
+                  <small>{{ s.participants.length }} {{ 'Participants' | t }}</small>
+                </div>
+                <span
+                  class="pill"
+                  [class.open]="s.status === 'OPEN'"
+                  [class.settled]="s.status === 'SETTLED'"
+                >
+                  {{ statusLabel(s) | t }}
+                </span>
+              </div>
+              <div class="meta">
+                {{ 'Montant total' | t }} · {{ fcfa(s.totalAmount) }}
+              </div>
+              <div class="bar">
+                <div class="fill" [style.width.%]="store.progress(s)"></div>
+              </div>
+              <div class="foot">
+                <span>{{ progressLabel(s) }}</span>
+                <ion-icon name="chevron-forward" />
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

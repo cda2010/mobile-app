@@ -1,0 +1,50 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/fidelite"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Récompenses' | t }}</h1>
+      <p>{{ 'Échanger des points' | t }}</p>
+      <div class="badge">
+        <ion-icon name="ribbon" />
+        <span>{{ store.points().toLocaleString('fr-FR') }} pts</span>
+      </div>
+    </header>
+
+    <div class="body">
+      @if (store.rewards().length === 0) {
+        <div class="empty">
+          <ion-icon name="gift-outline" />
+          <strong>{{ 'Aucune récompense pour le moment.' | t }}</strong>
+        </div>
+      } @else {
+        <div class="list">
+          @for (r of store.rewards(); track r.id) {
+            <div class="card">
+              <span class="ico"><ion-icon [name]="r.icon" /></span>
+              <div class="txt">
+                <strong>{{ r.title | t }}</strong>
+                <small>{{ r.description | t }}</small>
+                <span class="cost">{{ r.cost.toLocaleString('fr-FR') }} pts</span>
+              </div>
+              <button
+                type="button"
+                class="go"
+                [disabled]="busy() || !store.canRedeem(r)"
+                (click)="redeem(r)"
+              >
+                {{ store.canRedeem(r) ? ('Échanger' | t) : ('Points insuffisants' | t) }}
+              </button>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,48 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button type="button" class="back" routerLink="/cotisations" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Créer une association' | t }}</h1>
+      <p>{{ 'Suivez vos cotisations d’association.' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Nom de l’association' | t }}</div>
+      <div class="field">
+        <ion-icon name="people-circle-outline" />
+        <ion-input
+          [ngModel]="name()"
+          (ngModelChange)="name.set($event ?? '')"
+          [placeholder]="'ex. Mutuelle du quartier' | t"
+        />
+      </div>
+
+      <div class="label">{{ 'Période' | t }}</div>
+      <div class="chips">
+        @for (p of periods; track p) {
+          <button
+            type="button"
+            class="chip"
+            [class.on]="period() === p"
+            (click)="period.set(p)"
+          >
+            {{ periodLabel(p) | t }}
+          </button>
+        }
+      </div>
+
+      <div class="label">{{ 'Montant de la cotisation' | t }}</div>
+      <cm-amount-slide
+        [amounts]="amounts"
+        [selected]="dueAmount()"
+        (select)="dueAmount.set($event)"
+      />
+
+      <button type="button" class="cta" [disabled]="!canSubmit()" (click)="submit()">
+        {{ 'Créer' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

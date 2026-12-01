@@ -1,0 +1,38 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/marketplace"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Mes achats' | t }}</h1>
+      <p>{{ 'Marketplace' | t }}</p>
+    </header>
+
+    <div class="body">
+      @if (store.purchases().length === 0) {
+        <div class="empty">
+          <ion-icon name="bag-handle-outline" />
+          <strong>{{ 'Aucun achat pour le moment.' | t }}</strong>
+          <a routerLink="/marketplace">{{ 'Voir les offres' | t }}</a>
+        </div>
+      } @else {
+        <div class="list">
+          @for (p of store.purchases(); track p.id) {
+            <div class="card">
+              <span class="txt">
+                <strong>{{ p.title | t }}</strong>
+                <small>{{ p.merchant }} · {{ timeLabel(p.at) }}</small>
+              </span>
+              <span class="amt">{{ fcfa(p.amount) }}</span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

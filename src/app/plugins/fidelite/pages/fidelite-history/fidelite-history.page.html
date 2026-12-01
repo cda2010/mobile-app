@@ -1,0 +1,42 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/fidelite"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Historique' | t }}</h1>
+      <p>{{ 'Gains et échanges' | t }}</p>
+    </header>
+
+    <div class="body">
+      @if (store.history().length === 0) {
+        <div class="empty">
+          <ion-icon name="time-outline" />
+          <strong>{{ 'Aucun mouvement.' | t }}</strong>
+        </div>
+      } @else {
+        <div class="list">
+          @for (m of store.history(); track m.id) {
+            <div class="card">
+              <span class="ico" [class.earn]="m.kind === 'earn'" [class.burn]="m.kind === 'redeem'">
+                <ion-icon [name]="m.kind === 'earn' ? 'arrow-up-outline' : 'gift-outline'" />
+              </span>
+              <div class="txt">
+                <strong>{{ m.label | t }}</strong>
+                <small>{{ timeLabel(m.at) }}</small>
+              </div>
+              <span class="pts" [class.earn]="m.points > 0" [class.burn]="m.points < 0">
+                {{ formatPts(m.points) }}
+              </span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

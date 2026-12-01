@@ -1,0 +1,53 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Micro-crédit' | t }}</h1>
+      <p>{{ 'Consultez votre score et votre éligibilité.' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="gauge-card">
+        <div class="label">{{ 'Votre score crédit' | t }}</div>
+        <div class="gauge">
+          <div class="arc" [style.--rotation]="gaugeRotation()"></div>
+          <div class="score">{{ store.score() }}</div>
+          <div class="sub">{{ store.scoreLabel() | t }}</div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="row">
+          <span>{{ 'Montant éligible' | t }}</span>
+          <strong>{{ fcfa(store.eligibleAmount()) }}</strong>
+        </div>
+        <div class="row">
+          <span>{{ 'Taux proposé' | t }}</span>
+          <strong>{{ store.offerRate() }} %</strong>
+        </div>
+        <div class="row">
+          <span>{{ 'Éligibilité' | t }}</span>
+          <span class="pill" [class.ok]="store.isEligible()" [class.wait]="store.status() === 'pending'">
+            {{ statusLabel() | t }}
+          </span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        class="cta"
+        [disabled]="!store.isEligible() || store.status() === 'pending'"
+        (click)="requestOffer()"
+      >
+        {{ 'Demander une offre' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

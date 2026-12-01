@@ -1,0 +1,72 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/credit-perso"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Simulateur de crédit' | t }}</h1>
+      <p>{{ 'Estimez votre mensualité.' | t }}</p>
+      <div class="hero">{{ monthlyLabel() }}</div>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Montant souhaité' | t }}</div>
+      <cm-amount-slide
+        [amounts]="amounts"
+        [selected]="amount()"
+        (select)="amount.set($event)"
+      />
+
+      <div class="label">{{ 'Durée' | t }}</div>
+      <div class="chips">
+        @for (m of months; track m) {
+          <button
+            type="button"
+            class="chip"
+            [class.on]="term() === m"
+            (click)="term.set(m)"
+          >
+            {{ m }} {{ 'mois' | t }}
+          </button>
+        }
+      </div>
+
+      <div class="label">{{ 'Taux annuel' | t }}</div>
+      <div class="rate-row">
+        <input
+          type="range"
+          min="5"
+          max="15"
+          step="0.1"
+          [value]="rate()"
+          (input)="rate.set(+$any($event.target).value)"
+        />
+        <span>{{ rate() }} %</span>
+      </div>
+
+      <div class="summary">
+        <div class="row">
+          <span>{{ 'Mensualité' | t }}</span>
+          <strong>{{ fcfa(monthly()) }}</strong>
+        </div>
+        <div class="row">
+          <span>{{ 'Coût total' | t }}</span>
+          <strong>{{ fcfa(totalCost()) }}</strong>
+        </div>
+        <div class="row soft">
+          <span>{{ 'Intérêts' | t }}</span>
+          <strong>{{ fcfa(interest()) }}</strong>
+        </div>
+      </div>
+
+      <a class="cta" routerLink="/credit-perso-request">
+        {{ 'Faire une demande' | t }}
+      </a>
+    </div>
+  </div>
+</ion-content>

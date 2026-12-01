@@ -1,0 +1,54 @@
+.page { min-height: 100%; background: var(--cm-canvas); }
+.head {
+  padding: calc(1.2rem + env(safe-area-inset-top)) 1.25rem 1.5rem;
+}
+.back {
+  width: 40px; height: 40px; border-radius: 20px; border: 0;
+  background: rgba(255,255,255,0.14); color: #fff;
+  display: grid; place-items: center; font-size: 1.15rem;
+}
+h1 {
+  margin: 1rem 0 0; font-size: 1.45rem; font-weight: 800;
+  letter-spacing: -0.03em; color: #fff;
+}
+.head > p {
+  margin: 0.35rem 0 0; opacity: 0.82; font-weight: 500; font-size: 0.8rem;
+}
+.status-row { margin-top: 1rem; }
+.status-pill {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.4rem 0.75rem; border-radius: 999px;
+  background: rgba(255,255,255,0.18); color: #fff;
+  font-size: 0.78rem; font-weight: 800;
+}
+.status-pill.VALID ion-icon { color: var(--cm-mint); }
+.status-pill.EXPIRING ion-icon { color: #ffb74d; }
+.status-pill.EXPIRED ion-icon { color: #ff8a80; }
+.body { padding: 1.15rem 1.25rem calc(2rem + env(safe-area-inset-bottom)); }
+.actions {
+  display: grid; grid-template-columns: 1fr; gap: 0.55rem; margin-bottom: 1.15rem;
+}
+.act {
+  display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 0.55rem;
+  padding: 0.95rem 1rem; border-radius: 16px; background: #fff;
+  border: 1px solid var(--cm-line); text-decoration: none;
+  font-size: 0.88rem; font-weight: 800; color: var(--cm-ink);
+}
+.ai {
+  width: 40px; height: 40px; border-radius: 14px; background: var(--cm-canvas);
+  color: var(--cm-blue); display: grid; place-items: center; font-size: 1.25rem;
+}
+.label {
+  margin: 0 0 0.55rem; font-size: 0.72rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--cm-label);
+}
+.info-card {
+  background: #fff; border: 1px solid var(--cm-line); border-radius: 16px; overflow: hidden;
+}
+.row {
+  display: flex; flex-direction: column; gap: 0.2rem;
+  padding: 0.85rem 1rem; border-bottom: 1px solid var(--cm-line);
+}
+.row:last-child { border-bottom: 0; }
+.row span { font-size: 0.72rem; font-weight: 700; color: var(--cm-label); }
+.row strong { font-size: 0.92rem; font-weight: 800; color: var(--cm-ink); line-height: 1.35; }

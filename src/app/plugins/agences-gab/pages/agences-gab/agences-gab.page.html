@@ -1,0 +1,84 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Agences & GAB' | t }}</h1>
+      <p>{{ 'Trouver une agence ou un GAB près de chez vous.' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="location-outline" />
+          <span>{{ countLabel() }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="filters">
+        @for (f of filters; track f.id) {
+          <button
+            type="button"
+            class="chip"
+            [class.on]="store.filter() === f.id"
+            (click)="onFilter(f.id)"
+          >
+            {{ f.label | t }}
+          </button>
+        }
+      </div>
+
+      <div class="search">
+        <ion-icon name="search-outline" />
+        <input
+          type="search"
+          [value]="cityInput()"
+          [placeholder]="'Rechercher par ville' | t"
+          (input)="onCityInput($any($event.target).value)"
+        />
+      </div>
+
+      <div class="label">{{ 'Agences & GAB' | t }}</div>
+
+      @if (store.filtered().length === 0) {
+        <div class="empty">
+          <ion-icon name="location-outline" />
+          <strong>{{ 'Aucun point trouvé.' | t }}</strong>
+          <small>{{ 'Essayez une autre ville ou un autre filtre.' | t }}</small>
+        </div>
+      } @else {
+        <div class="list">
+          @for (loc of store.filtered(); track loc.id) {
+            <button type="button" class="card" (click)="open(loc.id)">
+              <div class="top">
+                <span class="ico"><ion-icon [name]="typeIcon(loc.type)" /></span>
+                <div class="titles">
+                  <strong>{{ loc.name }}</strong>
+                  <small>{{ loc.city }} · {{ loc.address }}</small>
+                </div>
+                <span class="pill" [class.ok]="loc.openNow" [class.off]="!loc.openNow">
+                  {{ openStatus(loc.openNow) }}
+                </span>
+              </div>
+              <div class="meta">
+                {{ typeLabel(loc.type) | t }}
+                @if (loc.services.length) {
+                  · {{ loc.services.slice(0, 0 + 2).join(', ') }}
+                }
+              </div>
+              <div class="foot">
+                <span>{{ loc.city }}</span>
+                <ion-icon name="chevron-forward" />
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

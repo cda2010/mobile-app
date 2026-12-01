@@ -1,0 +1,61 @@
+@if (!hideHeader) {
+  <ion-header class="ion-no-border" [class.chrome-minimal]="minimalChrome">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <cm-journey-back-button
+          defaultHref="/tabs/home"
+          [inJourney]="started()"
+          (abandon)="abandonJourney()"
+          (restored)="onJourneyRestored($event)"
+        />
+      </ion-buttons>
+      @if (!minimalChrome) {
+        <ion-title>{{ title | t }}</ion-title>
+      }
+    </ion-toolbar>
+  </ion-header>
+}
+
+<ion-content [fullscreen]="immersive">
+  <div class="cm-page" [class.cm-page-flush]="immersive">
+    @if (loading()) {
+      <p2-loader [label]="'Chargement du retrait…' | t" />
+    } @else if (!started()) {
+      <div class="trf-intro">
+        @if (channelSections().length) {
+          <div class="trf-channels">
+            <cm-catalog-sections
+              [sections]="channelSections()"
+              (itemSelect)="selectChannelItem($event)"
+            />
+          </div>
+        } @else {
+          <label class="cm-field-label">{{ 'Où retirer' | t }}</label>
+          <p class="trf-empty">{{ 'Aucun canal disponible' | t }}</p>
+        }
+
+        <button
+          type="button"
+          class="cta"
+          [class.on]="canStart()"
+          [disabled]="!canStart()"
+          (click)="start()"
+        >
+          {{ 'Continuer' | t }}
+        </button>
+      </div>
+    } @else {
+      <p2-journey-renderer
+        #renderer
+        [busy]="busy()"
+        [gatewayScreen]="session.gatewayScreen()"
+        [sourceAccounts]="sourceAccounts()"
+        [sourceRail]="sourceRail()"
+        (sourceAccountChange)="onSourceAccountChange($event)"
+        (gatewayFormSubmit)="onGatewayFormSubmit($event)"
+        (confirmOtp)="onConfirmOtp($event)"
+        (done)="onDone()"
+      />
+    }
+  </div>
+</ion-content>

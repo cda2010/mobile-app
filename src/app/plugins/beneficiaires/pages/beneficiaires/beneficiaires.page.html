@@ -1,0 +1,89 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Mes bénéficiaires' | t }}</h1>
+      <p>{{ 'Carnet de transferts' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="people" />
+          <span>{{ countLabel() }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/beneficiaires-add">
+          <span class="ai"><ion-icon name="person-add-outline" /></span>
+          <span>{{ 'Ajouter' | t }}</span>
+        </a>
+      </div>
+
+      @if (loading()) {
+        <p2-loader [label]="'Chargement…' | t" />
+      } @else if (items().length === 0) {
+        <div class="empty">
+          <ion-icon name="people-outline" />
+          <strong>{{ 'beneficiaires.empty' | t }}</strong>
+          <small>{{ 'beneficiaires.emptyHint' | t }}</small>
+          <a class="cta" routerLink="/beneficiaires-add">{{
+            'Ajouter un bénéficiaire' | t
+          }}</a>
+        </div>
+      } @else {
+        <div class="search-field">
+          <ion-icon name="search-outline" aria-hidden="true" />
+          <ion-input
+            type="search"
+            inputmode="search"
+            enterkeyhint="search"
+            [ngModel]="query()"
+            (ngModelChange)="onSearch($event)"
+            [placeholder]="'Rechercher (nom, téléphone, compte…)' | t"
+            [clearInput]="true"
+            [attr.aria-label]="'Rechercher' | t"
+          />
+        </div>
+
+        @if (filtered().length === 0) {
+          <div class="empty soft">
+            <ion-icon name="search-outline" />
+            <strong>{{ 'beneficiaires.noMatch' | t }}</strong>
+            <small>{{ 'beneficiaires.noMatchHint' | t }}</small>
+          </div>
+        } @else {
+          <div class="list">
+            @for (b of filtered(); track b.id) {
+              <div class="card">
+                <button type="button" class="main" (click)="openEdit(b)">
+                  <span class="ico"><ion-icon [name]="b.icon" /></span>
+                  <span class="txt">
+                    <strong>{{ b.label }}</strong>
+                    <small>{{ b.sub || b.destinationProvider || '' }}</small>
+                  </span>
+                  <ion-icon name="create-outline" class="chev" />
+                </button>
+                <button
+                  type="button"
+                  class="xfer"
+                  [attr.aria-label]="'Transférer' | t"
+                  (click)="openTransfer(b)"
+                >
+                  <ion-icon name="swap-horizontal-outline" />
+                </button>
+              </div>
+            }
+          </div>
+        }
+      }
+    </div>
+  </div>
+</ion-content>

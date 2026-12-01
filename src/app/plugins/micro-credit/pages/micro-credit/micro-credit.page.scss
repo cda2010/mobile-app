@@ -1,0 +1,67 @@
+.page { min-height: 100%; background: var(--cm-canvas); }
+.head {
+  padding: calc(1.2rem + env(safe-area-inset-top)) 1.25rem 1.4rem;
+}
+.back {
+  width: 40px; height: 40px; border-radius: 20px; border: 0;
+  background: rgba(255,255,255,0.14); color: #fff;
+  display: grid; place-items: center; font-size: 1.15rem;
+}
+h1 {
+  margin: 1rem 0 0; font-size: 1.55rem; font-weight: 800;
+  letter-spacing: -0.03em; color: #fff;
+}
+.head > p {
+  margin: 0.35rem 0 0; opacity: 0.82; font-weight: 500; font-size: 0.8rem;
+}
+.body { padding: 1.15rem 1.25rem calc(2rem + env(safe-area-inset-bottom)); }
+.label {
+  margin: 0 0 0.75rem; font-size: 0.72rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--cm-label);
+}
+.gauge-card {
+  padding: 1.25rem; background: #fff; border: 1px solid var(--cm-line); border-radius: 18px;
+  margin-bottom: 0.85rem;
+}
+.gauge {
+  position: relative; width: 180px; height: 100px; margin: 0 auto; overflow: hidden;
+}
+.arc {
+  position: absolute; inset: 0; border-radius: 180px 180px 0 0;
+  background: conic-gradient(
+    from 180deg,
+    var(--cm-blue) 0deg,
+    var(--cm-mint) var(--rotation, 90deg),
+    var(--cm-canvas) var(--rotation, 90deg)
+  );
+  mask: radial-gradient(circle at 50% 100%, transparent 55%, #000 56%);
+  -webkit-mask: radial-gradient(circle at 50% 100%, transparent 55%, #000 56%);
+}
+.score {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  font-size: 2.2rem; font-weight: 800; color: var(--cm-ink); line-height: 1;
+}
+.sub {
+  position: absolute; left: 50%; bottom: -1.4rem; transform: translateX(-50%);
+  font-size: 0.78rem; font-weight: 700; color: var(--cm-label); white-space: nowrap;
+}
+.info-card {
+  padding: 1rem; background: #fff; border: 1px solid var(--cm-line); border-radius: 18px;
+}
+.row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.55rem 0; font-size: 0.88rem;
+}
+.row strong { font-weight: 800; color: var(--cm-ink); }
+.pill {
+  padding: 0.25rem 0.55rem; border-radius: 999px; font-size: 0.68rem; font-weight: 800;
+  background: #fdecea; color: #c62828;
+}
+.pill.ok { background: var(--cm-mint-soft); color: var(--cm-mint); }
+.pill.wait { background: #fff3e0; color: #ef6c00; }
+.cta {
+  width: 100%; margin-top: 1.25rem; height: 52px; border: 0; border-radius: 14px;
+  background: var(--cm-blue); color: var(--cm-on-blue); font-size: 0.92rem; font-weight: 800;
+  font-family: inherit;
+}
+.cta:disabled { opacity: 0.45; }

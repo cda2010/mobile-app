@@ -1,0 +1,30 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button
+        type="button"
+        class="back"
+        routerLink="/insurance"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Mes contrats' | t }}</h1>
+      <p>{{ 'Couvertures actives sur votre portefeuille.' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="cm-card card">
+        <div class="row">
+          <span class="icon"><ion-icon name="medkit-outline" /></span>
+          <span class="txt">
+            <strong>{{ 'Santé famille' | t }}</strong>
+            <small>{{ 'Actif · renouvellement le 30/09' | t }}</small>
+          </span>
+          <span class="val">2 500 F</span>
+        </div>
+      </div>
+      <p class="hint">{{ 'Aucun autre contrat pour le moment.' | t }}</p>
+    </div>
+  </div>
+</ion-content>

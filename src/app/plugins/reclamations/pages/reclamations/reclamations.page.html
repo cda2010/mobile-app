@@ -1,0 +1,61 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Réclamations' | t }}</h1>
+      <p>{{ 'Déposer une réclamation formelle.' | t }}</p>
+      <div class="badge">
+        <ion-icon name="alert-circle" />
+        <span>{{ countLabel() }}</span>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/reclamations-create">
+          <span class="ai"><ion-icon name="add-circle-outline" /></span>
+          <span>{{ 'Nouvelle réclamation' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Mes réclamations' | t }}</div>
+
+      @if (store.tickets().length === 0) {
+        <div class="empty">
+          <ion-icon name="alert-circle-outline" />
+          <strong>{{ 'Aucune réclamation.' | t }}</strong>
+          <small>{{ 'Déposer une réclamation formelle.' | t }}</small>
+          <a class="cta" routerLink="/reclamations-create">{{
+            'Nouvelle réclamation' | t
+          }}</a>
+        </div>
+      } @else {
+        <div class="list">
+          @for (t of store.tickets(); track t.id) {
+            <button type="button" class="card" (click)="open(t.id)">
+              <div class="top">
+                <span class="ico"><ion-icon name="document-text-outline" /></span>
+                <div class="titles">
+                  <strong>{{ t.subject }}</strong>
+                  <small>{{ formatDate(t.createdAt) }}</small>
+                </div>
+                <span class="pill" [class]="t.status">{{ statusLabel(t.status) | t }}</span>
+              </div>
+              <div class="foot">
+                <span>{{ t.messages.length }} message(s)</span>
+                <ion-icon name="chevron-forward" />
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

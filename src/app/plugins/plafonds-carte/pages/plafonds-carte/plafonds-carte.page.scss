@@ -1,0 +1,52 @@
+.page { min-height: 100%; background: var(--cm-canvas); }
+.head {
+  padding: calc(1.2rem + env(safe-area-inset-top)) 1.25rem 1.4rem;
+}
+.back {
+  width: 40px; height: 40px; border-radius: 20px; border: 0;
+  background: rgba(255,255,255,0.14); color: #fff;
+  display: grid; place-items: center; font-size: 1.15rem;
+}
+h1 {
+  margin: 1rem 0 0; font-size: 1.55rem; font-weight: 800;
+  letter-spacing: -0.03em; color: #fff;
+}
+.head > p {
+  margin: 0.35rem 0 0; opacity: 0.82; font-weight: 500; font-size: 0.8rem; line-height: 1.4;
+}
+.balance {
+  margin-top: 1.1rem; font-size: 1.85rem; font-weight: 800; color: #fff;
+  letter-spacing: -0.03em;
+}
+.sub {
+  margin-top: 0.25rem; font-size: 0.78rem; font-weight: 650; color: rgba(255,255,255,0.85);
+}
+.body { padding: 1.15rem 1.25rem calc(2rem + env(safe-area-inset-bottom)); }
+.section {
+  margin-bottom: 1.15rem; padding: 1rem 1.05rem; border-radius: 16px;
+  background: #fff; border: 1px solid var(--cm-line);
+}
+.section-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.95rem; font-weight: 800; color: var(--cm-ink);
+}
+.section-head span { font-size: 0.88rem; color: var(--cm-blue); }
+.hint {
+  margin: 0.35rem 0 0.75rem; font-size: 0.72rem; font-weight: 600; color: var(--cm-label);
+}
+.chips {
+  display: flex; flex-wrap: wrap; gap: 0.45rem;
+}
+.chip {
+  padding: 0.45rem 0.75rem; border-radius: 999px; border: 1px solid var(--cm-line);
+  background: var(--cm-canvas); font-size: 0.72rem; font-weight: 800;
+  color: var(--cm-ink); font-family: inherit;
+}
+.chip.on {
+  background: var(--cm-blue); color: var(--cm-on-blue); border-color: var(--cm-blue);
+}
+.cta {
+  width: 100%; height: 56px; margin-top: 0.5rem; border: 0; border-radius: 16px;
+  background: var(--cm-blue); color: var(--cm-on-blue); font-size: 1.05rem; font-weight: 800;
+  font-family: inherit;
+}

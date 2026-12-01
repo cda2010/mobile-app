@@ -1,0 +1,62 @@
+<ion-content [fullscreen]="true">
+  @if (request(); as r) {
+    <div class="page">
+      <header class="cm-gradient pattern head">
+        <button
+          type="button"
+          class="back"
+          routerLink="/demande-argent"
+          [attr.aria-label]="'Retour' | t"
+        >
+          <ion-icon name="arrow-back" />
+        </button>
+        <h1>{{ r.label | t }}</h1>
+        <p>{{ 'Détail de la demande' | t }}</p>
+        <div class="balance">{{ fcfa(r.amount) }}</div>
+        <div class="sub">
+          <span
+            class="status"
+            [class.pending]="r.status === 'PENDING'"
+            [class.paid]="r.status === 'PAID'"
+            [class.cancelled]="r.status === 'CANCELLED'"
+          >
+            {{ statusLabel() | t }}
+          </span>
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="sheet">
+          <div class="kv">
+            <span>{{ 'Statut' | t }}</span>
+            <strong>{{ statusLabel() | t }}</strong>
+          </div>
+          <div class="kv">
+            <span>{{ 'Date de création' | t }}</span>
+            <strong>{{ timeLabel(r.createdAt) }}</strong>
+          </div>
+          @if (r.note) {
+            <div class="kv last">
+              <span>{{ 'Note' | t }}</span>
+              <strong>{{ r.note | t }}</strong>
+            </div>
+          }
+        </div>
+
+        @if (r.status === 'PENDING') {
+          <div class="actions">
+            <button type="button" class="act danger" (click)="cancel()">
+              <ion-icon name="close-circle-outline" />
+              {{ 'Annuler' | t }}
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="empty-wrap">
+      <p>{{ 'Aucune demande pour le moment.' | t }}</p>
+      <a routerLink="/demande-argent-create">{{ 'Créer une demande' | t }}</a>
+    </div>
+  }
+</ion-content>

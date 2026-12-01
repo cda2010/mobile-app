@@ -1,0 +1,81 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Tontines' | t }}</h1>
+      <p>{{ 'Gérez vos cotisations, tours et invitations.' | t }}</p>
+      <div class="badge">
+        <ion-icon name="people" />
+        <span>{{ countLabel() }}</span>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/tontine-create">
+          <span class="ai"><ion-icon name="add-circle-outline" /></span>
+          <span>{{ 'Créer' | t }}</span>
+        </a>
+        <a class="act" routerLink="/tontine-join">
+          <span class="ai"><ion-icon name="enter-outline" /></span>
+          <span>{{ 'Rejoindre' | t }}</span>
+        </a>
+        <a class="act" routerLink="/tontine-pay">
+          <span class="ai"><ion-icon name="cash-outline" /></span>
+          <span>{{ 'Cotiser' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Mes tontines' | t }}</div>
+
+      @if (store.list().length === 0) {
+        <div class="empty">
+          <ion-icon name="people-circle-outline" />
+          <strong>{{ 'Aucune tontine pour le moment.' | t }}</strong>
+          <small>{{ 'Créez ou rejoignez votre première tontine.' | t }}</small>
+          <a class="cta" routerLink="/tontine-create">{{ 'Créer une tontine' | t }}</a>
+        </div>
+      } @else {
+        <div class="list">
+          @for (t of store.list(); track t.id) {
+            <button type="button" class="card" (click)="open(t.id)">
+              <div class="top">
+                <strong>{{ t.name | t }}</strong>
+                <span class="pill" [class.ok]="t.myPaid">
+                  {{ (t.myPaid ? 'Déjà cotisé' : 'À cotiser') | t }}
+                </span>
+              </div>
+              <div class="meta">
+                {{ fcfa(t.contribution) }} · {{ t.frequency | t }} ·
+                {{
+                  'tontine.round'
+                    | t: { round: t.round, total: t.totalRounds }
+                }}
+              </div>
+              <div class="bar">
+                <div
+                  class="fill"
+                  [style.width.%]="(store.paidCount(t) / t.members.length) * 100"
+                ></div>
+              </div>
+              <div class="foot">
+                <span>{{
+                  'tontine.paidOf'
+                    | t: { paid: store.paidCount(t), total: t.members.length }
+                }}</span>
+                <span>{{ 'Pot' | t }} {{ fcfa(store.pot(t)) }}</span>
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

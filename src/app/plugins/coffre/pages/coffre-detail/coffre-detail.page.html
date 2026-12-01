@@ -1,0 +1,41 @@
+<ion-content [fullscreen]="true">
+  @if (coffre(); as c) {
+    <div class="page">
+      <header class="cm-gradient pattern head">
+        <button type="button" class="back" routerLink="/coffre" [attr.aria-label]="'Retour' | t">
+          <ion-icon name="arrow-back" />
+        </button>
+        <h1>{{ c.name | t }}</h1>
+        <p>{{ goalLabel() | t }} · {{ 'Objectif' | t }} {{ fcfa(c.target) }}</p>
+        <div class="balance">{{ fcfa(c.balance) }}</div>
+        <div class="bar">
+          <div class="fill" [style.width.%]="progress()"></div>
+        </div>
+        <div class="pct">{{ 'coffre.progress' | t: { pct: progress() } }}</div>
+      </header>
+
+      <div class="body">
+        <div class="label">{{ 'Montant à déposer' | t }}</div>
+        <cm-amount-slide
+          [amounts]="amounts"
+          [selected]="amount()"
+          (select)="amount.set($event)"
+        />
+
+        <button type="button" class="cta" [disabled]="c.locked" (click)="pay()">
+          {{ 'Déposer' | t }}
+        </button>
+
+        <button type="button" class="lock" (click)="toggleLock()">
+          <ion-icon [name]="c.locked ? 'lock-open-outline' : 'lock-closed-outline'" />
+          <span>{{ (c.locked ? 'Déverrouiller' : 'Verrouiller') | t }}</span>
+        </button>
+      </div>
+    </div>
+  } @else {
+    <div class="empty-wrap">
+      <p>{{ 'Aucun coffre pour le moment.' | t }}</p>
+      <a routerLink="/coffre-create">{{ 'Créer un coffre' | t }}</a>
+    </div>
+  }
+</ion-content>

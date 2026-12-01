@@ -1,0 +1,48 @@
+<ion-content [fullscreen]="true">
+  @if (category(); as c) {
+    <div class="page">
+      <header class="cm-gradient pattern head">
+        <button
+          type="button"
+          class="back"
+          routerLink="/insights"
+          [attr.aria-label]="'Retour' | t"
+        >
+          <ion-icon name="arrow-back" />
+        </button>
+        <h1>{{ c.label | t }}</h1>
+        <p>{{ 'Détail catégorie' | t }} · {{ store.monthLabel }}</p>
+        <div class="balance">{{ fcfa(c.amount) }}</div>
+        <div class="sub">{{ shareLabel() }}</div>
+      </header>
+
+      <div class="body">
+        <div class="label">{{ 'Commerces' | t }}</div>
+        @if (merchants().length === 0) {
+          <p class="empty">{{ 'Aucune dépense dans cette catégorie.' | t }}</p>
+        } @else {
+          <div class="merchants">
+            @for (m of merchants(); track m.id) {
+              <div class="merchant-row">
+                <div class="m-info">
+                  <strong>{{ m.name }}</strong>
+                  <small>{{ fcfa(m.amount) }}</small>
+                </div>
+              </div>
+            }
+          </div>
+        }
+
+        <a class="budget-link" routerLink="/budget">
+          <ion-icon name="pie-chart-outline" />
+          {{ 'Voir mon budget' | t }}
+        </a>
+      </div>
+    </div>
+  } @else {
+    <div class="empty-wrap">
+      <p>{{ 'Aucune dépense dans cette catégorie.' | t }}</p>
+      <a routerLink="/insights">{{ 'Vue d’ensemble' | t }}</a>
+    </div>
+  }
+</ion-content>

@@ -1,0 +1,42 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button type="button" class="back" routerLink="/chequier-num" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Opposer un chèque' | t }}</h1>
+      <p>{{ 'chequier.selectHint' | t }}</p>
+    </header>
+
+    <div class="body">
+      @if (store.availableForOpposition().length === 0) {
+        <div class="empty">
+          <ion-icon name="ban-outline" />
+          <strong>{{ 'Aucun chèque disponible.' | t }}</strong>
+        </div>
+      } @else {
+        <div class="list">
+          @for (c of store.availableForOpposition(); track c.id) {
+            <button
+              type="button"
+              class="pick"
+              [class.on]="selectedId() === c.id"
+              (click)="select(c.id)"
+            >
+              <span class="num">n° {{ c.number }}</span>
+              <span class="status">{{ 'Disponible' | t }}</span>
+              @if (selectedId() === c.id) {
+                <ion-icon name="checkmark-circle" class="check" />
+              }
+            </button>
+          }
+        </div>
+
+        <button type="button" class="cta" (click)="confirm()">
+          <ion-icon name="ban-outline" />
+          {{ 'Confirmer' | t }}
+        </button>
+      }
+    </div>
+  </div>
+</ion-content>

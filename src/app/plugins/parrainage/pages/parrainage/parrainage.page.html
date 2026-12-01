@@ -1,0 +1,108 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Parrainage' | t }}</h1>
+      <p>{{ 'Invitez et gagnez des points' | t }}</p>
+      <div class="code-block">
+        <span class="kicker">{{ 'Mon code' | t }}</span>
+        <strong>{{ store.myCode() }}</strong>
+        <div class="code-actions">
+          <button type="button" class="chip" (click)="copyCode()">
+            <ion-icon name="copy-outline" />
+            {{ 'Copier' | t }}
+          </button>
+          <button type="button" class="chip" (click)="share()">
+            <ion-icon name="share-outline" />
+            {{ 'Partager' | t }}
+          </button>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="people" />
+          <span>{{ invitedLabel() }}</span>
+        </div>
+        <div class="badge soft">
+          <span>{{ earnedLabel() }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/parrainage-invite">
+          <span class="ai"><ion-icon name="person-add-outline" /></span>
+          <span>{{ 'Inviter un proche' | t }}</span>
+        </a>
+        <a class="act" routerLink="/parrainage-code">
+          <span class="ai"><ion-icon name="key-outline" /></span>
+          <span>{{ 'J’ai un code' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Comment ça marche' | t }}</div>
+      <ol class="how">
+        <li>
+          <span class="n">1</span>
+          <span>{{ 'parrainage.how1' | t }}</span>
+        </li>
+        <li>
+          <span class="n">2</span>
+          <span>{{ 'parrainage.how2' | t }}</span>
+        </li>
+        <li>
+          <span class="n">3</span>
+          <span>{{ 'parrainage.how3' | t }}</span>
+        </li>
+      </ol>
+      <p class="hint">
+        {{ 'Vous' | t }} : +{{ store.rewardParrain }} pts · {{ 'Filleul' | t }} : +{{
+          store.rewardFilleul
+        }}
+        pts
+      </p>
+
+      <div class="label hist">{{ 'Mes filleuls' | t }}</div>
+      @if (store.invites().length === 0) {
+        <div class="empty">
+          <ion-icon name="gift-outline" />
+          <strong>{{ 'Aucun filleul pour le moment.' | t }}</strong>
+        </div>
+      } @else {
+        <div class="list">
+          @for (r of store.invites(); track r.id) {
+            <button type="button" class="card" (click)="advance(r.id)">
+              <span class="ico"><ion-icon name="person-outline" /></span>
+              <span class="txt">
+                <strong>{{ r.name }}</strong>
+                <small
+                  >{{ timeLabel(r.at) }}
+                  @if (r.phone) {
+                    · {{ r.phone }}
+                  }
+                </small>
+              </span>
+              <span
+                class="pill"
+                [class.ok]="r.status === 'REWARDED'"
+                [class.warn]="r.status === 'PENDING'"
+                [class.mid]="r.status === 'JOINED'"
+              >
+                {{ store.statusLabel(r.status) | t }}
+              </span>
+            </button>
+          }
+        </div>
+        <p class="tip">{{ 'Touchez une ligne pour faire avancer le statut (démo).' | t }}</p>
+      }
+    </div>
+  </div>
+</ion-content>

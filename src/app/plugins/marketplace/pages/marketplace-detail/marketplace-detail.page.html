@@ -1,0 +1,52 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    @if (offer(); as o) {
+      <header class="cm-gradient pattern head">
+        <div class="top">
+          <button
+            type="button"
+            class="back"
+            routerLink="/marketplace"
+            [attr.aria-label]="'Retour' | t"
+          >
+            <ion-icon name="arrow-back" />
+          </button>
+          <button
+            type="button"
+            class="fav"
+            [class.on]="store.isFavorite(o.id)"
+            (click)="toggleFav()"
+          >
+            <ion-icon [name]="store.isFavorite(o.id) ? 'heart' : 'heart-outline'" />
+          </button>
+        </div>
+        <span class="ico"><ion-icon [name]="o.icon" /></span>
+        <h1>{{ o.title | t }}</h1>
+        <p>{{ o.merchant }} · {{ store.categoryLabel(o.category) | t }}</p>
+        @if (o.badge) {
+          <span class="pill">{{ o.badge }}</span>
+        }
+      </header>
+
+      <div class="body">
+        <div class="price-card">
+          <span class="kicker">{{ 'Prix' | t }}</span>
+          <strong>{{ fcfa(o.price) }}</strong>
+          @if (o.wasPrice) {
+            <s>{{ fcfa(o.wasPrice) }}</s>
+          }
+        </div>
+        <p class="desc">{{ o.description | t }}</p>
+        <button type="button" class="cta" (click)="buy()">
+          {{ 'Acheter' | t }}
+        </button>
+        <a class="link" routerLink="/marketplace-orders">{{ 'Mes achats' | t }}</a>
+      </div>
+    } @else {
+      <div class="empty">
+        <strong>{{ 'Offre introuvable.' | t }}</strong>
+        <a routerLink="/marketplace">{{ 'Retour' | t }}</a>
+      </div>
+    }
+  </div>
+</ion-content>

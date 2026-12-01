@@ -1,0 +1,250 @@
+<ion-content [fullscreen]="true">
+  <header class="cm-gradient head">
+    <h1>{{ 'Historique' | t }}</h1>
+    <p>{{ 'Toutes vos opérations, entrées et sorties confondues.' | t }}</p>
+    <div class="stats">
+      <div class="stat">
+        <div class="k">{{ 'Entrées' | t }}</div>
+        <div class="v in">+{{ formatStat(inflowTotal()) }}</div>
+      </div>
+      <div class="stat">
+        <div class="k">{{ 'Sorties' | t }}</div>
+        <div class="v">−{{ formatStat(outflowTotal()) }}</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="body">
+    <div class="search-panel">
+      <div class="search-field">
+        <ion-icon name="search-outline" aria-hidden="true" />
+        <ion-input
+          type="search"
+          inputmode="search"
+          enterkeyhint="search"
+          [placeholder]="'Rechercher (réf, téléphone…)' | t"
+          [clearInput]="true"
+          [attr.aria-label]="'Rechercher' | t"
+          (ionInput)="onSearchInput($event)"
+        />
+      </div>
+
+      <div class="chips-scroller" role="listbox" [attr.aria-label]="'Filtres' | t">
+        <div class="chips-row">
+          @for (f of filters(); track f.id) {
+            <button
+              type="button"
+              class="chip"
+              role="option"
+              [attr.aria-selected]="filterId() === f.id"
+              [class.on]="filterId() === f.id"
+              (click)="setFilter(f.id)"
+            >
+              @if (filterIcon(f.id); as icon) {
+                <ion-icon [name]="icon" />
+              }
+              <span>{{ f.label | t }}</span>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    @if (pageLabel()) {
+      <p class="page-meta">{{ pageLabel() }} {{ 'opérations' | t }}</p>
+    }
+
+    @if (loading()) {
+      <div class="empty">
+        <ion-spinner name="crescent" />
+        <p>{{ 'Chargement…' | t }}</p>
+      </div>
+    } @else if (error()) {
+      <p class="empty">{{ error() }}</p>
+      <button type="button" class="chip on retry" (click)="reload()">{{ 'Réessayer' | t }}</button>
+    } @else {
+      @for (g of groups(); track g.day) {
+        <section class="group">
+          <h3>{{ g.day | t }}</h3>
+          @for (tx of g.items; track tx.id; let last = $last) {
+            <button
+              type="button"
+              class="tx"
+              [class.last]="last"
+              (click)="openDetail(tx)"
+            >
+              <div class="tx-icon" [class.in]="tx.inflow">
+                <ion-icon
+                  [name]="tx.icon"
+                  [class.diag-up]="tx.icon === 'arrow-up-outline'"
+                  [class.diag-down]="tx.icon === 'arrow-down-outline'"
+                />
+              </div>
+              <div class="meta">
+                <strong>{{ tx.title | t }}</strong>
+                <small>{{ tx.sub | t }}</small>
+              </div>
+              <div class="amt" [class.pos]="tx.inflow">{{ tx.amount }}</div>
+              <ion-icon class="chev" name="chevron-forward-outline" />
+            </button>
+          }
+        </section>
+      }
+
+      @if (!groups().length) {
+        <p class="empty">{{ 'Aucune opération pour ce filtre.' | t }}</p>
+      }
+
+      @if (loadingMore()) {
+        <div class="more">
+          <ion-spinner name="crescent" />
+        </div>
+      }
+    }
+  </div>
+
+  <ion-infinite-scroll
+    threshold="120px"
+    [disabled]="!hasMore() || loading() || !!error()"
+    (ionInfinite)="onInfinite($event)"
+  >
+    <ion-infinite-scroll-content loadingSpinner="crescent" />
+  </ion-infinite-scroll>
+</ion-content>
+
+@if (selected(); as tx) {
+  <div class="sheet-bg" (click)="closeDetail()"></div>
+  <div class="sheet" role="dialog" [attr.aria-label]="'Détail de l’opération' | t" (click)="$event.stopPropagation()">
+    <div class="sheet-head">
+      <div>
+        <h3>{{ 'Détail de l’opération' | t }}</h3>
+        <p>{{ tx.when | t }}</p>
+      </div>
+      <button
+        type="button"
+        class="sheet-close"
+        [attr.aria-label]="'Fermer' | t"
+        (click)="closeDetail()"
+      >
+        <ion-icon name="close-outline" />
+      </button>
+    </div>
+
+    <div class="detail-hero">
+      <div class="tx-icon lg" [class.in]="tx.inflow">
+        <ion-icon
+          [name]="tx.icon"
+          [class.diag-up]="tx.icon === 'arrow-up-outline'"
+          [class.diag-down]="tx.icon === 'arrow-down-outline'"
+        />
+      </div>
+      <strong class="detail-title">{{ tx.title | t }}</strong>
+      @if (tx.agentDisplay) {
+        <p class="detail-agent">{{ tx.agentDisplay }}</p>
+      }
+      <div class="detail-amt" [class.pos]="tx.inflow">{{ tx.amount }}</div>
+      <span class="badge" [class.pending]="isPendingApproval(tx) || isResumable(tx)">
+        {{ (tx.status || 'Validée') | t }}
+      </span>
+    </div>
+
+    <div class="detail-card">
+      <div class="row">
+        <span class="k">{{ 'Type' | t }}</span>
+        <span class="v">{{ tx.type | t }}</span>
+      </div>
+      @if (tx.agentDisplay) {
+        <div class="row">
+          <span class="k">{{ 'Agent' | t }}</span>
+          <span class="v">{{ tx.agentDisplay }}</span>
+        </div>
+      }
+      <div class="row">
+        <span class="k">{{ 'Date' | t }}</span>
+        <span class="v">{{ tx.when | t }}</span>
+      </div>
+      <div class="row">
+        <span class="k">{{ 'Référence' | t }}</span>
+        <span class="v mono">{{ tx.ref }}</span>
+      </div>
+      <div class="row">
+        <span class="k">{{ tx.inflow ? ('Compte crédité' | t) : ('Compte débité' | t) }}</span>
+        <span class="v">{{ tx.account | t }}</span>
+      </div>
+      @if (tx.fee) {
+        <div class="row">
+          <span class="k">{{ 'Frais' | t }}</span>
+          <span class="v">{{ tx.fee | t }}</span>
+        </div>
+      }
+      <div class="row last">
+        <span class="k strong">{{ 'Statut' | t }}</span>
+        <span class="v accent" [class.pending]="isPendingApproval(tx) || isResumable(tx)">
+          {{ (tx.status || 'Validée') | t }}
+        </span>
+      </div>
+    </div>
+
+    @if (isPendingApproval(tx)) {
+      <button type="button" class="trail-cta" (click)="openApproval(tx)">
+        <span class="tc-icon"><ion-icon name="git-branch-outline" /></span>
+        <span class="tc-meta">
+          <strong>{{ 'Suivi de validation' | t }}</strong>
+          <small>{{ 'Voir où en est votre opération' | t }}</small>
+        </span>
+        <ion-icon class="chev" name="chevron-forward-outline" />
+      </button>
+    }
+
+    @if (isResumable(tx)) {
+      <button type="button" class="trail-cta resume-cta" (click)="resume(tx)">
+        <span class="tc-icon"><ion-icon name="play-forward-outline" /></span>
+        <span class="tc-meta">
+          <strong>{{ 'Continuer l’opération' | t }}</strong>
+          <small>{{ 'Il reste une étape pour la terminer' | t }}</small>
+        </span>
+        <ion-icon class="chev" name="chevron-forward-outline" />
+      </button>
+    }
+
+    <div class="actions">
+      @if (tx.replay && !isResumable(tx)) {
+        <button type="button" class="replay" (click)="replay(tx)">
+          <ion-icon name="refresh-outline" />
+          {{ 'Rejouer la transaction' | t }}
+        </button>
+      }
+      <button type="button" class="share" (click)="closeDetail()">
+        <ion-icon name="share-outline" />
+        {{ 'Partager le reçu' | t }}
+      </button>
+    </div>
+  </div>
+}
+
+@if (approvalOf(); as tx) {
+  <div class="sheet-bg trail-bg" (click)="closeApproval()"></div>
+  <div
+    class="sheet trail-sheet"
+    role="dialog"
+    [attr.aria-label]="'Suivi de validation' | t"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="sheet-head">
+      <div>
+        <h3>{{ 'Suivi de validation' | t }}</h3>
+        <p>{{ tx.title | t }} · {{ tx.amount }}</p>
+      </div>
+      <button
+        type="button"
+        class="sheet-close"
+        [attr.aria-label]="'Fermer' | t"
+        (click)="closeApproval()"
+      >
+        <ion-icon name="close-outline" />
+      </button>
+    </div>
+
+    <p2-approval-trail [paymentId]="tx.ref" />
+  </div>
+}

@@ -1,0 +1,89 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Tickets restaurant' | t }}</h1>
+      <p>{{ 'Gérez vos titres-resto, recharges et paiements.' | t }}</p>
+      <div class="badge">
+        <ion-icon name="restaurant" />
+        <span>{{ countLabel() }} · {{ fcfa(store.totalBalance()) }}</span>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/meal-ticket-add">
+          <span class="ai"><ion-icon name="add-circle-outline" /></span>
+          <span>{{ 'Ajouter' | t }}</span>
+        </a>
+        <a class="act" routerLink="/meal-ticket-topup">
+          <span class="ai"><ion-icon name="flash-outline" /></span>
+          <span>{{ 'Recharger' | t }}</span>
+        </a>
+        <a class="act" routerLink="/meal-ticket-pay">
+          <span class="ai"><ion-icon name="storefront-outline" /></span>
+          <span>{{ 'Payer' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Mes tickets' | t }}</div>
+
+      @if (store.cards().length === 0) {
+        <div class="empty">
+          <ion-icon name="restaurant-outline" />
+          <strong>{{ 'Aucun ticket pour le moment.' | t }}</strong>
+          <small>{{ 'Ajoutez votre premier ticket restaurant.' | t }}</small>
+          <a class="cta" routerLink="/meal-ticket-add">{{ 'Ajouter un ticket' | t }}</a>
+        </div>
+      } @else {
+        <div class="cards">
+          @for (c of store.cards(); track c.id) {
+            <button
+              type="button"
+              class="meal-card"
+              [class.on]="store.isSelected(c.id)"
+              (click)="store.select(c.id)"
+            >
+              <div class="top">
+                <span>{{ c.issuer | t }}</span>
+                <span class="chip">•••• {{ c.last4 }}</span>
+              </div>
+              <strong class="name">{{ c.label | t }}</strong>
+              <div class="row">
+                <div>
+                  <div class="k">{{ 'Solde' | t }}</div>
+                  <div class="v">{{ fcfa(c.balance) }}</div>
+                </div>
+                <div class="right">
+                  <div class="k">{{ 'Plafond du jour' | t }}</div>
+                  <div class="v blue">{{ fcfa(c.dailyLeft) }}</div>
+                </div>
+              </div>
+            </button>
+          }
+        </div>
+
+        <div class="label">{{ 'Derniers paiements' | t }}</div>
+        <div class="txs">
+          @for (tx of store.txs(); track tx.id) {
+            <div class="tx">
+              <span class="ti"><ion-icon name="restaurant-outline" /></span>
+              <span class="tt">
+                <strong>{{ tx.merchant | t }}</strong>
+                <small>{{ tx.when | t }}</small>
+              </span>
+              <span class="amt">−{{ fcfa(tx.amount) }}</span>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

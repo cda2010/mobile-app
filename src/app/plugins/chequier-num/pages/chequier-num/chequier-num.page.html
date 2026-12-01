@@ -1,0 +1,64 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Chéquier numérique' | t }}</h1>
+      <p>{{ 'Mes chèques' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="create-outline" />
+          <span>{{ countLabel() }}</span>
+        </div>
+        <div class="badge soft">
+          <span>{{ 'Disponible' | t }} · {{ store.availableCount() }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/chequier-num-request">
+          <span class="ai"><ion-icon name="add-circle-outline" /></span>
+          <span>{{ 'Demander un carnet' | t }}</span>
+        </a>
+        <a class="act" routerLink="/chequier-num-oppose">
+          <span class="ai"><ion-icon name="ban-outline" /></span>
+          <span>{{ 'Opposer un chèque' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Mes chèques' | t }}</div>
+
+      @if (store.cheques().length === 0) {
+        <div class="empty">
+          <ion-icon name="create-outline" />
+          <strong>{{ 'Aucun chèque disponible.' | t }}</strong>
+        </div>
+      } @else {
+        <div class="list">
+          @for (c of store.cheques(); track c.id) {
+            <div class="card" [class]="c.status.toLowerCase()">
+              <div class="top">
+                <span class="ico"><ion-icon [name]="statusIcon(c.status)" /></span>
+                <div class="titles">
+                  <strong>n° {{ c.number }}</strong>
+                  <small>{{ statusLabel(c.status) | t }}</small>
+                </div>
+                <span class="pill" [class]="c.status.toLowerCase()">
+                  {{ statusLabel(c.status) | t }}
+                </span>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,67 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Paiement mobile' | t }}</h1>
+      <p>
+        {{
+          'Ajoutez votre carte à Apple Pay ou Google Pay pour payer en magasin ou en ligne.'
+            | t
+        }}
+      </p>
+    </header>
+
+    <div class="body">
+      <button
+        type="button"
+        class="wallet-cta apple"
+        [class.linked]="store.state().applePayLinked"
+        (click)="toggleApple()"
+      >
+        <span class="icon-wrap">
+          <ion-icon name="logo-apple" />
+        </span>
+        <span class="text">
+          <strong>Apple Pay</strong>
+          <small>{{
+            (store.state().applePayLinked ? 'Connecté' : 'Non connecté') | t
+          }}</small>
+        </span>
+        <span class="action">{{
+          (store.state().applePayLinked
+            ? 'Déconnecter Apple Pay'
+            : 'Connecter Apple Pay') | t
+        }}</span>
+      </button>
+
+      <button
+        type="button"
+        class="wallet-cta google"
+        [class.linked]="store.state().googlePayLinked"
+        (click)="toggleGoogle()"
+      >
+        <span class="icon-wrap">
+          <ion-icon name="logo-google" />
+        </span>
+        <span class="text">
+          <strong>Google Pay</strong>
+          <small>{{
+            (store.state().googlePayLinked ? 'Connecté' : 'Non connecté') | t
+          }}</small>
+        </span>
+        <span class="action">{{
+          (store.state().googlePayLinked
+            ? 'Déconnecter Google Pay'
+            : 'Connecter Google Pay') | t
+        }}</span>
+      </button>
+    </div>
+  </div>
+</ion-content>

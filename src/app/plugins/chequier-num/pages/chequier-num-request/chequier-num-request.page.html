@@ -1,0 +1,36 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button type="button" class="back" routerLink="/chequier-num" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Demander un carnet' | t }}</h1>
+      <p>{{ 'Chéquier numérique' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="info">
+        <ion-icon name="information-circle-outline" />
+        <p>
+          Un carnet comprend 5 chèques numériques. Ils seront disponibles sous 24 à 48 h après validation (démo).
+        </p>
+      </div>
+
+      <div class="sheet">
+        <div class="kv">
+          <span>{{ 'Carnet' | t }}</span>
+          <strong>5 {{ 'chèques' | t }}</strong>
+        </div>
+        <div class="kv last">
+          <span>{{ 'Disponibles actuellement' | t }}</span>
+          <strong>{{ store.availableCount() }}</strong>
+        </div>
+      </div>
+
+      <button type="button" class="cta" (click)="submit()">
+        <ion-icon name="add-circle-outline" />
+        {{ 'Demander un carnet' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

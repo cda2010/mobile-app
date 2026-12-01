@@ -1,0 +1,66 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Insights dépenses' | t }}</h1>
+      <p>{{ store.monthLabel }}</p>
+      <div class="balance">{{ fcfa(store.total()) }}</div>
+      <div class="sub">{{ 'insights.spent' | t }}</div>
+      <div class="stats">
+        <div class="badge" [class.up]="store.isUp()" [class.down]="!store.isUp() && store.changePercent() !== 0">
+          <ion-icon [name]="store.isUp() ? 'trending-up' : store.changePercent() === 0 ? 'remove-outline' : 'trending-down'" />
+          <span>{{ changeLabel() }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/budget">
+          <span class="ai"><ion-icon name="pie-chart-outline" /></span>
+          <span>{{ 'Voir mon budget' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Par catégorie' | t }}</div>
+      <div class="categories">
+        @for (c of store.categories(); track c.id) {
+          <button type="button" class="cat-row" (click)="openCategory(c.id)">
+            <span class="ico"><ion-icon [name]="c.icon" /></span>
+            <div class="cat-info">
+              <div class="cat-top">
+                <strong>{{ c.label | t }}</strong>
+                <span>{{ fcfa(c.amount) }}</span>
+              </div>
+              <div class="bar">
+                <div class="fill" [style.width.%]="store.categoryBarWidth(c)"></div>
+              </div>
+              <small>{{ categoryShare(c) }}</small>
+            </div>
+            <ion-icon name="chevron-forward" class="chev" />
+          </button>
+        }
+      </div>
+
+      <div class="label hist">{{ 'Top dépenses' | t }}</div>
+      <div class="merchants">
+        @for (m of store.topMerchants(); track m.id; let i = $index) {
+          <div class="merchant-row">
+            <span class="rank">{{ i + 1 }}</span>
+            <div class="m-info">
+              <strong>{{ m.name }}</strong>
+              <small>{{ fcfa(m.amount) }}</small>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</ion-content>

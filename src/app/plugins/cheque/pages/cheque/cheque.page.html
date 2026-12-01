@@ -1,0 +1,114 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Demande de chéquier' | t }}</h1>
+      <p>
+        {{
+          'Délai de mise à disposition : 5 jours ouvrés. Frais : 2 500 F par carnet de 25 chèques.'
+            | t
+        }}
+      </p>
+    </header>
+
+    <div class="body">
+      <div class="cm-gradient summary">
+        <div class="sum-top">
+          <div>
+            <div class="sk">{{ 'Chèques restants' | t }}</div>
+            <div class="sv">6 <span>{{ 'sur 25' | t }}</span></div>
+          </div>
+          <div class="si"><ion-icon name="book-outline" /></div>
+        </div>
+        <div class="track"><div style="width:24%"></div></div>
+        <div class="sl">{{ 'Carnet en cours · n° 4412001 à 4412025' | t }}</div>
+      </div>
+
+      <div class="pending">
+        <ion-icon name="hourglass-outline" />
+        <div>
+          <strong>{{ 'Demande en cours' | t }}</strong>
+          <small>{{ '1 carnet · déposée le 2 septembre · retrait prévu le 9' | t }}</small>
+        </div>
+      </div>
+
+      <div class="label">{{ 'Compte à débiter' | t }}</div>
+      <div class="acct">
+        <ion-icon name="business-outline" />
+        <div class="at">
+          <strong>{{ current()?.name || '—' | t }}</strong>
+          <small>{{ current()?.sub || '' | t }}</small>
+        </div>
+        <ion-icon name="checkmark-circle" color="success" />
+      </div>
+
+      <div class="label">{{ 'Nombre de carnets' | t }}</div>
+      <div class="counts">
+        @for (n of counts; track n) {
+          <button
+            type="button"
+            class="count"
+            [class.on]="count() === n"
+            (click)="count.set(n)"
+          >
+            {{ n }}
+          </button>
+        }
+      </div>
+
+      <div class="label">{{ 'cheque.pickup' | t }}</div>
+      <div class="agencies">
+        @for (a of agencies; track a.name; let i = $index; let last = $last) {
+          <button
+            type="button"
+            class="agency"
+            [class.border]="!last"
+            (click)="agency.set(i)"
+          >
+            <span class="radio" [class.on]="agency() === i">
+              @if (agency() === i) {
+                <span></span>
+              }
+            </span>
+            <span class="at">
+              <strong>{{ a.name | t }}</strong>
+              <small>{{ a.sub | t }}</small>
+            </span>
+          </button>
+        }
+      </div>
+
+      <div class="rows">
+        @for (r of rows(); track r.k) {
+          <div class="row">
+            <span>{{ r.k | t }}</span>
+            <strong>{{ r.v }}</strong>
+          </div>
+        }
+        <div class="total">
+          <span>{{ 'Total des frais' | t }}</span>
+          <strong>{{ fcfa(totalFee()) }}</strong>
+        </div>
+      </div>
+
+      <div class="note">
+        <ion-icon name="information-circle-outline" />
+        <span>{{
+          'Les frais sont prélevés à la validation. Un SMS vous prévient dès que le carnet est disponible.'
+            | t
+        }}</span>
+      </div>
+
+      <button type="button" class="submit" (click)="submit()">
+        {{ 'Envoyer la demande' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

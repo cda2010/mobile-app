@@ -1,0 +1,102 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Alertes intelligentes' | t }}</h1>
+      <p>{{ 'Règles d’alerte' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="notifications" />
+          <span>{{ rulesOnLabel() }}</span>
+        </div>
+        @if (store.unreadCount() > 0) {
+          <div class="badge warn">
+            <span>{{ store.unreadCount() }} non lues</span>
+          </div>
+        }
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Paramètres' | t }} · {{ 'Règles d’alerte' | t }}</div>
+      <div class="rules">
+        @for (rule of store.rules(); track rule.id) {
+          <div class="rule-card">
+            <div class="rule-top">
+              <span class="ico"><ion-icon [name]="typeIcon(rule.type)" /></span>
+              <div class="titles">
+                <strong>{{ typeLabel(rule.type) | t }}</strong>
+                @if (hasThreshold(rule) && rule.threshold) {
+                  <small>{{ 'Seuil' | t }} · {{ fcfa(rule.threshold) }}</small>
+                } @else if (!hasThreshold(rule)) {
+                  <small>Rappel automatique</small>
+                }
+              </div>
+              <ion-toggle
+                [checked]="rule.enabled"
+                (ionChange)="toggleRule(rule)"
+                [attr.aria-label]="typeLabel(rule.type)"
+              />
+            </div>
+            @if (hasThreshold(rule) && rule.enabled) {
+              <button type="button" class="thresh-btn" (click)="startEditThreshold(rule)">
+                <ion-icon name="options-outline" />
+                <span>{{ 'Seuil' | t }}</span>
+              </button>
+              @if (editingRuleId() === rule.id) {
+                <div class="thresh-chips">
+                  @for (amt of thresholds; track amt) {
+                    <button
+                      type="button"
+                      class="chip"
+                      [class.on]="rule.threshold === amt"
+                      (click)="setThreshold(rule, amt)"
+                    >
+                      {{ fcfa(amt) }}
+                    </button>
+                  }
+                </div>
+              }
+            }
+          </div>
+        }
+      </div>
+
+      <div class="label notifs">{{ notifLabel() }}</div>
+      @if (store.recentNotifications().length === 0) {
+        <div class="empty">
+          <ion-icon name="notifications-off-outline" />
+          <strong>{{ 'Aucune notification.' | t }}</strong>
+        </div>
+      } @else {
+        <div class="notif-list">
+          @for (n of store.recentNotifications(); track n.id) {
+            <button
+              type="button"
+              class="notif"
+              [class.unread]="!n.read"
+              (click)="openNotification(n.id)"
+            >
+              <span class="n-ico"><ion-icon [name]="typeIcon(n.type)" /></span>
+              <div class="n-body">
+                <strong>{{ n.title | t }}</strong>
+                <p>{{ n.body | t }}</p>
+                <small>{{ timeLabel(n.at) }}</small>
+              </div>
+              @if (!n.read) {
+                <span class="dot" aria-hidden="true"></span>
+              }
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

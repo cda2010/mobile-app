@@ -1,0 +1,107 @@
+<ion-content [fullscreen]="true">
+  @if (loading()) {
+    <div class="page">
+      <header class="cm-gradient pattern head">
+        <button type="button" class="back" routerLink="/paiements-programmes" [attr.aria-label]="'Retour' | t">
+          <ion-icon name="arrow-back" />
+        </button>
+        <h1>{{ 'Détail' | t }}</h1>
+      </header>
+      <div class="body"><p2-loader [label]="'Chargement…' | t" /></div>
+    </div>
+  } @else {
+    @if (item(); as sp) {
+      <div class="page">
+        <header class="cm-gradient pattern head">
+          <button type="button" class="back" routerLink="/paiements-programmes" [attr.aria-label]="'Retour' | t">
+            <ion-icon name="arrow-back" />
+          </button>
+          <h1>{{ sp.label }}</h1>
+          <p>{{ sub(sp) }}</p>
+          <div class="balance">{{ fcfa(sp.amount) }}</div>
+          <div class="sub">
+            {{ freqLabel(sp) }} ·
+            <span [class.warn]="sp.status === 'PAUSED'">{{ statusLabel(sp) }}</span>
+          </div>
+        </header>
+
+        <div class="body">
+          <div class="sheet">
+            <div class="kv">
+              <span>{{ 'Produit' | t }}</span>
+              <strong>{{ sp.productCode }}</strong>
+            </div>
+            <div class="kv">
+              <span>{{ 'Fréquence' | t }}</span>
+              <strong>{{ freqLabel(sp) }}</strong>
+            </div>
+            <div class="kv">
+              <span>{{ 'Prochaine exécution' | t }}</span>
+              <strong>{{ formatDate(sp.nextRunAt) }}</strong>
+            </div>
+            @if (sp.destinationProvider) {
+              <div class="kv">
+                <span>{{ 'Réseau' | t }}</span>
+                <strong>{{ sp.destinationProvider }}</strong>
+              </div>
+            }
+            @if (sp.destPhone) {
+              <div class="kv">
+                <span>{{ 'Téléphone' | t }}</span>
+                <strong>{{ sp.destPhone }}</strong>
+              </div>
+            }
+            @if (sp.destAccount) {
+              <div class="kv">
+                <span>{{ 'Compte' | t }}</span>
+                <strong>{{ sp.destAccount }}</strong>
+              </div>
+            }
+            @if (sp.billerCode) {
+              <div class="kv">
+                <span>{{ 'Facturier' | t }}</span>
+                <strong>{{ sp.billerCode }}</strong>
+              </div>
+            }
+            @if (sp.subscriberReference) {
+              <div class="kv">
+                <span>{{ 'Référence' | t }}</span>
+                <strong>{{ sp.subscriberReference }}</strong>
+              </div>
+            }
+            @if (sp.sourceRail) {
+              <div class="kv last">
+                <span>{{ 'Source' | t }}</span>
+                <strong>{{ sp.sourceRail }}</strong>
+              </div>
+            }
+          </div>
+
+          <div class="actions">
+            @if (sp.status === 'ACTIVE') {
+              <button type="button" class="act" [disabled]="busy()" (click)="pause()">
+                <ion-icon name="pause-circle-outline" />
+                {{ 'Suspendre' | t }}
+              </button>
+            }
+            @if (sp.status === 'PAUSED') {
+              <button type="button" class="act primary" [disabled]="busy()" (click)="resume()">
+                <ion-icon name="play-circle-outline" />
+                {{ 'Reprendre' | t }}
+              </button>
+            }
+            <button type="button" class="act danger" [disabled]="busy()" (click)="remove()">
+              <ion-icon name="trash-outline" />
+              {{ 'Supprimer' | t }}
+            </button>
+          </div>
+        </div>
+      </div>
+    } @else {
+      <div class="empty-wrap">
+        <p>{{ 'schedule.empty' | t }}</p>
+        <a routerLink="/paiements-programmes">{{ 'Mes paiements programmés' | t }}</a>
+      </div>
+    }
+  }
+</ion-content>

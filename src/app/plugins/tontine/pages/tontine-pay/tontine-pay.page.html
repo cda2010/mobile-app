@@ -1,0 +1,105 @@
+@if (started() && !hideHeader) {
+  <ion-header class="ion-no-border" [class.chrome-minimal]="minimalChrome">
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <cm-journey-back-button
+          defaultHref="/tontine-pay"
+          [inJourney]="started()"
+          (abandon)="abandonJourney()"
+          (restored)="onJourneyRestored($event)"
+        />
+      </ion-buttons>
+      @if (!minimalChrome) {
+        <ion-title>{{ title | t }}</ion-title>
+      }
+    </ion-toolbar>
+  </ion-header>
+}
+
+<ion-content [fullscreen]="true">
+  @if (started()) {
+    <div class="cm-page" [class.cm-page-flush]="immersive">
+      @if (busy() && !session.gatewayScreen()) {
+        <p2-loader [label]="'Ouverture de la cotisation…' | t" />
+      }
+      <p2-journey-renderer
+        #renderer
+        [busy]="busy()"
+        [gatewayScreen]="session.gatewayScreen()"
+        (gatewayFormSubmit)="onGatewayFormSubmit($event)"
+        (confirmOtp)="onConfirmOtp($event)"
+        (done)="onDone()"
+      />
+    </div>
+  } @else {
+  <div class="page">
+    <header class="plain">
+      <button type="button" class="back" routerLink="/tontine" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Payer ma cotisation' | t }}</h1>
+      <p>{{ 'Versement du tour en cours' | t }}</p>
+    </header>
+
+    <div class="body">
+      @if (store.list().length === 0) {
+        <div class="empty">
+          <strong>{{ 'Aucune tontine pour le moment.' | t }}</strong>
+          <a class="link" routerLink="/tontine-create">{{ 'Créer une tontine' | t }}</a>
+        </div>
+      } @else {
+        <div class="label">{{ 'Mes tontines' | t }}</div>
+        <div class="products">
+          @for (t of store.list(); track t.id; let last = $last) {
+            <button
+              type="button"
+              class="product"
+              [class.on]="store.isSelected(t.id)"
+              [class.last]="last"
+              (click)="store.select(t.id)"
+            >
+              <span class="pi"><ion-icon name="people-circle-outline" /></span>
+              <span class="pt">
+                <strong>{{ t.name | t }}</strong>
+                <small
+                  >{{ fcfa(t.contribution) }} ·
+                  {{ (t.myPaid ? 'Déjà cotisé' : 'À cotiser') | t }}</small
+                >
+              </span>
+            </button>
+          }
+        </div>
+
+        @if (store.selected(); as t) {
+          <div class="summary">
+            <div class="row">
+              <span>{{ 'Cotisation' | t }}</span>
+              <strong>{{ fcfa(t.contribution) }}</strong>
+            </div>
+            <div class="row">
+              <span>{{ 'Pot du tour' | t }}</span>
+              <strong>{{ fcfa(store.pot(t)) }}</strong>
+            </div>
+            <div class="row last">
+              <span>{{ 'Prochain bénéficiaire' | t }}</span>
+              <strong>{{ store.nextBeneficiary(t) | t }}</strong>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="cta"
+            [disabled]="t.myPaid || busy()"
+            (click)="submit()"
+          >
+            {{ (t.myPaid ? 'Déjà cotisé' : 'Cotiser') | t }}
+            @if (!t.myPaid) {
+              · {{ fcfa(t.contribution) }}
+            }
+          </button>
+        }
+      }
+    </div>
+  </div>
+  }
+</ion-content>

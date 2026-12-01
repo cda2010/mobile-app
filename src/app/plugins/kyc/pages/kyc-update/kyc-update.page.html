@@ -1,0 +1,52 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button type="button" class="back" routerLink="/kyc" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Mettre à jour le dossier' | t }}</h1>
+      <p>{{ 'Vérifiez vos informations d’identité.' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Type de pièce' | t }}</div>
+      <div class="chips">
+        @for (t of idTypes; track t) {
+          <button
+            type="button"
+            class="chip"
+            [class.on]="idType() === t"
+            (click)="idType.set(t)"
+          >
+            {{ t | t }}
+          </button>
+        }
+      </div>
+
+      <div class="label">{{ 'Date d’expiration' | t }}</div>
+      <div class="field">
+        <ion-icon name="calendar-outline" />
+        <ion-input
+          type="date"
+          [ngModel]="expiryDate()"
+          (ngModelChange)="expiryDate.set($event ?? '')"
+        />
+      </div>
+
+      <div class="label">{{ 'Adresse' | t }}</div>
+      <div class="field area">
+        <ion-icon name="location-outline" />
+        <ion-textarea
+          [ngModel]="address()"
+          (ngModelChange)="address.set($event ?? '')"
+          [autoGrow]="true"
+          rows="3"
+        />
+      </div>
+
+      <button type="button" class="cta" (click)="submit()">
+        {{ 'Enregistrer' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

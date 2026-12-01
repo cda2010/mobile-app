@@ -1,0 +1,77 @@
+<ion-content [fullscreen]="true">
+  @if (challenge(); as c) {
+    <div class="page">
+      <header class="cm-gradient pattern head">
+        <button
+          type="button"
+          class="back"
+          routerLink="/epargne-challenge"
+          [attr.aria-label]="'Retour' | t"
+        >
+          <ion-icon name="arrow-back" />
+        </button>
+        <h1>{{ c.title | t }}</h1>
+        <p>{{ daysLabel() }} · {{ 'Objectif' | t }} {{ fcfa(c.targetAmount) }}</p>
+        <div class="balance">{{ fcfa(c.savedAmount) }}</div>
+        <div class="sub">
+          {{ 'Épargné' | t }} · {{ 'Restant' | t }} {{ fcfa(store.remaining(c)) }}
+        </div>
+        <div class="bar">
+          <div
+            class="fill"
+            [class.done]="c.status === 'DONE'"
+            [style.width.%]="progress()"
+          ></div>
+        </div>
+        <div class="pct">
+          {{
+            (c.status === 'DONE' ? 'challenge.done' : 'challenge.progress')
+              | t: { pct: progress() }
+          }}
+        </div>
+      </header>
+
+      <div class="body">
+        @if (c.status === 'ACTIVE') {
+          <div class="label">{{ 'Montant du versement' | t }}</div>
+          <cm-amount-slide
+            [amounts]="amounts"
+            [selected]="amount()"
+            (select)="amount.set($event)"
+          />
+
+          <button type="button" class="cta" (click)="addDeposit()">
+            {{ 'Ajouter un versement' | t }}
+          </button>
+        } @else {
+          <div class="done-banner">
+            <ion-icon name="trophy-outline" />
+            <strong>{{ 'Défi terminé' | t }}</strong>
+            <small>{{ 'challenge.completedBody' | t: { title: c.title } }}</small>
+          </div>
+        }
+
+        <div class="label hist">{{ 'Historique' | t }}</div>
+        @if (history().length === 0) {
+          <p class="empty-hist">{{ 'Aucun versement encore.' | t }}</p>
+        } @else {
+          <div class="hist-list">
+            @for (d of history(); track d.id) {
+              <div class="hist-row">
+                <div>
+                  <strong>+ {{ fcfa(d.amount) }}</strong>
+                  <small>{{ timeLabel(d.at) }}</small>
+                </div>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="empty-wrap">
+      <p>{{ 'Aucun défi pour le moment.' | t }}</p>
+      <a routerLink="/epargne-challenge-create">{{ 'Créer un défi' | t }}</a>
+    </div>
+  }
+</ion-content>

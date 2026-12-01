@@ -1,0 +1,56 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button type="button" class="back" routerLink="/livret" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Simulateur d’intérêts' | t }}</h1>
+      <p>{{ 'livret.rate' | t: { rate: store.state().rateApr } }}</p>
+      <div class="balance">{{ fcfa(interest()) }}</div>
+      <div class="sub">{{ 'Intérêts estimés' | t }}</div>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Montant' | t }}</div>
+      <div class="chips">
+        @for (a of amounts; track a) {
+          <button
+            type="button"
+            class="chip"
+            [class.on]="amount() === a"
+            (click)="amount.set(a)"
+          >
+            {{ fcfa(a) }}
+          </button>
+        }
+      </div>
+
+      <div class="label">{{ 'Durée' | t }}</div>
+      <div class="chips">
+        @for (m of monthsOptions; track m) {
+          <button
+            type="button"
+            class="chip"
+            [class.on]="months() === m"
+            (click)="months.set(m)"
+          >
+            {{ m }} {{ 'mois' | t }}
+          </button>
+        }
+      </div>
+
+      <div class="result">
+        <span>{{ 'Montant' | t }}</span>
+        <strong>{{ fcfa(amount()) }}</strong>
+        <span>{{ 'Durée' | t }}</span>
+        <strong>{{ months() }} {{ 'mois' | t }}</strong>
+        <span>{{ 'Intérêts estimés' | t }}</span>
+        <strong class="pos">{{ fcfa(interest()) }}</strong>
+      </div>
+
+      <button type="button" class="cta" (click)="runSimulation()">
+        {{ 'Lancer la simulation' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

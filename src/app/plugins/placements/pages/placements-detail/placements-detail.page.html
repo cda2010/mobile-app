@@ -1,0 +1,38 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/placements"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      @if (fund(); as f) {
+        <h1>{{ f.name | t }}</h1>
+        <p>{{ f.description | t }}</p>
+        <div class="hero">+{{ f.ytdReturn }} % <small>{{ 'Performance YTD' | t }}</small></div>
+      }
+    </header>
+
+    <div class="body">
+      @if (fund(); as f) {
+        <div class="summary">
+          <div class="row">
+            <span>{{ 'Risque' | t }}</span>
+            <strong>{{ riskLabel() | t }}</strong>
+          </div>
+          <div class="row">
+            <span>{{ 'Montant minimum' | t }}</span>
+            <strong>{{ fcfa(f.minAmount) }}</strong>
+          </div>
+        </div>
+
+        <a class="cta" [routerLink]="['/placements-subscribe']" [queryParams]="{ id: f.id }">
+          {{ 'Souscrire' | t }}
+        </a>
+      }
+    </div>
+  </div>
+</ion-content>

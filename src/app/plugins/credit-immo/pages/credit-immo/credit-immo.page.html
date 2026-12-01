@@ -1,0 +1,58 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Crédit immobilier' | t }}</h1>
+      <p>{{ 'Suivez vos remboursements.' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="home" />
+          <span>{{ countLabel() }}</span>
+        </div>
+        <div class="badge soft">
+          <span>{{ 'Capital restant' | t }} · {{ fcfa(store.totalRemaining()) }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Mes prêts immobiliers' | t }}</div>
+
+      @if (store.loans().length === 0) {
+        <div class="empty">
+          <ion-icon name="home-outline" />
+          <strong>{{ 'Aucun prêt immobilier.' | t }}</strong>
+        </div>
+      } @else {
+        <div class="list">
+          @for (l of store.loans(); track l.id) {
+            <button type="button" class="card" (click)="open(l.id)">
+              <div class="top">
+                <span class="ico"><ion-icon name="home-outline" /></span>
+                <div class="titles">
+                  <strong>{{ l.propertyLabel | t }}</strong>
+                  <small>{{ 'Taux' | t }} · {{ l.rate }} %</small>
+                </div>
+                <ion-icon name="chevron-forward" class="chev" />
+              </div>
+              <div class="meta">
+                {{ 'Capital restant' | t }} {{ fcfa(l.remainingCapital) }}
+              </div>
+              <div class="meta">
+                {{ 'Prochaine mensualité' | t }} {{ fcfa(l.nextInstallment) }} ·
+                {{ 'Fin du prêt' | t }} {{ dateLabel(l.endDate) }}
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,26 @@
+.page { min-height: 100%; background: var(--cm-canvas); }
+.plain {
+  padding: calc(1.2rem + env(safe-area-inset-top)) 1.25rem 1.35rem; background: #fff;
+}
+.back {
+  width: 40px; height: 40px; border-radius: 20px; border: 1px solid var(--cm-line);
+  background: #fff; color: var(--cm-ink); display: grid; place-items: center; font-size: 1.15rem;
+}
+h1 {
+  margin: 1rem 0 0; font-size: 1.85rem; font-weight: 800; letter-spacing: -0.03em; color: var(--cm-ink);
+}
+p { margin: 0.4rem 0 0; font-size: 0.82rem; font-weight: 500; color: var(--cm-faint); line-height: 1.45; }
+.body { padding: 0.85rem 1.25rem calc(2rem + env(safe-area-inset-bottom)); }
+.card { padding: 0.2rem 0.35rem; border-radius: 18px; }
+.row {
+  display: flex; align-items: center; gap: 0.85rem; padding: 0.9rem 0.5rem;
+}
+.icon {
+  width: 42px; height: 42px; border-radius: 14px; background: var(--cm-canvas);
+  display: grid; place-items: center; font-size: 1.2rem; color: var(--cm-ink);
+}
+.txt { flex: 1; min-width: 0; }
+.txt strong { display: block; font-size: 0.92rem; font-weight: 700; color: var(--cm-ink); }
+.txt small { display: block; margin-top: 0.15rem; font-size: 0.72rem; color: var(--cm-label); font-weight: 600; }
+.val { font-size: 0.88rem; font-weight: 800; color: var(--cm-ink); }
+.hint { margin: 1rem 0.25rem 0; font-size: 0.8rem; color: var(--cm-label); font-weight: 500; }

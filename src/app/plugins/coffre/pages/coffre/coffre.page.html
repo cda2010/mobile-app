@@ -1,0 +1,71 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Coffre' | t }}</h1>
+      <p>{{ 'Mettez de côté pour un objectif.' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="lock-closed" />
+          <span>{{ countLabel() }}</span>
+        </div>
+        <div class="badge soft">
+          <span>{{ 'Solde total' | t }} · {{ fcfa(store.totalBalance()) }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/coffre-create">
+          <span class="ai"><ion-icon name="add-circle-outline" /></span>
+          <span>{{ 'Créer' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Mes coffres' | t }}</div>
+
+      @if (store.list().length === 0) {
+        <div class="empty">
+          <ion-icon name="lock-closed-outline" />
+          <strong>{{ 'Aucun coffre pour le moment.' | t }}</strong>
+          <small>{{ 'Créez votre premier coffre d’épargne.' | t }}</small>
+          <a class="cta" routerLink="/coffre-create">{{ 'Créer un coffre' | t }}</a>
+        </div>
+      } @else {
+        <div class="list">
+          @for (c of store.list(); track c.id) {
+            <button type="button" class="card" (click)="open(c.id)">
+              <div class="top">
+                <strong>{{ c.name | t }}</strong>
+                <span class="pill" [class.ok]="!c.locked">
+                  {{ (c.locked ? 'Coffre verrouillé' : goalLabel(c.goal)) | t }}
+                </span>
+              </div>
+              <div class="meta">
+                {{ 'Solde' | t }} {{ fcfa(c.balance) }} · {{ 'Objectif' | t }}
+                {{ fcfa(c.target) }}
+              </div>
+              <div class="bar">
+                <div class="fill" [style.width.%]="store.progress(c)"></div>
+              </div>
+              <div class="foot">
+                <span>{{
+                  'coffre.progress' | t: { pct: store.progress(c) }
+                }}</span>
+                <ion-icon [name]="c.locked ? 'lock-closed' : 'chevron-forward'" />
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

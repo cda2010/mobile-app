@@ -1,0 +1,83 @@
+.page { min-height: 100%; background: var(--cm-canvas); }
+.head {
+  padding: calc(1.2rem + env(safe-area-inset-top)) 1.25rem 1.4rem;
+}
+.back {
+  width: 40px; height: 40px; border-radius: 20px; border: 0;
+  background: rgba(255,255,255,0.14); color: #fff;
+  display: grid; place-items: center; font-size: 1.15rem;
+}
+h1 {
+  margin: 1rem 0 0; font-size: 1.45rem; font-weight: 800;
+  letter-spacing: -0.03em; color: #fff;
+}
+.head > p {
+  margin: 0.35rem 0 0; opacity: 0.82; font-weight: 500; font-size: 0.8rem;
+}
+.stats { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 0.95rem; }
+.badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.4rem 0.75rem; border-radius: 999px;
+  background: rgba(255,255,255,0.16); font-size: 0.72rem; font-weight: 800; color: #fff;
+  text-decoration: none;
+}
+.badge.soft { background: rgba(255,255,255,0.1); }
+.badge ion-icon { color: var(--cm-accent); }
+.body { padding: 1.05rem 1.25rem calc(2rem + env(safe-area-inset-bottom)); }
+.chips {
+  display: flex; gap: 0.45rem; overflow-x: auto; padding-bottom: 0.35rem;
+  margin-bottom: 0.85rem; scrollbar-width: none;
+}
+.chips::-webkit-scrollbar { display: none; }
+.chip {
+  display: inline-flex; align-items: center; gap: 0.3rem; flex: none;
+  height: 34px; padding: 0 0.8rem; border-radius: 999px;
+  border: 1px solid var(--cm-line); background: #fff;
+  font-size: 0.75rem; font-weight: 800; font-family: inherit; color: var(--cm-ink);
+}
+.chip.on {
+  background: var(--cm-blue); border-color: var(--cm-blue); color: #fff;
+}
+.chip ion-icon { font-size: 0.95rem; }
+.label {
+  margin: 0 0 0.55rem; font-size: 0.72rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--cm-label);
+}
+.list { display: flex; flex-direction: column; gap: 0.55rem; }
+.card {
+  display: flex; align-items: center; gap: 0.7rem; width: 100%;
+  padding: 0.85rem 0.85rem; border-radius: 14px; border: 1px solid var(--cm-line);
+  background: #fff; text-align: left; font-family: inherit; color: inherit;
+}
+.ico {
+  width: 42px; height: 42px; border-radius: 14px; flex: none;
+  background: var(--cm-canvas); color: var(--cm-blue);
+  display: grid; place-items: center; font-size: 1.2rem;
+}
+.txt { flex: 1; min-width: 0; }
+.txt strong {
+  display: block; font-size: 0.88rem; font-weight: 800; color: var(--cm-ink);
+  line-height: 1.25;
+}
+.txt small {
+  display: block; margin-top: 0.15rem; font-size: 0.7rem; font-weight: 600;
+  color: var(--cm-label);
+}
+.price {
+  display: flex; flex-direction: column; align-items: flex-end; gap: 0.1rem;
+  flex: none;
+}
+.price em {
+  font-style: normal; font-size: 0.62rem; font-weight: 800;
+  color: #ef6c00; background: #fff3e0; padding: 0.1rem 0.35rem; border-radius: 999px;
+}
+.price b { font-size: 0.82rem; font-weight: 800; color: var(--cm-ink); }
+.price s {
+  font-size: 0.68rem; font-weight: 600; color: var(--cm-faint);
+}
+.fav {
+  width: 34px; height: 34px; border-radius: 17px; border: 0; flex: none;
+  background: var(--cm-canvas); color: var(--cm-faint);
+  display: grid; place-items: center; font-size: 1.05rem;
+}
+.fav.on { color: #e53935; background: #fdecea; }

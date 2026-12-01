@@ -1,0 +1,69 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/scolarite"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Payer les frais' | t }}</h1>
+      <p>{{ 'Établissement, élève, montant et trimestre.' | t }}</p>
+      <div class="balance">{{ fcfa(amount()) }}</div>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Établissement' | t }}</div>
+      <div class="field">
+        <ion-icon name="school-outline" />
+        <ion-select
+          [ngModel]="schoolId()"
+          (ngModelChange)="schoolId.set($event)"
+          interface="action-sheet"
+          [placeholder]="'scolarite.pickSchool' | t"
+        >
+          @for (s of store.schools(); track s.id) {
+            <ion-select-option [value]="s.id">{{ s.name }} — {{ s.city }}</ion-select-option>
+          }
+        </ion-select>
+      </div>
+
+      <div class="label">{{ 'Nom de l’élève' | t }}</div>
+      <div class="field">
+        <ion-icon name="person-outline" />
+        <ion-input
+          [ngModel]="studentName()"
+          (ngModelChange)="studentName.set($event ?? '')"
+          [placeholder]="'ex. Aminata Ouédraogo' | t"
+        />
+      </div>
+
+      <div class="label">{{ 'Trimestre' | t }}</div>
+      <div class="chips">
+        @for (t of terms; track t) {
+          <button
+            type="button"
+            class="chip"
+            [class.on]="term() === t"
+            (click)="term.set(t)"
+          >
+            {{ t | t }}
+          </button>
+        }
+      </div>
+
+      <div class="label">{{ 'Montant' | t }}</div>
+      <cm-amount-slide
+        [amounts]="amounts"
+        [selected]="amount()"
+        (select)="amount.set($event)"
+      />
+
+      <button type="button" class="cta" [disabled]="!canSubmit()" (click)="submit()">
+        {{ 'Payer' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,82 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Pharmacies de garde' | t }}</h1>
+      <p>{{ 'Trouver une pharmacie ouverte près de chez vous.' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="medkit-outline" />
+          <span>{{ countLabel() }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="filters">
+        @for (f of filters; track f.id) {
+          <button
+            type="button"
+            class="chip"
+            [class.on]="store.filter() === f.id"
+            (click)="onFilter(f.id)"
+          >
+            {{ f.label | t }}
+          </button>
+        }
+      </div>
+
+      <div class="search">
+        <ion-icon name="search-outline" />
+        <input
+          type="search"
+          [value]="queryInput()"
+          [placeholder]="'Rechercher une ville ou un quartier' | t"
+          (input)="onQueryInput($any($event.target).value)"
+        />
+      </div>
+
+      <div class="label">{{ 'Pharmacies de garde' | t }}</div>
+
+      @if (store.filtered().length === 0) {
+        <div class="empty">
+          <ion-icon name="medkit-outline" />
+          <strong>{{ 'Aucune pharmacie trouvée.' | t }}</strong>
+          <small>{{ 'Essayez une autre ville ou un autre filtre.' | t }}</small>
+        </div>
+      } @else {
+        <div class="list">
+          @for (ph of store.filtered(); track ph.id) {
+            <button type="button" class="card" (click)="open(ph.id)">
+              <div class="top">
+                <span class="ico"><ion-icon name="medkit-outline" /></span>
+                <div class="titles">
+                  <strong>{{ ph.name }}</strong>
+                  <small>{{ ph.district }} · {{ ph.city }}</small>
+                </div>
+                <span class="pill" [class.ok]="ph.onDuty" [class.off]="!ph.onDuty">
+                  {{ dutyStatus(ph.onDuty) }}
+                </span>
+              </div>
+              <div class="meta">
+                {{ dutyLabel(ph.duty) | t }}
+                · {{ openUntil(ph.openUntil) }}
+              </div>
+              <div class="foot">
+                <span>{{ ph.address }}</span>
+                <ion-icon name="chevron-forward" />
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,62 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Mes paiements programmés' | t }}</h1>
+      <p>{{ 'Mandats récurrents' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="calendar" />
+          <span>{{ countLabel() }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      @if (loading()) {
+        <p2-loader [label]="'Chargement…' | t" />
+      } @else if (items().length === 0) {
+        <div class="empty">
+          <ion-icon name="calendar-outline" />
+          <strong>{{ 'schedule.empty' | t }}</strong>
+          <small>{{ 'schedule.emptyHint' | t }}</small>
+        </div>
+      } @else {
+        <div class="list">
+          @for (row of items(); track row.id) {
+            <button type="button" class="card" (click)="open(row)">
+              <div class="top">
+                <span class="ico"><ion-icon [name]="icon(row)" /></span>
+                <div class="titles">
+                  <strong>{{ row.label }}</strong>
+                  <small>{{ sub(row) }}</small>
+                </div>
+                <span
+                  class="pill"
+                  [class.ok]="row.status === 'ACTIVE'"
+                  [class.warn]="row.status === 'PAUSED'"
+                >
+                  {{ statusLabel(row) }}
+                </span>
+              </div>
+              <div class="meta">
+                {{ fcfa(row.amount) }} · {{ freqLabel(row) }}
+              </div>
+              <div class="foot">
+                <span>{{ nextLabel(row) }}</span>
+                <ion-icon name="chevron-forward" />
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,75 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Marketplace' | t }}</h1>
+      <p>{{ 'Boutique partenaires' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="bag-handle" />
+          <span>{{ countLabel() }}</span>
+        </div>
+        <a class="badge soft" routerLink="/marketplace-orders">
+          <ion-icon name="receipt-outline" />
+          <span>{{ 'Mes achats' | t }}</span>
+        </a>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="chips" role="tablist">
+        @for (f of filters; track f) {
+          <button
+            type="button"
+            class="chip"
+            [class.on]="store.category() === f"
+            (click)="store.setCategory(f)"
+          >
+            @if (f !== 'all') {
+              <ion-icon [name]="categoryIcons[f]" />
+            }
+            {{ store.categoryLabel(f) | t }}
+          </button>
+        }
+      </div>
+
+      <div class="label">{{ 'Offres' | t }}</div>
+      <div class="list">
+        @for (o of store.filtered(); track o.id) {
+          <button type="button" class="card" (click)="open(o.id)">
+            <span class="ico"><ion-icon [name]="o.icon" /></span>
+            <span class="txt">
+              <strong>{{ o.title | t }}</strong>
+              <small>{{ o.merchant }} · {{ store.categoryLabel(o.category) | t }}</small>
+            </span>
+            <span class="price">
+              @if (o.badge) {
+                <em>{{ o.badge }}</em>
+              }
+              <b>{{ fcfa(o.price) }}</b>
+              @if (o.wasPrice) {
+                <s>{{ fcfa(o.wasPrice) }}</s>
+              }
+            </span>
+            <button
+              type="button"
+              class="fav"
+              [class.on]="store.isFavorite(o.id)"
+              [attr.aria-label]="'Favoris' | t"
+              (click)="toggleFav(o.id, $event)"
+            >
+              <ion-icon [name]="store.isFavorite(o.id) ? 'heart' : 'heart-outline'" />
+            </button>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</ion-content>

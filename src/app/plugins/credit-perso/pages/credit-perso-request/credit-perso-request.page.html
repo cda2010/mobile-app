@@ -1,0 +1,55 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/credit-perso"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Demande de crédit' | t }}</h1>
+      <p>{{ 'Renseignez votre projet de financement.' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Montant souhaité' | t }}</div>
+      <cm-amount-slide
+        [amounts]="amounts"
+        [selected]="amount()"
+        (select)="amount.set($event)"
+      />
+
+      <div class="label">{{ 'Durée' | t }}</div>
+      <div class="chips">
+        @for (m of months; track m) {
+          <button
+            type="button"
+            class="chip"
+            [class.on]="term() === m"
+            (click)="term.set(m)"
+          >
+            {{ m }} {{ 'mois' | t }}
+          </button>
+        }
+      </div>
+
+      <div class="label">{{ 'Objet du crédit' | t }}</div>
+      <select class="field" [ngModel]="purpose()" (ngModelChange)="purpose.set($event)">
+        @for (p of purposes; track p) {
+          <option [value]="p">{{ p | t }}</option>
+        }
+      </select>
+
+      <div class="preview">
+        <span>{{ 'Mensualité estimée' | t }}</span>
+        <strong>{{ fcfa(monthly()) }}</strong>
+      </div>
+
+      <button type="button" class="cta" (click)="submit()">
+        {{ 'Envoyer la demande' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

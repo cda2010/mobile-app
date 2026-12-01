@@ -1,0 +1,83 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button type="button" class="back" routerLink="/diaspora" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Suivre un envoi' | t }}</h1>
+      <p>{{ 'Saisissez la référence reçue par SMS ou e-mail.' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Référence de retrait' | t }}</div>
+      <div class="field">
+        <ion-icon name="search-outline" />
+        <ion-input
+          [ngModel]="reference()"
+          (ngModelChange)="reference.set($event ?? '')"
+          [placeholder]="'ex. WU-784512' | t"
+          (keyup.enter)="search()"
+        />
+      </div>
+
+      <button type="button" class="cta" [disabled]="!reference().trim()" (click)="search()">
+        {{ 'Rechercher' | t }}
+      </button>
+
+      @if (searched()) {
+        @if (found(); as t) {
+          <div class="result">
+            <div class="sheet">
+              <div class="kv">
+                <span>{{ 'Expéditeur' | t }}</span>
+                <strong>{{ t.sender }}</strong>
+              </div>
+              <div class="kv">
+                <span>{{ 'Corridor' | t }}</span>
+                <strong>{{ t.corridor }}</strong>
+              </div>
+              <div class="kv">
+                <span>{{ 'Opérateur' | t }}</span>
+                <strong>{{ providerLabel(t) }}</strong>
+              </div>
+              <div class="kv">
+                <span>{{ 'Montant' | t }}</span>
+                <strong>{{ fcfa(t.amount) }}</strong>
+              </div>
+              <div class="kv">
+                <span>{{ 'Référence' | t }}</span>
+                <strong>{{ t.reference }}</strong>
+              </div>
+              <div class="kv last">
+                <span>{{ 'Statut' | t }}</span>
+                <strong
+                  [class.ready]="t.status === 'READY'"
+                  [class.collected]="t.status === 'COLLECTED'"
+                >
+                  {{ statusLabel(t.status) }}
+                </strong>
+              </div>
+            </div>
+
+            @if (t.status === 'READY') {
+              <button type="button" class="cta collect" (click)="collect()">
+                {{ 'Retirer' | t }} · {{ fcfa(t.amount) }}
+              </button>
+            }
+            @if (t.status === 'COLLECTED') {
+              <div class="done">
+                <ion-icon name="checkmark-circle" />
+                <span>{{ statusLabel(t.status) }}</span>
+              </div>
+            }
+          </div>
+        } @else {
+          <div class="not-found">
+            <ion-icon name="alert-circle-outline" />
+            <p>{{ 'diaspora.notFound' | t }}</p>
+          </div>
+        }
+      }
+    </div>
+  </div>
+</ion-content>

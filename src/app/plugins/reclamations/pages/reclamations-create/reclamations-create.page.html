@@ -1,0 +1,39 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button type="button" class="back" routerLink="/reclamations" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Nouvelle réclamation' | t }}</h1>
+      <p>{{ 'Décrivez votre problème' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Objet' | t }}</div>
+      <div class="field">
+        <ion-icon name="document-text-outline" />
+        <ion-input
+          [ngModel]="subject()"
+          (ngModelChange)="subject.set($event ?? '')"
+          [placeholder]="'ex. Frais contestés' | t"
+        />
+      </div>
+
+      <div class="label">{{ 'Message' | t }}</div>
+      <div class="field area">
+        <ion-icon name="chatbubble-outline" />
+        <ion-textarea
+          [ngModel]="body()"
+          (ngModelChange)="body.set($event ?? '')"
+          [placeholder]="'Décrivez votre problème' | t"
+          [autoGrow]="true"
+          rows="5"
+        />
+      </div>
+
+      <button type="button" class="cta" [disabled]="!canSubmit()" (click)="submit()">
+        {{ 'Créer' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

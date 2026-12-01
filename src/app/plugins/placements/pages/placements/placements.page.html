@@ -1,0 +1,42 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Placements' | t }}</h1>
+      <p>{{ 'Découvrez nos fonds d’investissement.' | t }}</p>
+      <div class="badge">
+        <ion-icon name="pie-chart" />
+        <span>{{ countLabel() }}</span>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Catalogue OPCVM' | t }}</div>
+      <div class="list">
+        @for (f of store.funds(); track f.id) {
+          <button type="button" class="card" (click)="open(f.id)">
+            <div class="top">
+              <span class="ico"><ion-icon [name]="f.icon" /></span>
+              <div class="titles">
+                <strong>{{ f.name | t }}</strong>
+                <small>{{ 'Risque' | t }} · {{ riskLabel(f.risk) | t }}</small>
+              </div>
+              <span class="ret">+{{ f.ytdReturn }} %</span>
+            </div>
+            <div class="meta">
+              {{ 'Performance YTD' | t }} · {{ 'Montant minimum' | t }}
+              {{ fcfa(f.minAmount) }}
+            </div>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+</ion-content>

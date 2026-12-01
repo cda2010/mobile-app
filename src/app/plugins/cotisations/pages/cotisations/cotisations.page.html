@@ -1,0 +1,80 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Cotisations & associations' | t }}</h1>
+      <p>{{ 'Suivez vos cotisations d’association.' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="people-circle" />
+          <span>{{ countLabel() }}</span>
+        </div>
+        @if (store.dueCount() > 0) {
+          <div class="badge soft warn">
+            <span>{{ dueLabel() }} · {{ fcfa(store.totalDue()) }}</span>
+          </div>
+        }
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/cotisations-create">
+          <span class="ai"><ion-icon name="add-circle-outline" /></span>
+          <span>{{ 'Créer' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Mes associations' | t }}</div>
+
+      @if (store.list().length === 0) {
+        <div class="empty">
+          <ion-icon name="people-circle-outline" />
+          <strong>{{ 'cotisations.empty' | t }}</strong>
+          <small>{{ 'cotisations.emptyHint' | t }}</small>
+          <a class="cta" routerLink="/cotisations-create">{{
+            'Créer une association' | t
+          }}</a>
+        </div>
+      } @else {
+        <div class="list">
+          @for (a of store.list(); track a.id) {
+            <button type="button" class="card" (click)="open(a.id)">
+              <div class="top">
+                <span class="ico"><ion-icon name="people-circle-outline" /></span>
+                <div class="titles">
+                  <strong>{{ a.name | t }}</strong>
+                  <small
+                    >{{ periodLabel(a.period) | t }} · {{ a.membersCount }}
+                    {{ 'Membres' | t }}</small
+                  >
+                </div>
+                <span
+                  class="pill"
+                  [class.ok]="a.myStatus === 'PAID'"
+                  [class.warn]="a.myStatus === 'DUE'"
+                >
+                  {{ statusLabel(a.myStatus) }}
+                </span>
+              </div>
+              <div class="meta">
+                {{ 'Cotisation' | t }} {{ fcfa(a.dueAmount) }} · {{ periodLabel(a.period) | t }}
+              </div>
+              <div class="foot">
+                <span>{{ fcfa(a.dueAmount) }}</span>
+                <ion-icon name="chevron-forward" />
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

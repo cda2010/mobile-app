@@ -1,0 +1,57 @@
+<ion-content [fullscreen]="true">
+  @if (association(); as a) {
+    <div class="page">
+      <header class="cm-gradient pattern head">
+        <button type="button" class="back" routerLink="/cotisations" [attr.aria-label]="'Retour' | t">
+          <ion-icon name="arrow-back" />
+        </button>
+        <h1>{{ a.name | t }}</h1>
+        <p>{{ periodLabel() | t }} · {{ a.membersCount }} {{ 'Membres' | t }}</p>
+        <div class="balance">{{ fcfa(a.dueAmount) }}</div>
+        <div class="sub">
+          {{ 'Cotisation' | t }} ·
+          <span [class.ok]="a.myStatus === 'PAID'" [class.warn]="a.myStatus === 'DUE'">
+            {{ statusLabel() }}
+          </span>
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="sheet">
+          <div class="kv">
+            <span>{{ 'Période' | t }}</span>
+            <strong>{{ periodLabel() | t }}</strong>
+          </div>
+          <div class="kv">
+            <span>{{ 'Membres' | t }}</span>
+            <strong>{{ a.membersCount }}</strong>
+          </div>
+          <div class="kv">
+            <span>{{ 'Cotisation' | t }}</span>
+            <strong>{{ fcfa(a.dueAmount) }}</strong>
+          </div>
+          <div class="kv last">
+            <span>{{ 'Statut' | t }}</span>
+            <strong>{{ statusLabel() }}</strong>
+          </div>
+        </div>
+
+        @if (a.myStatus === 'DUE') {
+          <button type="button" class="cta" (click)="payDues()">
+            {{ 'Payer ma cotisation' | t }}
+          </button>
+        } @else {
+          <div class="paid-banner">
+            <ion-icon name="checkmark-circle" />
+            <span>{{ 'Cotisation réglée' | t }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="empty-wrap">
+      <p>{{ 'cotisations.empty' | t }}</p>
+      <a routerLink="/cotisations-create">{{ 'Créer une association' | t }}</a>
+    </div>
+  }
+</ion-content>

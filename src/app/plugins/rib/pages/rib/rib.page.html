@@ -1,0 +1,74 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'RIB & IBAN' | t }}</h1>
+      <p>{{ 'Coordonnées bancaires' | t }}</p>
+      <div class="iban">{{ store.formattedIban() }}</div>
+      <div class="sub">{{ store.coords().accountName }}</div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <button type="button" class="act" (click)="copy('IBAN', store.compactIban())">
+          <span class="ai"><ion-icon name="copy-outline" /></span>
+          <span>{{ 'Copier' | t }} IBAN</span>
+        </button>
+        <button type="button" class="act" (click)="share()">
+          <span class="ai"><ion-icon name="share-outline" /></span>
+          <span>{{ 'Partager' | t }}</span>
+        </button>
+      </div>
+
+      <div class="sheet">
+        <div class="kv">
+          <span>{{ 'Titulaire du compte' | t }}</span>
+          <strong>{{ store.coords().accountName }}</strong>
+          <button type="button" class="copy" (click)="copy('Titulaire', store.coords().accountName)">
+            <ion-icon name="copy-outline" />
+          </button>
+        </div>
+        <div class="kv">
+          <span>{{ 'Nom de la banque' | t }}</span>
+          <strong>{{ store.coords().bankName }}</strong>
+        </div>
+        <div class="kv">
+          <span>{{ 'Numéro de compte' | t }}</span>
+          <strong>{{ store.coords().accountNumber }}</strong>
+          <button type="button" class="copy" (click)="copy('Compte', store.coords().accountNumber)">
+            <ion-icon name="copy-outline" />
+          </button>
+        </div>
+        <div class="kv">
+          <span>BIC</span>
+          <strong>{{ store.coords().bic }}</strong>
+          <button type="button" class="copy" (click)="copy('BIC', store.coords().bic)">
+            <ion-icon name="copy-outline" />
+          </button>
+        </div>
+        <div class="kv last">
+          <span>IBAN</span>
+          <strong class="mono">{{ store.formattedIban() }}</strong>
+          <button type="button" class="copy" (click)="copy('IBAN', store.compactIban())">
+            <ion-icon name="copy-outline" />
+          </button>
+        </div>
+      </div>
+
+      <div class="label">{{ 'Recevoir un virement' | t }}</div>
+      <div class="qr-box">
+        <div class="qr-placeholder">
+          <ion-icon name="qr-code-outline" />
+        </div>
+        <p>{{ 'rib.qrHint' | t }}</p>
+      </div>
+    </div>
+  </div>
+</ion-content>

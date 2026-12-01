@@ -1,0 +1,50 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button type="button" class="back" routerLink="/meal-ticket" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Recharger mon ticket' | t }}</h1>
+      <p>{{ 'Crédit employeur ou perso' | t }}</p>
+    </header>
+
+    <div class="body">
+      @if (store.cards().length === 0) {
+        <div class="empty">
+          <strong>{{ 'Aucun ticket pour le moment.' | t }}</strong>
+          <a class="link" routerLink="/meal-ticket-add">{{ 'Ajouter un ticket' | t }}</a>
+        </div>
+      } @else {
+        <div class="label">{{ 'Mes tickets' | t }}</div>
+        <div class="products">
+          @for (c of store.cards(); track c.id; let last = $last) {
+            <button
+              type="button"
+              class="product"
+              [class.on]="store.isSelected(c.id)"
+              [class.last]="last"
+              (click)="store.select(c.id)"
+            >
+              <span class="pi"><ion-icon name="restaurant-outline" /></span>
+              <span class="pt">
+                <strong>{{ c.label | t }} · •••• {{ c.last4 }}</strong>
+                <small>{{ c.issuer | t }} · {{ 'Solde' | t }} {{ fcfa(c.balance) }}</small>
+              </span>
+            </button>
+          }
+        </div>
+
+        <div class="label">{{ 'Montant de la recharge' | t }}</div>
+        <cm-amount-slide
+          [amounts]="amounts"
+          [selected]="amount()"
+          (select)="amount.set($event)"
+        />
+
+        <button type="button" class="cta" [disabled]="!canSubmit()" (click)="submit()">
+          {{ 'Recharger' | t }} · {{ fcfa(amount()) }}
+        </button>
+      }
+    </div>
+  </div>
+</ion-content>

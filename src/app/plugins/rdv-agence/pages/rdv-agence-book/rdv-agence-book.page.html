@@ -1,0 +1,58 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button type="button" class="back" routerLink="/rdv-agence" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Prendre rendez-vous' | t }}</h1>
+      <p>{{ 'Réserver un créneau en agence.' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Choisir une agence' | t }}</div>
+      <div class="branches">
+        @for (b of store.branches; track b.id) {
+          <button
+            type="button"
+            class="branch"
+            [class.on]="branchId() === b.id"
+            (click)="branchId.set(b.id)"
+          >
+            <strong>{{ b.name }}</strong>
+            <small>{{ b.address }}, {{ b.city }}</small>
+          </button>
+        }
+      </div>
+
+      <div class="label">{{ 'Motif' | t }}</div>
+      <div class="chips">
+        @for (m of motifs; track m) {
+          <button
+            type="button"
+            class="chip"
+            [class.on]="motif() === m"
+            (click)="motif.set(m)"
+          >
+            {{ m | t }}
+          </button>
+        }
+      </div>
+
+      <div class="label">{{ 'Date' | t }}</div>
+      <div class="field">
+        <ion-icon name="calendar-outline" />
+        <ion-input type="date" [ngModel]="date()" (ngModelChange)="date.set($event ?? '')" />
+      </div>
+
+      <div class="label">{{ 'Heure' | t }}</div>
+      <div class="field">
+        <ion-icon name="time-outline" />
+        <ion-input type="time" [ngModel]="time()" (ngModelChange)="time.set($event ?? '')" />
+      </div>
+
+      <button type="button" class="cta" [disabled]="!canSubmit()" (click)="submit()">
+        {{ 'Confirmer' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

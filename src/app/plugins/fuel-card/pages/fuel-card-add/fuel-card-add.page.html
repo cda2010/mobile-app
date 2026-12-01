@@ -1,0 +1,61 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button
+        type="button"
+        class="back"
+        routerLink="/fuel-card"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Ajouter une carte' | t }}</h1>
+      <p>{{ 'Nouvelle carte carburant' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Nom de la carte' | t }}</div>
+      <div class="field">
+        <ion-icon name="pricetag-outline" />
+        <ion-input
+          [ngModel]="label()"
+          (ngModelChange)="label.set($event ?? '')"
+          [placeholder]="'ex. Véhicule pro' | t"
+        />
+      </div>
+
+      <div class="label">{{ 'Réseau de stations' | t }}</div>
+      <div class="products">
+        @for (n of networks; track n.id; let i = $index; let last = $last) {
+          <button
+            type="button"
+            class="product"
+            [class.on]="networkIdx() === i"
+            [class.last]="last"
+            (click)="networkIdx.set(i)"
+          >
+            <span class="pi"><ion-icon [name]="n.icon" /></span>
+            <span class="pt"><strong>{{ n.label | t }}</strong></span>
+            @if (networkIdx() === i) {
+              <ion-icon name="checkmark-circle" color="success" />
+            }
+          </button>
+        }
+      </div>
+
+      <div class="label">{{ 'Plaque d’immatriculation' | t }} · {{ 'Optionnel' | t }}</div>
+      <div class="field">
+        <ion-icon name="car-outline" />
+        <ion-input
+          [ngModel]="plate()"
+          (ngModelChange)="plate.set($event ?? '')"
+          [placeholder]="'ex. 11 AA 01 BF' | t"
+        />
+      </div>
+
+      <button type="button" class="cta" [disabled]="!canSubmit()" (click)="submit()">
+        {{ 'Ajouter la carte' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

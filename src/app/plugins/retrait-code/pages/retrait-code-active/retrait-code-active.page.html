@@ -1,0 +1,48 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/retrait-code"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Mes codes actifs' | t }}</h1>
+      <p>{{ countLabel() }}</p>
+    </header>
+
+    <div class="body">
+      @if (store.activeCodes().length === 0) {
+        <div class="empty">
+          <ion-icon name="keypad-outline" />
+          <strong>{{ 'Aucun code actif.' | t }}</strong>
+          <small>{{ 'Créez un code pour retirer au GAB.' | t }}</small>
+          <a class="cta-link" routerLink="/retrait-code">{{ 'Générer un code' | t }}</a>
+        </div>
+      } @else {
+        <div class="list">
+          @for (c of codes(); track c.id) {
+            @if (c.status === 'ACTIVE') {
+              <div class="card" [class.dim]="!isActive(c)">
+                <div class="amount">{{ fcfa(c.amount) }}</div>
+                <div class="code">{{ c.code }}</div>
+                <div class="countdown" [class.warn]="!isActive(c)">
+                  <ion-icon name="timer-outline" />
+                  {{ countdownLabel(c) }}
+                </div>
+                <div class="status">{{ store.statusLabel(c.status) | t }}</div>
+              </div>
+            }
+          }
+        </div>
+      }
+
+      <a class="link" routerLink="/retrait-code">
+        <ion-icon name="add-circle-outline" />
+        {{ 'Générer un code' | t }}
+      </a>
+    </div>
+  </div>
+</ion-content>

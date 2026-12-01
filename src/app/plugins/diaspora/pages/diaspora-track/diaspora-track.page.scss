@@ -1,0 +1,60 @@
+.page { min-height: 100%; background: var(--cm-canvas); }
+.plain {
+  padding: calc(1.2rem + env(safe-area-inset-top)) 1.25rem 1.35rem;
+  background: #fff;
+}
+.back {
+  width: 40px; height: 40px; border-radius: 20px; border: 1px solid var(--cm-line);
+  background: #fff; color: var(--cm-ink); display: grid; place-items: center; font-size: 1.15rem;
+}
+h1 {
+  margin: 1rem 0 0; font-size: 1.85rem; font-weight: 800;
+  letter-spacing: -0.03em; color: var(--cm-ink);
+}
+p { margin: 0.4rem 0 0; font-size: 0.82rem; font-weight: 500; color: var(--cm-faint); line-height: 1.45; }
+.body { padding: 0.35rem 1.25rem calc(2rem + env(safe-area-inset-bottom)); }
+.label {
+  margin: 0.85rem 0 0.55rem; font-size: 0.72rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--cm-label);
+}
+.field {
+  display: flex; align-items: center; gap: 0.65rem;
+  padding: 0.35rem 0.9rem; min-height: 52px; border-radius: 14px;
+  background: #fff; border: 1px solid var(--cm-line);
+}
+.field ion-icon { color: var(--cm-faint); font-size: 1.2rem; flex: none; }
+.field ion-input { flex: 1; --padding-start: 0; --padding-end: 0; }
+.cta {
+  width: 100%; height: 56px; margin-top: 1.25rem; border: 0; border-radius: 16px;
+  background: var(--cm-blue); color: var(--cm-on-blue); font-size: 1.05rem; font-weight: 800;
+  font-family: inherit;
+}
+.cta:disabled { background: var(--cm-line); color: var(--cm-faint); }
+.result { margin-top: 1.5rem; }
+.sheet {
+  background: #fff; border: 1px solid var(--cm-line); border-radius: 18px;
+  padding: 0.35rem 1.05rem;
+}
+.kv {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: 0.85rem 0; border-bottom: 1px solid var(--cm-line);
+  font-size: 0.86rem;
+}
+.kv.last { border-bottom: 0; }
+.kv span { color: var(--cm-label); font-weight: 650; }
+.kv strong { text-align: right; font-weight: 800; color: var(--cm-ink); word-break: break-word; }
+.kv strong.ready { color: var(--cm-mint); }
+.kv strong.collected { color: var(--cm-faint); }
+.cta.collect { background: var(--cm-mint); color: #0d3b2e; }
+.done {
+  margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: 0.55rem;
+  padding: 1rem; border-radius: 14px; background: var(--cm-mint-soft); color: var(--cm-mint);
+  font-size: 0.92rem; font-weight: 800;
+}
+.done ion-icon { font-size: 1.35rem; }
+.not-found {
+  margin-top: 1.5rem; display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 2rem 1rem; background: #fff; border: 1px solid var(--cm-line); border-radius: 18px;
+}
+.not-found ion-icon { font-size: 2rem; color: #ef6c00; margin-bottom: 0.75rem; }
+.not-found p { margin: 0; font-size: 0.88rem; font-weight: 650; color: var(--cm-label); }

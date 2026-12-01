@@ -1,0 +1,36 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/depot-mobile"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Dépôt espèces' | t }}</h1>
+      <p>{{ 'Montant du dépôt' | t }}</p>
+    </header>
+
+    <div class="body">
+      <cm-amount-slide
+        [label]="'Montant du dépôt'"
+        [amounts]="amounts"
+        [selected]="amount()"
+        (select)="amount.set($event)"
+      />
+
+      @if (lastCode()) {
+        <div class="code-box">
+          <small>{{ 'Code agence' | t }}</small>
+          <strong>{{ lastCode() }}</strong>
+        </div>
+      }
+
+      <button type="button" class="cta" (click)="submit()">
+        {{ 'Générer le code' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

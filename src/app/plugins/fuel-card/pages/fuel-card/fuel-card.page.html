@@ -1,0 +1,72 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Cartes carburant' | t }}</h1>
+      <p>{{ 'Gérez vos cartes, recharges et vouchers station.' | t }}</p>
+      <div class="badge">
+        <ion-icon name="flame" />
+        <span>{{ countLabel() }} · {{ fcfa(store.totalBalance()) }}</span>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/fuel-card-add">
+          <span class="ai"><ion-icon name="add-circle-outline" /></span>
+          <span>{{ 'Ajouter' | t }}</span>
+        </a>
+        <a class="act" routerLink="/fuel-card-recharge">
+          <span class="ai"><ion-icon name="flash-outline" /></span>
+          <span>{{ 'Recharger' | t }}</span>
+        </a>
+        <a class="act" routerLink="/fuel-card-voucher">
+          <span class="ai"><ion-icon name="ticket-outline" /></span>
+          <span>{{ 'Voucher' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Mes cartes' | t }}</div>
+
+      @if (store.cards().length === 0) {
+        <div class="empty">
+          <ion-icon name="flame-outline" />
+          <strong>{{ 'Aucune carte pour le moment.' | t }}</strong>
+          <small>{{ 'Ajoutez votre première carte carburant.' | t }}</small>
+          <a class="cta" routerLink="/fuel-card-add">{{ 'Ajouter une carte' | t }}</a>
+        </div>
+      } @else {
+        <div class="cards">
+          @for (c of store.cards(); track c.id) {
+            <button
+              type="button"
+              class="fuel-card"
+              [class.on]="store.isSelected(c.id)"
+              (click)="store.select(c.id)"
+            >
+              <div class="fc-top">
+                <span>{{ c.network | t }}</span>
+                <span class="chip">•••• {{ c.last4 }}</span>
+              </div>
+              <strong class="fc-label">{{ c.label | t }}</strong>
+              @if (c.plate) {
+                <div class="fc-plate">{{ c.plate }}</div>
+              }
+              <div class="fc-bal">
+                <span>{{ 'Solde' | t }}</span>
+                <strong>{{ fcfa(c.balance) }}</strong>
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

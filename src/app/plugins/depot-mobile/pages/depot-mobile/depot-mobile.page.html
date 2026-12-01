@@ -1,0 +1,67 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Dépôt mobile' | t }}</h1>
+      <p>{{ 'Choisir le type de dépôt' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="download-outline" />
+          <span>{{ countLabel() }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/depot-mobile-cash">
+          <span class="ai"><ion-icon name="cash-outline" /></span>
+          <span>{{ 'Dépôt espèces' | t }}</span>
+        </a>
+        <a class="act" routerLink="/depot-mobile-cheque">
+          <span class="ai"><ion-icon name="document-outline" /></span>
+          <span>{{ 'Dépôt chèque' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Historique des dépôts' | t }}</div>
+
+      @if (store.deposits().length === 0) {
+        <div class="empty">
+          <ion-icon name="download-outline" />
+          <strong>{{ 'Aucun dépôt pour le moment.' | t }}</strong>
+        </div>
+      } @else {
+        <div class="list">
+          @for (d of store.deposits(); track d.id) {
+            <div class="card">
+              <div class="top">
+                <span class="ico">
+                  <ion-icon [name]="d.type === 'CASH' ? 'cash-outline' : 'document-outline'" />
+                </span>
+                <div class="titles">
+                  <strong>{{ store.typeLabel(d.type) | t }}</strong>
+                  <small>{{ timeLabel(d.at) }}</small>
+                </div>
+                <span class="pill" [class.pending]="d.status === 'PENDING'">
+                  {{ store.statusLabel(d.status) | t }}
+                </span>
+              </div>
+              <div class="meta">{{ fcfa(d.amount) }}</div>
+              @if (d.pickupCode) {
+                <div class="code">{{ 'Code agence' | t }} · {{ d.pickupCode }}</div>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

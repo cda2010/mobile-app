@@ -1,0 +1,371 @@
+<ion-content [fullscreen]="true">
+  @if (step() === 'pin') {
+    <div class="cm-gradient pattern pin-ecran">
+      <button type="button" class="back" (click)="back()" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <div class="pin-centre">
+        <div class="kicker">{{ 'Enrôlement' | t }}</div>
+        <h2>{{ (confirmationPin() ? 'Confirmez votre code secret' : 'Choisissez votre code secret') | t }}</h2>
+        <p>{{ 'Quatre chiffres, à saisir pour chaque opération.' | t }}</p>
+        <app-pin-dots [filled]="saisiePin().length" [error]="!!error()" />
+        @if (error(); as erreur) {
+          <p class="pin-erreur" role="alert">{{ erreur | t }}</p>
+        }
+      </div>
+      <app-pin-pad [value]="saisiePin()" [disabled]="busy()" (valueChange)="onPin($event)" />
+    </div>
+  } @else if (step() === 'welcome') {
+    <div class="cm-gradient pattern welcome">
+      <img class="logo" src="assets/coris-logo.png" alt="Coris Money" />
+      <div class="welcome-body">
+        <h1>
+          {{ 'Coris Money,' | t }}<br /><span>{{ 'Simple et Cool.' | t }}</span>
+        </h1>
+        <p>
+          {{
+            'Envoyez, retirez et payez vos factures partout dans la zone UEMOA. Ouverture de compte en 5 minutes.'
+              | t
+          }}
+        </p>
+        <div class="promises">
+          @for (p of promises; track p.label) {
+            <div class="promise">
+              <span class="pi"><ion-icon [name]="p.icon" /></span>
+              <span>{{ p.label | t }}</span>
+            </div>
+          }
+        </div>
+      </div>
+      <div class="welcome-cta">
+        <button type="button" class="accent" [disabled]="busy()" (click)="start()">
+          {{ 'Ouvrir mon compte' | t }}
+        </button>
+        <button type="button" class="ghost" (click)="goHome()">
+          {{ "J'ai déjà un compte" | t }}
+        </button>
+        @if (error(); as erreur) {
+          <p class="erreur" role="alert">{{ erreur }}</p>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="form">
+      <header class="cm-gradient pattern form-head">
+        <div class="top">
+          <button type="button" class="back" (click)="back()" [attr.aria-label]="'Retour' | t">
+            <ion-icon name="arrow-back" />
+          </button>
+        </div>
+        <div class="kicker">{{ 'Enrôlement' | t }}</div>
+        <h2>{{ titre() | t }}</h2>
+        @if (paysAffiche(); as pays) {
+          <p class="pays-actuel"><span class="drapeau" aria-hidden="true">{{ drapeau(pays.code) }}</span> {{ pays.nom }}</p>
+        } @else {
+          <p>{{ texte() | t }}</p>
+        }
+      </header>
+
+      <div class="form-body">
+        <div class="fields">
+          @if (step() === 'formulaire') {
+            @if (phase() === 'fse') {
+              <p class="flabel">{{ (famille() === 'BANQUE' ? 'Choisissez la banque' : 'Choisissez le Mobile Money') | t }}</p>
+              <div class="pays-liste">
+                @for (operateur of operateurs(); track operateur.codeFse) {
+                  <button type="button" class="pays" (click)="choisirFse(operateur)">
+                    <span>{{ operateur.libelle }}</span>
+                  </button>
+                }
+              </div>
+            }
+            @if (phase() === 'ligne' || ecran()?.etape === 'TELEPHONE') {
+              <label class="field-block">
+                <span class="flabel">{{ 'Numéro de téléphone' | t }}</span>
+                <div class="ligne-tel saisie">
+                  <ion-icon name="call-outline" aria-hidden="true" />
+                  <span class="drapeau" aria-hidden="true">{{ drapeau(indicatifPays()) }}</span>
+                  <input
+                    class="indicatif"
+                    inputmode="tel"
+                    aria-label="Indicatif"
+                    [value]="indicatif()"
+                    (input)="onIndicatif($event)"
+                  />
+                  <input
+                    class="numero"
+                    inputmode="numeric"
+                    placeholder="70123456"
+                    [attr.aria-label]="'Numéro de téléphone' | t"
+                    [value]="telephone()"
+                    (input)="onTelephone($event)"
+                  />
+                </div>
+              </label>
+            }
+            @for (champ of champsVisibles(); track champ.code) {
+              @if (champ.code === 'typeDocument') {
+                <div class="field-block">
+                  <span class="flabel">{{ champ.libelle }}</span>
+                  <div class="types" role="radiogroup" [attr.aria-label]="champ.libelle">
+                    @for (option of champ.options; track option.valeur) {
+                      <button
+                        type="button"
+                        role="radio"
+                        class="type-doc"
+                        [attr.aria-checked]="valeurs()[champ.code] === option.valeur"
+                        [class.on]="valeurs()[champ.code] === option.valeur"
+                        (click)="choisir(champ.code, option.valeur)"
+                      >
+                        <span>{{ option.libelle }}</span>
+                        <ion-icon name="checkmark-circle" aria-hidden="true" />
+                      </button>
+                    }
+                  </div>
+                </div>
+              } @else if (champ.code === 'sexe') {
+                <div class="field-block">
+                  <span class="flabel">{{ champ.libelle }}</span>
+                  <div class="segment" role="radiogroup" [attr.aria-label]="champ.libelle">
+                    @for (option of champ.options; track option.valeur) {
+                      <button
+                        type="button"
+                        role="radio"
+                        [attr.aria-checked]="valeurs()[champ.code] === option.valeur"
+                        [class.on]="valeurs()[champ.code] === option.valeur"
+                        (click)="choisir(champ.code, option.valeur)"
+                      >
+                        <ion-icon [name]="iconeSexe(option.valeur)" aria-hidden="true" />
+                        {{ option.libelle }}
+                      </button>
+                    }
+                  </div>
+                </div>
+              } @else if (champ.type === 'CHOICE' && champ.options.length <= 3) {
+                <div class="field-block">
+                  <span class="flabel">{{ champ.libelle }}</span>
+                  <div class="types" role="radiogroup" [attr.aria-label]="champ.libelle">
+                    @for (option of champ.options; track option.valeur) {
+                      <button
+                        type="button"
+                        class="type-doc"
+                        [class.on]="valeurs()[champ.code] === option.valeur"
+                        (click)="choisir(champ.code, option.valeur)"
+                      >
+                        <span>{{ option.libelle }}</span>
+                        <ion-icon name="checkmark-circle" aria-hidden="true" />
+                      </button>
+                    }
+                  </div>
+                </div>
+              } @else if (champ.code === 'pays') {
+                <div class="pays-grille">
+                  @for (option of champ.options; track option.valeur) {
+                    <button
+                      type="button"
+                      class="pays-carte"
+                      [class.on]="valeurs()[champ.code] === option.valeur"
+                      (click)="choisir(champ.code, option.valeur)"
+                    >
+                      <span class="drapeau" aria-hidden="true">{{ drapeau(option.valeur) }}</span>
+                      <span>{{ option.libelle }}</span>
+                    </button>
+                  }
+                </div>
+              } @else if (champ.type === 'CHOICE') {
+                <label class="field-block">
+                  <span class="flabel">{{ champ.libelle }}</span>
+                  <span class="saisie">
+                    <ion-icon [name]="iconeChamp(champ)" aria-hidden="true" />
+                    <select [value]="valeurs()[champ.code] || ''" (change)="onChamp(champ.code, $event)">
+                      <option value="">{{ 'Choisir' | t }}</option>
+                      @for (option of champ.options; track option.valeur) {
+                        <option [value]="option.valeur">{{ drapeau(option.valeur) }} {{ option.libelle }}</option>
+                      }
+                    </select>
+                    <ion-icon name="chevron-down-outline" aria-hidden="true" />
+                  </span>
+                </label>
+              } @else if (champ.type === 'DATE') {
+                <div class="field-block">
+                  <span class="flabel">{{ champ.libelle }}</span>
+                  <div class="date-choix">
+                    <label>
+                      <span>{{ 'Jour' | t }}</span>
+                      <select [value]="partieDate(champ.code, 'jour')" (change)="choisirPartieDate(champ.code, 'jour', $event)">
+                        <option value=""></option>
+                        @for (jour of jours; track jour) {
+                          <option [value]="jour">{{ jour }}</option>
+                        }
+                      </select>
+                    </label>
+                    <label>
+                      <span>{{ 'Mois' | t }}</span>
+                      <select [value]="partieDate(champ.code, 'mois')" (change)="choisirPartieDate(champ.code, 'mois', $event)">
+                        <option value=""></option>
+                        @for (mois of mois; track mois.valeur) {
+                          <option [value]="mois.valeur">{{ mois.libelle }}</option>
+                        }
+                      </select>
+                    </label>
+                    <label>
+                      <span>{{ 'Année' | t }}</span>
+                      <select [value]="partieDate(champ.code, 'annee')" (change)="choisirPartieDate(champ.code, 'annee', $event)">
+                        <option value=""></option>
+                        @for (annee of annees(champ.code); track annee) {
+                          <option [value]="annee">{{ annee }}</option>
+                        }
+                      </select>
+                    </label>
+                  </div>
+                </div>
+              } @else if (champ.type === 'FILE') {
+                <label class="capture">
+                  <span class="ci"><ion-icon name="camera-outline" /></span>
+                  <span class="ct">
+                    <strong>{{ champ.libelle }}</strong>
+                    <small>{{ 'Choisir une photo' | t }}</small>
+                  </span>
+                  <input type="file" accept="image/*" [disabled]="busy()" (change)="deposer($event)" />
+                </label>
+              } @else {
+                <label class="field-block">
+                  <span class="flabel">{{ champ.libelle }}</span>
+                  <span class="saisie">
+                    <ion-icon [name]="iconeChamp(champ)" aria-hidden="true" />
+                    <input
+                      [type]="champ.type === 'DATE' ? 'date' : 'text'"
+                      [attr.inputmode]="champ.code === 'latitude' || champ.code === 'longitude' ? 'decimal' : champ.type === 'PHONE' || champ.code === 'code' || champ.code === 'numero' ? 'numeric' : null"
+                      [value]="valeurs()[champ.code] || ''"
+                      (input)="onChamp(champ.code, $event)"
+                    />
+                  </span>
+                </label>
+              }
+            }
+            @if (ecran()?.etape === 'CODE' && demoCode(); as recu) {
+              <p class="note">{{ 'Code de démonstration' | t }} : {{ recu }}</p>
+            }
+          }
+
+          @if (step() === 'recap') {
+            <dl class="recap">
+              @for (ligne of recapitulatif(); track ligne.libelle + ligne.valeur) {
+                <div class="ligne">
+                  <dt>{{ ligne.libelle }}</dt>
+                  <dd>
+                    @if (ligne.drapeau) {
+                      <span class="drapeau" aria-hidden="true">{{ ligne.drapeau }}</span>
+                    }
+                    {{ ligne.valeur }}
+                  </dd>
+                </div>
+              }
+            </dl>
+          }
+
+          @if (step() === 'choice') {
+            @for (item of choix(); track item.maison) {
+              <button type="button" class="primary" [disabled]="busy()" (click)="chercherCompte(item.maison)">
+                {{ item.libelle }}
+              </button>
+            }
+          }
+
+          @if (step() === 'entre') {
+            @if (recapCompte().length) {
+              <dl class="recap">
+                @for (ligne of recapCompte(); track ligne.libelle) {
+                  <div class="ligne">
+                    <dt>{{ ligne.libelle }}</dt>
+                    <dd>{{ ligne.valeur }}</dd>
+                  </div>
+                }
+              </dl>
+            } @else if (nomAffiche()) {
+              <p class="note ok"><ion-icon name="checkmark-circle-outline" /> {{ nomAffiche() }}</p>
+            }
+            @if (!connu()) {
+              <label class="consentement">
+                <input type="checkbox" [checked]="consentement()" (change)="onConsentement($event)" />
+                <span>{{ "J'accepte les conditions générales et la politique de confidentialité." | t }}</span>
+              </label>
+              <button type="button" class="primary" [disabled]="busy() || !consentement()" (click)="enregistrer()">
+                {{ 'Continuer' | t }}
+              </button>
+            } @else if (identifiant()) {
+              <a class="primary link" [routerLink]="['/enroll']" [queryParams]="{ username: identifiant() }">{{ 'Continuer' | t }}</a>
+            } @else {
+              <button type="button" class="primary" [disabled]="busy()" (click)="step.set('connexion')">
+                {{ 'Créer mon accès' | t }}
+              </button>
+            }
+          }
+
+          @if (step() === 'connexion') {
+            <div class="acces">
+              @if (numeroCompte()) {
+                <p class="note ok">
+                  <ion-icon name="checkmark-circle-outline" />
+                  {{ 'Votre numéro Coris Money' | t }} : {{ numeroCompte() }}
+                </p>
+              }
+              <p class="identifiant">{{ identifiant() || telephone() }}</p>
+              <label>
+                <span>{{ 'Mot de passe' | t }}</span>
+                <input type="password" [value]="motDePasse()" (input)="saisirMotDePasse($event)" autocomplete="new-password" />
+              </label>
+              <label>
+                <span>{{ 'Confirmez le mot de passe' | t }}</span>
+                <input type="password" [value]="confirmationMotDePasse()" (input)="saisirConfirmation($event)" autocomplete="new-password" />
+              </label>
+              <button type="button" class="primary" [disabled]="busy() || !motDePassePret()" (click)="connecter()">
+                {{ 'Continuer' | t }}
+              </button>
+            </div>
+          }
+
+          @if (step() === 'ouvert') {
+            <p class="note ok">
+              <ion-icon name="checkmark-circle-outline" />
+              {{ 'Votre numéro Coris Money' | t }} : {{ numeroCompte() }}
+            </p>
+          }
+
+          @if (step() === 'termine') {
+            <p class="note ok">
+              <ion-icon name="checkmark-circle-outline" />
+              {{ 'Votre numéro est enregistré.' | t }}
+            </p>
+          }
+
+          @if (error(); as erreur) {
+            <p class="erreur" role="alert">{{ erreur }}</p>
+          }
+        </div>
+
+        <div class="cta">
+          @if (step() === 'formulaire' && !fichierCourant() && ecran()?.etape !== 'PAYS' && phase() !== 'fse') {
+            <button type="button" class="primary" [disabled]="busy() || formulaireIncomplet()" (click)="continuer()">
+              {{ 'Continuer' | t }}
+            </button>
+          }
+          @if (step() === 'formulaire' && fichiersPrets()) {
+            <button type="button" class="primary" [disabled]="busy()" (click)="montrerRecap()">
+              {{ 'Continuer' | t }}
+            </button>
+          }
+          @if (step() === 'recap') {
+            <label class="consentement">
+              <input type="checkbox" [checked]="consentement()" (change)="onConsentement($event)" />
+              <span>{{ "J'accepte les conditions générales et la politique de confidentialité." | t }}</span>
+            </label>
+            <button type="button" class="primary" [disabled]="busy() || !consentement()" (click)="definirCode()">
+              {{ 'Continuer' | t }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  }
+</ion-content>

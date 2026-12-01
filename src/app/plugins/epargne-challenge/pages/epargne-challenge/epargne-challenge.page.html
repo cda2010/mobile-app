@@ -1,0 +1,89 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Défi épargne' | t }}</h1>
+      <p>{{ 'Lancez votre premier défi d’épargne.' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="flag" />
+          <span>{{ countLabel() }}</span>
+        </div>
+        <div class="badge soft">
+          <span>{{ 'Épargné' | t }} · {{ fcfa(store.totalSaved()) }}</span>
+        </div>
+        <div class="badge soft">
+          <span>{{ 'Actif' | t }} · {{ store.activeCount() }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/epargne-challenge-create">
+          <span class="ai"><ion-icon name="add-circle-outline" /></span>
+          <span>{{ 'Créer' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Mes défis' | t }}</div>
+
+      @if (store.list().length === 0) {
+        <div class="empty">
+          <ion-icon name="flag-outline" />
+          <strong>{{ 'Aucun défi pour le moment.' | t }}</strong>
+          <small>{{ 'Lancez votre premier défi d’épargne.' | t }}</small>
+          <a class="cta" routerLink="/epargne-challenge-create">{{
+            'Créer un défi' | t
+          }}</a>
+        </div>
+      } @else {
+        <div class="list">
+          @for (c of store.list(); track c.id) {
+            <button type="button" class="card" (click)="open(c.id)">
+              <div class="top">
+                <span class="ico"><ion-icon name="flame-outline" /></span>
+                <div class="titles">
+                  <strong>{{ c.title | t }}</strong>
+                  <small>{{ daysLabel(c) }}</small>
+                </div>
+                <span
+                  class="pill"
+                  [class.done]="c.status === 'DONE'"
+                  [class.ok]="c.status === 'ACTIVE'"
+                >
+                  {{
+                    (c.status === 'DONE' ? 'challenge.done' : 'challenge.progress')
+                      | t: { pct: store.progress(c) }
+                  }}
+                </span>
+              </div>
+              <div class="meta">
+                {{ 'Épargné' | t }} {{ fcfa(c.savedAmount) }} · {{ 'Objectif' | t }}
+                {{ fcfa(c.targetAmount) }}
+              </div>
+              <div class="bar">
+                <div
+                  class="fill"
+                  [class.done]="c.status === 'DONE'"
+                  [style.width.%]="store.progress(c)"
+                ></div>
+              </div>
+              <div class="foot">
+                <span>{{ 'Restant' | t }} {{ fcfa(store.remaining(c)) }}</span>
+                <ion-icon name="chevron-forward" />
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

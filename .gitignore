@@ -1,0 +1,12 @@
+node_modules/
+www/
+dist/
+.angular/
+.idea/
+.vscode/
+*.log
+.DS_Store
+ios/
+android/
+.env
+.env.local

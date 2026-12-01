@@ -1,0 +1,116 @@
+.chrome-minimal ion-toolbar {
+  --background: transparent;
+  --min-height: 48px;
+}
+.cm-page-flush {
+  padding: 0;
+  animation: none;
+}
+
+/* Écran d'entrée : le compte à débiter puis la destination. Les libellés
+   reprennent `cm-field-label` du shell, comme les presenters de présentation. */
+/* La liste des destinations est rendue par les presenters du shell : c'est le
+   produit payment-2 qui en décide la forme via son `displayKind`. */
+.trf-channels {
+  margin-bottom: 1.5rem;
+}
+
+.trf-source {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  margin-bottom: 1.5rem;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  cursor: pointer;
+  border: 1.5px solid transparent;
+  font-family: inherit;
+}
+
+.trf-source:disabled {
+  cursor: default;
+}
+
+.trf-source-change {
+  margin-left: auto;
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--cm-blue, #009fe3);
+}
+
+.trf-source-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--cm-line-soft);
+  color: var(--cm-link);
+  font-size: 1.2rem;
+}
+
+.trf-source-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.trf-source-text strong {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--cm-ink);
+}
+
+.trf-source-text small {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cm-ink-soft);
+}
+
+.trf-hint,
+.trf-empty {
+  margin: 0.55rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cm-ink-soft);
+}
+
+/* Même CTA que le reste du parcours : gris inactif, bleu actif. */
+button.cta {
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin-top: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  background: var(--cm-line, #e3edf4);
+  color: var(--cm-faint, #7c8b96);
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 56px;
+  text-align: center;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+button.cta.on {
+  background: var(--cm-blue, #009fe3);
+  color: var(--cm-on-blue, #ffffff);
+}
+
+button.cta:disabled {
+  opacity: 0.95;
+  cursor: default;
+}
+
+button.cta.on:active {
+  transform: scale(0.985);
+}

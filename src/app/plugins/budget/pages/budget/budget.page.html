@@ -1,0 +1,85 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Budget' | t }}</h1>
+      <p>{{ 'Suivez vos dépenses par catégorie.' | t }}</p>
+      <div class="stats">
+        <div class="badge">
+          <ion-icon name="pie-chart" />
+          <span>{{ countLabel() }}</span>
+        </div>
+        <div class="badge soft">
+          <span>{{ 'Dépensé' | t }} · {{ fcfa(store.totalSpent()) }}</span>
+        </div>
+        <div class="badge soft">
+          <span>{{ 'Restant' | t }} · {{ fcfa(store.remaining()) }}</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/budget-create">
+          <span class="ai"><ion-icon name="add-circle-outline" /></span>
+          <span>{{ 'Créer' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Mes budgets' | t }}</div>
+
+      @if (store.list().length === 0) {
+        <div class="empty">
+          <ion-icon name="pie-chart-outline" />
+          <strong>{{ 'Aucune enveloppe pour le moment.' | t }}</strong>
+          <small>{{ 'Créez votre premier budget mensuel.' | t }}</small>
+          <a class="cta" routerLink="/budget-create">{{
+            'Créer une enveloppe' | t
+          }}</a>
+        </div>
+      } @else {
+        <div class="list">
+          @for (b of store.list(); track b.id) {
+            <button type="button" class="card" (click)="open(b.id)">
+              <div class="top">
+                <span class="ico"><ion-icon [name]="categoryIcon(b.category)" /></span>
+                <div class="titles">
+                  <strong>{{ b.name | t }}</strong>
+                  <small>{{ categoryLabel(b.category) | t }}</small>
+                </div>
+                <span class="pill" [class.warn]="store.isOver(b)" [class.ok]="!store.isOver(b)">
+                  {{
+                    (store.isOver(b) ? 'budget.over' : 'budget.progress')
+                      | t: { pct: store.progress(b) }
+                  }}
+                </span>
+              </div>
+              <div class="meta">
+                {{ 'Dépensé' | t }} {{ fcfa(b.spent) }} · {{ 'Plafond' | t }}
+                {{ fcfa(b.limit) }}
+              </div>
+              <div class="bar">
+                <div
+                  class="fill"
+                  [class.over]="store.isOver(b)"
+                  [style.width.%]="store.progress(b)"
+                ></div>
+              </div>
+              <div class="foot">
+                <span>{{ 'Restant' | t }} {{ fcfa(store.remainingOf(b)) }}</span>
+                <ion-icon name="chevron-forward" />
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

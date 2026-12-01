@@ -1,0 +1,54 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Crédit personnel' | t }}</h1>
+      <p>{{ 'Simulez votre mensualité et déposez une demande.' | t }}</p>
+      @if (store.pendingCount() > 0) {
+        <div class="badge">
+          <ion-icon name="time-outline" />
+          <span>{{ pendingLabel() }}</span>
+        </div>
+      }
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/credit-perso-simulate">
+          <span class="ai"><ion-icon name="calculator-outline" /></span>
+          <span>{{ 'Simuler un crédit' | t }}</span>
+        </a>
+        <a class="act" routerLink="/credit-perso-request">
+          <span class="ai"><ion-icon name="document-text-outline" /></span>
+          <span>{{ 'Faire une demande' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Offres disponibles' | t }}</div>
+      <div class="list">
+        @for (o of store.offers(); track o.id) {
+          <div class="card">
+            <div class="top">
+              <span class="ico"><ion-icon [name]="o.icon" /></span>
+              <div class="titles">
+                <strong>{{ o.label | t }}</strong>
+                <small>{{ 'Taux max' | t }} · {{ o.rate }} %</small>
+              </div>
+            </div>
+            <div class="meta">
+              {{ 'Montant max' | t }} {{ fcfa(o.maxAmount) }} · {{ o.maxMonths }}
+              {{ 'mois' | t }}
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</ion-content>

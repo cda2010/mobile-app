@@ -1,0 +1,98 @@
+.page { min-height: 100%; background: var(--cm-canvas); }
+.plain {
+  padding: calc(2.8rem + env(safe-area-inset-top)) 1.25rem 1.35rem; background: #fff;
+}
+.back {
+  width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--cm-line);
+  background: #fff; color: var(--cm-ink); display: grid; place-items: center; font-size: 1.2rem;
+}
+h1 {
+  margin: 1rem 0 0.25rem; font-size: 1.85rem; font-weight: 800;
+  letter-spacing: -0.03em; color: var(--cm-ink);
+}
+.plain > p {
+  margin: 0; font-size: 0.85rem; font-weight: 500; line-height: 1.4; color: #7c8b96;
+}
+.body { padding: 0 1.25rem calc(2rem + env(safe-area-inset-bottom)); }
+.summary { border-radius: 20px; padding: 1rem; margin-bottom: 1.1rem; }
+.sum-top { display: flex; align-items: center; justify-content: space-between; }
+.sk {
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.05em;
+  text-transform: uppercase; color: rgba(255,255,255,0.68);
+}
+.sv { margin-top: 0.3rem; font-size: 1.75rem; font-weight: 800; letter-spacing: -0.03em; color: #fff; }
+.sv span { font-size: 0.95rem; font-weight: 700; opacity: 0.7; }
+.si {
+  width: 46px; height: 46px; border-radius: 16px; background: rgba(255,255,255,0.16);
+  display: grid; place-items: center; color: var(--cm-accent); font-size: 1.45rem;
+}
+.track {
+  height: 6px; border-radius: 3px; background: rgba(255,255,255,0.2);
+  overflow: hidden; margin-top: 0.9rem;
+}
+.track > div { height: 100%; background: var(--cm-accent); }
+.sl { margin-top: 0.5rem; font-size: 0.72rem; font-weight: 600; color: rgba(255,255,255,0.76); }
+.pending {
+  display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem;
+  border-radius: 18px; background: #fff4b8; margin-bottom: 1.1rem; color: #6b5a00;
+}
+.pending ion-icon { font-size: 1.3rem; flex: none; }
+.pending strong { display: block; font-size: 0.85rem; font-weight: 800; }
+.pending small { display: block; margin-top: 0.15rem; font-size: 0.72rem; font-weight: 600; opacity: 0.8; }
+.label {
+  margin: 0.25rem 0 0.65rem; font-size: 0.75rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; color: #8b9ba7;
+}
+.acct {
+  display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem;
+  border: 1.5px solid var(--cm-ink); border-radius: 16px; background: #fff; margin-bottom: 1rem;
+}
+.acct > ion-icon:first-child { font-size: 1.35rem; color: var(--cm-ink); }
+.at { flex: 1; min-width: 0; }
+.at strong { display: block; font-size: 0.9rem; font-weight: 700; color: var(--cm-ink); }
+.at small { display: block; margin-top: 0.15rem; font-size: 0.75rem; color: #8b9ba7; font-weight: 500; }
+.counts { display: flex; gap: 0.55rem; margin-bottom: 1rem; }
+.count {
+  flex: 1; height: 52px; border-radius: 14px; border: 1.5px solid #dce7ee;
+  background: #fff; font-size: 1rem; font-weight: 700; color: #3c4a54;
+}
+.count.on { background: var(--cm-blue); border-color: var(--cm-blue); color: #fff; }
+.agencies {
+  border: 1px solid var(--cm-line); border-radius: 16px; overflow: hidden; background: #fff;
+}
+.agency {
+  width: 100%; display: flex; align-items: center; gap: 0.75rem; padding: 0.9rem;
+  border: 0; background: transparent; text-align: left; min-height: 44px;
+}
+.agency.border { border-bottom: 1px solid var(--cm-line-soft); }
+.radio {
+  width: 20px; height: 20px; border-radius: 50%; border: 2px solid #d3dfe7;
+  display: grid; place-items: center; flex: none;
+}
+.radio.on { border-color: var(--cm-blue); }
+.radio span { width: 10px; height: 10px; border-radius: 50%; background: var(--cm-blue); }
+.rows {
+  margin-top: 1.35rem; border: 1px solid var(--cm-line); border-radius: 20px;
+  padding: 0.35rem 1rem 0.9rem; background: #fff;
+}
+.row {
+  display: flex; justify-content: space-between; padding: 0.75rem 0;
+  border-bottom: 1px solid var(--cm-line-soft); font-size: 0.85rem;
+}
+.row span { font-weight: 600; color: #7c8b96; }
+.row strong { font-weight: 700; color: var(--cm-ink); }
+.total {
+  display: flex; justify-content: space-between; padding-top: 0.9rem;
+  font-weight: 800; color: var(--cm-ink);
+}
+.total strong { font-size: 1.25rem; color: var(--cm-link); }
+.note {
+  display: flex; align-items: flex-start; gap: 0.55rem; margin: 0.9rem 0;
+  padding: 0.8rem; border-radius: 14px; background: #fff;
+  font-size: 0.72rem; font-weight: 500; line-height: 1.45; color: #4a5a66;
+}
+.note ion-icon { color: var(--cm-link); font-size: 1.1rem; flex: none; }
+.submit {
+  width: 100%; height: 56px; border: 0; border-radius: 16px;
+  background: var(--cm-blue); color: var(--cm-on-blue); font-size: 1rem; font-weight: 800;
+}

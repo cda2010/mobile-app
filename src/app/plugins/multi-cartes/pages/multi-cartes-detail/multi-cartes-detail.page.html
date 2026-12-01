@@ -1,0 +1,83 @@
+<ion-content [fullscreen]="true">
+  @if (card(); as c) {
+    <div class="page">
+      <header class="cm-gradient pattern head">
+        <button
+          type="button"
+          class="back"
+          routerLink="/multi-cartes"
+          [attr.aria-label]="'Retour' | t"
+        >
+          <ion-icon name="arrow-back" />
+        </button>
+        <h1>{{ c.label | t }}</h1>
+        <p>{{ c.network }} · {{ typeLabel() | t }}</p>
+        <div class="pan">{{ masked() }}</div>
+        <div class="status-row">
+          <span
+            class="pill"
+            [class.ok]="c.status === 'ACTIVE'"
+            [class.frozen]="c.status === 'FROZEN'"
+            [class.expired]="c.status === 'EXPIRED'"
+          >
+            <ion-icon
+              [name]="
+                c.status === 'FROZEN'
+                  ? 'snow-outline'
+                  : c.status === 'EXPIRED'
+                    ? 'alert-circle-outline'
+                    : 'checkmark-circle'
+              "
+            />
+            {{ statusLabel() | t }}
+          </span>
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="info-grid">
+          <div class="info-row">
+            <span>{{ 'Type' | t }}</span>
+            <strong>{{ typeLabel() | t }}</strong>
+          </div>
+          <div class="info-row">
+            <span>{{ 'Réseau' | t }}</span>
+            <strong>{{ c.network }}</strong>
+          </div>
+          <div class="info-row">
+            <span>{{ 'Statut' | t }}</span>
+            <strong>{{ statusLabel() | t }}</strong>
+          </div>
+        </div>
+
+        @if (!isExpired()) {
+          <div class="freeze-card" [class.on]="isFrozen()">
+            <div class="freeze-text">
+              <strong>{{ 'Geler la carte' | t }}</strong>
+              <small>{{ 'cards.freezeOn' | t }}</small>
+            </div>
+            <ion-toggle
+              [checked]="isFrozen()"
+              (ionChange)="toggleFreeze($event.detail.checked)"
+            />
+          </div>
+        }
+
+        <button
+          type="button"
+          class="cta secondary"
+          [disabled]="isExpired()"
+          (click)="renew()"
+        >
+          <ion-icon name="refresh-outline" />
+          {{ 'Demander le renouvellement' | t }}
+        </button>
+      </div>
+    </div>
+  } @else {
+    <div class="empty-wrap">
+      <p>{{ 'Aucune carte enregistrée.' | t }}</p>
+      <a routerLink="/multi-cartes">{{ 'Mes cartes' | t }}</a>
+    </div>
+  }
+</ion-content>

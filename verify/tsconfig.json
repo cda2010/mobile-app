@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "outDir": "../.verify-out",
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "sourceMap": false,
+    "importHelpers": false,
+    "noPropertyAccessFromIndexSignature": false,
+    "lib": ["ES2022", "dom"]
+  },
+  "files": ["verify.ts"]
+}

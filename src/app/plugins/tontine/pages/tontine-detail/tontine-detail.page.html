@@ -1,0 +1,76 @@
+<ion-content [fullscreen]="true">
+  @if (tontine(); as t) {
+    <div class="page">
+      <header class="plain">
+        <button type="button" class="back" routerLink="/tontine" [attr.aria-label]="'Retour' | t">
+          <ion-icon name="arrow-back" />
+        </button>
+        <h1>{{ t.name | t }}</h1>
+        <p>{{ roundLabel() }} · {{ t.frequency | t }}</p>
+      </header>
+
+      <div class="body">
+        <div class="stats">
+          <div class="stat">
+            <div class="k">{{ 'Cotisation' | t }}</div>
+            <div class="v">{{ fcfa(t.contribution) }}</div>
+          </div>
+          <div class="stat">
+            <div class="k">{{ 'Pot du tour' | t }}</div>
+            <div class="v blue">{{ fcfa(store.pot(t)) }}</div>
+          </div>
+        </div>
+
+        <div class="hero">
+          <div class="k">{{ 'Prochain bénéficiaire' | t }}</div>
+          <strong>{{ store.nextBeneficiary(t) | t }}</strong>
+          <small>{{ paidLabel() }}</small>
+          <div class="bar">
+            <div
+              class="fill"
+              [style.width.%]="(store.paidCount(t) / t.members.length) * 100"
+            ></div>
+          </div>
+        </div>
+
+        <div class="label">{{ 'Membres' | t }}</div>
+        <div class="members">
+          @for (m of t.members; track m.id; let last = $last) {
+            <div class="member" [class.last]="last">
+              <span class="av">{{ m.ini }}</span>
+              <span class="mt">
+                <strong>{{ m.name | t }}</strong>
+                <small>{{ 'Tour' | t }} {{ m.turn }}</small>
+              </span>
+              <span class="st" [class.ok]="m.paid">
+                {{ (m.paid ? 'Déjà cotisé' : 'À cotiser') | t }}
+              </span>
+            </div>
+          }
+        </div>
+
+        <div class="invite">
+          <div>
+            <div class="k">{{ 'Code d’invitation' | t }}</div>
+            <strong class="code">{{ t.inviteCode }}</strong>
+          </div>
+          <button type="button" class="share" (click)="share()">
+            <ion-icon name="share-outline" />
+            {{ 'Partager le code' | t }}
+          </button>
+        </div>
+
+        @if (!t.myPaid) {
+          <button type="button" class="cta" (click)="pay()">
+            {{ 'Payer ma cotisation' | t }} · {{ fcfa(t.contribution) }}
+          </button>
+        } @else {
+          <div class="done">
+            <ion-icon name="checkmark-circle" />
+            {{ 'Déjà cotisé' | t }}
+          </div>
+        }
+      </div>
+    </div>
+  }
+</ion-content>

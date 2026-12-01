@@ -1,0 +1,62 @@
+import type { PluginMessageBundle } from '@coris/plugin-sdk';
+
+/** i18n du plugin `meal-ticket`. */
+export const MESSAGES: PluginMessageBundle = {
+  fr: {
+    'meal.cardsCount': '{{count}} tickets',
+    'meal.cardCount': '{{count}} ticket',
+    'meal.addBody': 'Ticket « {{label}} » ajouté (•••• {{last4}}).',
+    'meal.topUpBody': '{{amount}} crédités sur {{label}} (•••• {{last4}}).',
+    'meal.payBody': '{{amount}} payés chez {{merchant}} avec {{label}}.'
+  },
+  en: {
+    'meal.cardsCount': '{{count}} meal cards',
+    'meal.cardCount': '{{count}} meal card',
+    'meal.addBody': 'Meal card “{{label}}” added (•••• {{last4}}).',
+    'meal.topUpBody': '{{amount}} credited to {{label}} (•••• {{last4}}).',
+    'meal.payBody': '{{amount}} paid at {{merchant}} with {{label}}.',
+    'Ticket restaurant': 'Meal voucher',
+    'Tickets restaurant': 'Meal vouchers',
+    'Gérez vos titres-resto, recharges et paiements.':
+      'Manage meal vouchers, top-ups and payments.',
+    'Mes tickets': 'My cards',
+    'Ajouter un ticket': 'Add a card',
+    Recharger: 'Top up',
+    Payer: 'Pay',
+    'Payer avec mon ticket': 'Pay with meal card',
+    'Recharger mon ticket': 'Top up meal card',
+    'Nouveau ticket': 'New meal card',
+    'Nom du ticket': 'Card name',
+    Émetteur: 'Issuer',
+    'Ajouter le ticket': 'Add card',
+    'Ticket ajouté': 'Card added',
+    'Montant de la recharge': 'Top-up amount',
+    'Recharge effectuée': 'Top-up completed',
+    'Montant du repas': 'Meal amount',
+    Commerçant: 'Merchant',
+    'ex. Restaurant Le Baobab': 'e.g. Le Baobab Restaurant',
+    'Paiement validé': 'Payment confirmed',
+    Solde: 'Balance',
+    'Plafond du jour': 'Daily limit left',
+    'Solde insuffisant': 'Insufficient balance',
+    'Plafond journalier atteint': 'Daily limit reached',
+    'Aucun ticket pour le moment.': 'No meal cards yet.',
+    'Ajoutez votre premier ticket restaurant.': 'Add your first meal voucher.',
+    'Derniers paiements': 'Recent payments',
+    'Titres-resto & pause déjeuner': 'Meal vouchers & lunch',
+    'ex. Ticket pro': 'e.g. Work meal card',
+    'À l’instant': 'Just now',
+    'Restaurant Le Baobab': 'Le Baobab Restaurant',
+    'Café Bilbalogo': 'Bilbalogo Café',
+    'Snack Zone 4': 'Zone 4 Snack',
+    'Ticket pro': 'Work meal card',
+    'Pluxee bureau': 'Office Pluxee',
+    'Coris Ticket': 'Coris Ticket',
+    'Up Déjeuner': 'Up Lunch',
+    'Soldes et plafonds': 'Balances and limits',
+    'Lier un titre-resto': 'Link a meal voucher',
+    'Crédit employeur ou perso': 'Employer or personal credit',
+    'Restaurant, café, snack': 'Restaurant, café, snack',
+    'Ticket resto': 'Meal card'
+  }
+};

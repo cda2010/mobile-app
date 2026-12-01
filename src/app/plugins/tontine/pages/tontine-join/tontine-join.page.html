@@ -1,0 +1,33 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button type="button" class="back" routerLink="/tontine" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Rejoindre une tontine' | t }}</h1>
+      <p>{{ 'Avec un code d’invitation' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Code d’invitation' | t }}</div>
+      <div class="field">
+        <ion-icon name="key-outline" />
+        <ion-input
+          [ngModel]="code()"
+          (ngModelChange)="code.set(($event ?? '').toUpperCase())"
+          [placeholder]="'ex. TONT-OUAGA' | t"
+          autocapitalize="characters"
+        />
+      </div>
+
+      <div class="note">
+        <ion-icon name="information-circle-outline" />
+        <span>{{ 'Saisir le code' | t }} · {{ 'ex. TONT-OUAGA' | t }}</span>
+      </div>
+
+      <button type="button" class="cta" [disabled]="!canSubmit()" (click)="submit()">
+        {{ 'Rejoindre' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

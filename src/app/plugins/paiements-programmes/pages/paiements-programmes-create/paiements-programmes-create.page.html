@@ -1,0 +1,63 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/paiements-programmes"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Programmer ce paiement' | t }}</h1>
+      <p>{{ 'schedule.createHint' | t }}</p>
+      <div class="balance">{{ amountLabel() }}</div>
+      @if (beneficiaryLabel() || billerCode()) {
+        <div class="sub">{{ beneficiaryLabel() || billerCode() }}</div>
+      }
+    </header>
+
+    <div class="body">
+      <label class="field">
+        <span>{{ 'Libellé' | t }}</span>
+        <ion-input
+          [ngModel]="label()"
+          (ngModelChange)="onLabelChange($event)"
+          [placeholder]="'Libellé' | t"
+        />
+      </label>
+
+      <div class="label">{{ 'Fréquence' | t }}</div>
+      <div class="freq">
+        @for (f of frequencies; track f) {
+          <button
+            type="button"
+            class="chip"
+            [class.on]="frequency() === f"
+            (click)="setFrequency(f)"
+          >
+            {{ freqLabel(f) }}
+          </button>
+        }
+      </div>
+
+      <label class="field">
+        <span>{{ 'Prochaine exécution' | t }}</span>
+        <ion-input
+          type="date"
+          [ngModel]="nextRunAt()"
+          (ngModelChange)="onNextChange($event)"
+        />
+      </label>
+
+      <button
+        type="button"
+        class="cta"
+        [disabled]="!canSave()"
+        (click)="save()"
+      >
+        {{ 'Enregistrer' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

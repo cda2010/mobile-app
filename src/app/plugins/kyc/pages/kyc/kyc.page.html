@@ -1,0 +1,55 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Mon dossier KYC' | t }}</h1>
+      <p>{{ 'Vérifiez vos informations d’identité.' | t }}</p>
+      <div class="status-row">
+        <span class="status-pill" [class]="store.status()">
+          <ion-icon [name]="statusIcon(store.status())" />
+          {{ statusLabel() | t }}
+        </span>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/kyc-update">
+          <span class="ai"><ion-icon name="create-outline" /></span>
+          <span>{{ 'Mettre à jour' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Statut du dossier' | t }}</div>
+      <div class="info-card">
+        <div class="row">
+          <span>{{ 'Pièce d’identité' | t }}</span>
+          <strong>{{ store.dossier().idType | t }}</strong>
+        </div>
+        <div class="row">
+          <span>{{ 'Numéro de pièce' | t }}</span>
+          <strong>{{ store.dossier().idNumber }}</strong>
+        </div>
+        <div class="row">
+          <span>{{ 'Date d’expiration' | t }}</span>
+          <strong>{{ formatDate(store.dossier().expiryDate) }}</strong>
+        </div>
+        <div class="row">
+          <span>{{ 'Adresse' | t }}</span>
+          <strong>{{ store.dossier().address }}</strong>
+        </div>
+        <div class="row">
+          <span>{{ 'Dernière mise à jour' | t }}</span>
+          <strong>{{ formatDate(store.dossier().lastUpdate) }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,35 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/carte-controles"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Plafonds et limites' | t }}</h1>
+      <p>{{ 'Plafond journalier' | t }}</p>
+      <div class="balance">{{ fcfa(limit()) }}</div>
+      <div class="sub">{{ 'Actuel' | t }} · {{ fcfa(store.state().dailyLimit) }}</div>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Plafond journalier' | t }}</div>
+      <cm-amount-slide
+        [amounts]="store.dailyLimits"
+        [selected]="limit()"
+        (select)="limit.set($event)"
+      />
+
+      <p class="hint">
+        {{ 'Les paiements dépassant ce plafond seront refusés jusqu’à demain.' | t }}
+      </p>
+
+      <button type="button" class="cta" (click)="save()">
+        {{ 'Enregistrer' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

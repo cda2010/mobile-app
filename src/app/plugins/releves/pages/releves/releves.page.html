@@ -1,0 +1,57 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Relevés bancaires' | t }}</h1>
+      <p>{{ 'E-relevés' | t }}</p>
+      <div class="badge">
+        <ion-icon name="document-text-outline" />
+        <span>{{ countLabel() }}</span>
+      </div>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'E-relevés' | t }}</div>
+
+      @if (store.statements().length === 0) {
+        <div class="empty">
+          <ion-icon name="document-outline" />
+          <strong>{{ 'Aucun relevé disponible.' | t }}</strong>
+        </div>
+      } @else {
+        <div class="list">
+          @for (s of store.statements(); track s.id) {
+            <button type="button" class="card" (click)="open(s.id)">
+              <div class="top">
+                <span class="ico"><ion-icon name="calendar-outline" /></span>
+                <div class="titles">
+                  <strong>{{ s.periodLabel }}</strong>
+                  <small>{{ 'Solde final' | t }} · {{ fcfa(s.closing) }}</small>
+                </div>
+                @if (s.pdfReady) {
+                  <span class="pill ok">PDF</span>
+                } @else {
+                  <span class="pill">…</span>
+                }
+              </div>
+              <div class="meta">
+                {{ 'Solde initial' | t }} {{ fcfa(s.opening) }}
+              </div>
+              <div class="foot">
+                <span>{{ 'Voir le détail' | t }}</span>
+                <ion-icon name="chevron-forward" />
+              </div>
+            </button>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</ion-content>

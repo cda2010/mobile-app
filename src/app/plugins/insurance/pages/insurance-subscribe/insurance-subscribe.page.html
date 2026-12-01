@@ -1,0 +1,51 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button
+        type="button"
+        class="back"
+        routerLink="/insurance"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Souscrire' | t }}</h1>
+      <p>{{ 'Choisissez une offre. Prélèvement mensuel sur votre portefeuille.' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Offres disponibles' | t }}</div>
+      <div class="products">
+        @for (p of products; track p.id; let i = $index; let last = $last) {
+          <button
+            type="button"
+            class="product"
+            [class.on]="selected() === i"
+            [class.last]="last"
+            (click)="selected.set(i)"
+          >
+            <span class="pi"><ion-icon [name]="p.icon" /></span>
+            <span class="pt">
+              <strong>{{ p.label | t }}</strong>
+              <small>{{ p.sub | t }}</small>
+            </span>
+            <span class="price"
+              >{{ fcfa(p.premium) }}<small>{{ '/mois' | t }}</small></span
+            >
+          </button>
+        }
+      </div>
+
+      <div class="note">
+        <ion-icon name="information-circle-outline" />
+        <span>{{
+          'Prélèvement automatique le 1er de chaque mois. Résiliable à tout moment.' | t
+        }}</span>
+      </div>
+
+      <button type="button" class="cta" (click)="subscribe()">
+        {{ 'Souscrire' | t }} · {{ fcfa(current().premium) }}{{ '/mois' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

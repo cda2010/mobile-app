@@ -1,0 +1,98 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="top">
+      <h1>{{ 'Ma carte' | t }}</h1>
+      <p>
+        {{
+          'Carte virtuelle adossée à votre portefeuille, utilisable en ligne et sans contact.'
+            | t
+        }}
+      </p>
+    </header>
+
+    <div class="pad">
+      <div class="cm-gradient card-visual">
+        <div class="card-top">
+          <span>{{ 'Carte virtuelle' | t }}</span>
+          <span class="chip"></span>
+        </div>
+        <div class="num">{{ locked() ? '•••• •••• •••• 7712' : '4812  6640  1183  7712' }}</div>
+        <div class="meta">
+          <span>AMINATA TRAORÉ</span>
+          <span>08/29</span>
+          <span>CVV •••</span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat">
+          <div class="sl">{{ 'Dépensé ce mois' | t }}</div>
+          <div class="sv">{{ fcfa(spent) }}</div>
+          <div class="ss">{{ '12 paiements' | t }}</div>
+        </div>
+        <div class="stat">
+          <div class="sl">{{ 'Disponible' | t }}</div>
+          <div class="sv blue">{{ fcfa(cap() - spent) }}</div>
+          <div class="ss">{{ 'Sur le plafond mensuel' | t }}</div>
+        </div>
+      </div>
+
+      <div class="cm-card group">
+        <div class="tog">
+          <span class="ti"><ion-icon name="lock-closed-outline" /></span>
+          <span class="tt"
+            ><strong>{{ 'Bloquer la carte' | t }}</strong
+            ><small>{{ 'Suspend tous les paiements' | t }}</small></span
+          >
+          <ion-toggle [checked]="locked()" (ionChange)="locked.set($event.detail.checked)" />
+        </div>
+        <div class="tog">
+          <span class="ti"><ion-icon name="wifi-outline" /></span>
+          <span class="tt"
+            ><strong>{{ 'Sans contact' | t }}</strong
+            ><small>{{ 'Paiements NFC en magasin' | t }}</small></span
+          >
+          <ion-toggle [checked]="nfc()" (ionChange)="nfc.set($event.detail.checked)" />
+        </div>
+        <div class="tog last">
+          <span class="ti"><ion-icon name="globe-outline" /></span>
+          <span class="tt"
+            ><strong>{{ 'Paiements en ligne' | t }}</strong
+            ><small>{{ 'E-commerce et abonnements' | t }}</small></span
+          >
+          <ion-toggle [checked]="online()" (ionChange)="online.set($event.detail.checked)" />
+        </div>
+      </div>
+
+      <div class="cap-row">
+        <span>{{ 'Plafond de paiement mensuel' | t }}</span>
+        <strong>{{ fcfa(cap()) }}</strong>
+      </div>
+      <input
+        class="range"
+        type="range"
+        min="50000"
+        max="1000000"
+        step="50000"
+        [value]="cap()"
+        (input)="cap.set(+$any($event.target).value)"
+      />
+      <div class="track"><div class="fill" [style.width.%]="usedPct"></div></div>
+      <p class="used">{{ usedLine() }}</p>
+
+      <h3>{{ 'Derniers paiements carte' | t }}</h3>
+      <div class="cm-card group">
+        @for (tx of txs; track tx.name) {
+          <div class="cm-tx-row">
+            <div class="txi"><ion-icon [name]="tx.icon" /></div>
+            <div class="meta2">
+              <strong>{{ tx.name | t }}</strong>
+              <div class="cm-muted">{{ tx.sub | t }}</div>
+            </div>
+            <div class="cm-amount-neg">{{ tx.amount }}</div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</ion-content>

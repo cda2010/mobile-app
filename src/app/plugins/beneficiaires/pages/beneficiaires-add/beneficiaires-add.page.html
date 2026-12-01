@@ -1,0 +1,141 @@
+@if (!isEdit) {
+  @if (!hideHeader) {
+    <ion-header class="ion-no-border" [class.chrome-minimal]="minimalChrome">
+      <ion-toolbar>
+        <ion-buttons slot="start">
+          <cm-journey-back-button
+            defaultHref="/beneficiaires"
+            [inJourney]="started()"
+            (abandon)="abandonJourney()"
+            (restored)="onJourneyRestored($event)"
+          />
+        </ion-buttons>
+        @if (!minimalChrome) {
+          <ion-title>{{ title | t }}</ion-title>
+        }
+      </ion-toolbar>
+    </ion-header>
+  }
+
+  <ion-content [fullscreen]="immersive">
+    <div class="cm-page" [class.cm-page-flush]="immersive">
+      @if (loading()) {
+        <p2-loader [label]="'Ouverture…' | t" />
+      } @else if (!started()) {
+        <p class="ben-error">{{ 'Ajout impossible à démarrer' | t }}</p>
+        <button type="button" class="cta on" (click)="startJourney()">
+          {{ 'Réessayer' | t }}
+        </button>
+      } @else {
+        <p2-journey-renderer
+          #renderer
+          [busy]="busy()"
+          [gatewayScreen]="session.gatewayScreen()"
+          (gatewayFormSubmit)="onGatewayFormSubmit($event)"
+          (confirmOtp)="onConfirmOtp($event)"
+          (done)="onDone()"
+        />
+      }
+    </div>
+  </ion-content>
+} @else {
+  <ion-content [fullscreen]="true">
+    <div class="page">
+      <header class="plain">
+        <button
+          type="button"
+          class="back"
+          routerLink="/beneficiaires"
+          [attr.aria-label]="'Retour' | t"
+        >
+          <ion-icon name="arrow-back" />
+        </button>
+        <h1>{{ title | t }}</h1>
+        <p>{{ 'Mettez à jour les infos du carnet.' | t }}</p>
+      </header>
+
+      @if (loading()) {
+        <div class="body">
+          <p2-loader [label]="'Chargement…' | t" />
+        </div>
+      } @else {
+        <div class="body">
+          <div class="label">{{ 'Nom du bénéficiaire' | t }}</div>
+          <div class="field">
+            <ion-icon name="person-outline" />
+            <ion-input
+              [ngModel]="label()"
+              (ngModelChange)="label.set($event || '')"
+              [placeholder]="'ex. Awa Ouédraogo' | t"
+              autocomplete="name"
+            />
+          </div>
+
+          <div class="label">{{ 'Réseau' | t }}</div>
+          <div class="field">
+            <ion-icon name="wallet-outline" />
+            <ion-input [ngModel]="destinationProvider()" [readonly]="true" />
+          </div>
+
+          @if (phone()) {
+            <div class="label">{{ 'Téléphone' | t }}</div>
+            <div class="field">
+              <ion-icon name="call-outline" />
+              <ion-input
+                type="tel"
+                inputmode="tel"
+                [ngModel]="phone()"
+                (ngModelChange)="phone.set($event || '')"
+              />
+            </div>
+          }
+
+          @if (agencyCode()) {
+            <div class="label">{{ 'Code agence' | t }}</div>
+            <div class="field">
+              <ion-icon name="business-outline" />
+              <ion-input
+                [ngModel]="agencyCode()"
+                (ngModelChange)="agencyCode.set($event || '')"
+              />
+            </div>
+          }
+
+          @if (accountNumber()) {
+            <div class="label">{{ 'N° de compte' | t }}</div>
+            <div class="field">
+              <ion-icon name="card-outline" />
+              <ion-input
+                [ngModel]="accountNumber()"
+                (ngModelChange)="accountNumber.set($event || '')"
+              />
+            </div>
+          }
+
+          <button
+            type="button"
+            class="cta"
+            [disabled]="busy() || !label().trim()"
+            (click)="saveEdit()"
+          >
+            {{ 'Enregistrer' | t }}
+          </button>
+
+          <button type="button" class="cta ghost" (click)="transfer()">
+            <ion-icon name="swap-horizontal-outline" />
+            <span>{{ 'Transférer' | t }}</span>
+          </button>
+          <button
+            type="button"
+            class="cta danger"
+            [disabled]="busy()"
+            (click)="remove()"
+          >
+            <ion-icon name="trash-outline" />
+            <span>{{ 'Supprimer' | t }}</span>
+          </button>
+        </div>
+      }
+    </div>
+  </ion-content>
+}

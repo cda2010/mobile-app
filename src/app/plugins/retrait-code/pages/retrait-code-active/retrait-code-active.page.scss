@@ -1,0 +1,56 @@
+.page { min-height: 100%; background: var(--cm-canvas); }
+.head {
+  padding: calc(1.2rem + env(safe-area-inset-top)) 1.25rem 1.4rem;
+}
+.back {
+  width: 40px; height: 40px; border-radius: 20px; border: 0;
+  background: rgba(255,255,255,0.14); color: #fff;
+  display: grid; place-items: center; font-size: 1.15rem;
+}
+h1 {
+  margin: 1rem 0 0; font-size: 1.55rem; font-weight: 800;
+  letter-spacing: -0.03em; color: #fff;
+}
+.head > p {
+  margin: 0.35rem 0 0; opacity: 0.82; font-weight: 500; font-size: 0.8rem; line-height: 1.4;
+}
+.body { padding: 1.15rem 1.25rem calc(2rem + env(safe-area-inset-bottom)); }
+.list { display: flex; flex-direction: column; gap: 0.85rem; }
+.card {
+  padding: 1.25rem 1.1rem; border-radius: 18px; background: #fff;
+  border: 1px solid var(--cm-line); text-align: center;
+}
+.card.dim { opacity: 0.55; }
+.amount {
+  font-size: 0.82rem; font-weight: 700; color: var(--cm-label);
+}
+.code {
+  margin-top: 0.35rem; font-size: 2.4rem; font-weight: 900;
+  letter-spacing: 0.14em; color: var(--cm-ink);
+}
+.countdown {
+  margin-top: 0.75rem; display: inline-flex; align-items: center; gap: 0.35rem;
+  padding: 0.35rem 0.75rem; border-radius: 999px; background: var(--cm-mint-soft);
+  font-size: 0.78rem; font-weight: 800; color: var(--cm-mint);
+}
+.countdown.warn { background: #fdecea; color: #c62828; }
+.status {
+  margin-top: 0.55rem; font-size: 0.72rem; font-weight: 700; color: var(--cm-faint);
+}
+.empty {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 2rem 1rem; background: #fff; border: 1px solid var(--cm-line); border-radius: 18px;
+}
+.empty ion-icon { font-size: 2rem; color: var(--cm-faint); margin-bottom: 0.75rem; }
+.empty strong { font-size: 0.95rem; font-weight: 800; color: var(--cm-ink); }
+.empty small { margin-top: 0.35rem; font-size: 0.78rem; color: var(--cm-label); }
+.cta-link {
+  margin-top: 1.1rem; display: inline-flex; align-items: center; justify-content: center;
+  height: 48px; padding: 0 1.25rem; border-radius: 14px; text-decoration: none;
+  background: var(--cm-blue); color: var(--cm-on-blue); font-size: 0.92rem; font-weight: 800;
+}
+.link {
+  margin-top: 1.15rem; display: inline-flex; align-items: center; gap: 0.35rem;
+  text-decoration: none; font-size: 0.82rem; font-weight: 800; color: var(--cm-blue);
+}
+.link ion-icon { font-size: 1rem; }

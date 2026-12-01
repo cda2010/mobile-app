@@ -1,0 +1,62 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Aide & support' | t }}</h1>
+      <p>{{ 'Chat support' | t }}</p>
+    </header>
+
+    <div class="faq">
+      <div class="faq-label">{{ 'support.faqLabel' | t }}</div>
+      <div class="faq-chips">
+        @for (item of store.faq; track item.id) {
+          <button type="button" class="faq-chip" (click)="sendFaq(item)">
+            {{ item.question | t }}
+          </button>
+        }
+      </div>
+    </div>
+
+    <div class="chat">
+      @for (msg of store.messages(); track msg.id) {
+        <div class="bubble-wrap" [class.user]="msg.from === 'user'" [class.agent]="msg.from === 'agent'">
+          @if (msg.from === 'agent') {
+            <span class="avatar"><ion-icon name="headset-outline" /></span>
+          }
+          <div class="bubble">
+            <p>{{ msg.text | t }}</p>
+            <small>{{ timeLabel(msg.at) }}</small>
+          </div>
+        </div>
+      }
+      <div #scrollAnchor class="scroll-anchor"></div>
+    </div>
+
+    <footer class="composer">
+      <div class="field">
+        <ion-input
+          [ngModel]="draft()"
+          (ngModelChange)="draft.set($event ?? '')"
+          [placeholder]="'support.placeholder' | t"
+          (keyup.enter)="send()"
+        />
+        <button
+          type="button"
+          class="send"
+          [disabled]="!draft().trim()"
+          (click)="send()"
+          [attr.aria-label]="'Envoyer' | t"
+        >
+          <ion-icon name="send" />
+        </button>
+      </div>
+    </footer>
+  </div>
+</ion-content>

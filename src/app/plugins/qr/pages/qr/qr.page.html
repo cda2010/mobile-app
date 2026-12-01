@@ -1,0 +1,102 @@
+<ion-content [fullscreen]="true">
+  <header class="cm-gradient pattern head">
+    <button
+      type="button"
+      class="back"
+      routerLink="/tabs/home"
+      [attr.aria-label]="'Retour' | t"
+    >
+      <ion-icon name="arrow-back" />
+    </button>
+    <h1>{{ (isScan() ? 'Payer un marchand' : 'Recevoir de l’argent') | t }}</h1>
+    <p>
+      {{
+        (isScan()
+          ? 'Scannez le QR affiché par le marchand, puis saisissez le montant.'
+          : 'Faites scanner ce QR ou partagez votre identifiant pour recevoir un paiement.'
+        ) | t
+      }}
+    </p>
+    <button type="button" class="source" (click)="sheetOpen.set(!sheetOpen())">
+      <ion-icon [name]="acc()?.icon || 'wallet-outline'" class="accent" />
+      <span class="st">
+        <small
+          >{{ (isScan() ? 'Payer depuis' : 'Recevoir sur') | t }} ·
+          {{ acc()?.name || '—' | t }}</small
+        >
+      </span>
+      <ion-icon name="chevron-expand-outline" />
+    </button>
+    <div class="limit"><div [style.width.%]="limitPct()"></div></div>
+    <div class="limit-line">{{ limitLine() }}</div>
+  </header>
+
+  <div class="body">
+    @if (isScan()) {
+      <div class="scan">
+        <div class="frame"></div>
+        <div class="line"></div>
+        <span>{{ 'Alignez le QR du marchand dans le cadre' | t }}</span>
+      </div>
+      <button type="button" class="primary" (click)="onScanned()">
+        <ion-icon name="qr-code-outline" />
+        {{ 'Simuler la lecture' | t }}
+      </button>
+      <button type="button" class="link" routerLink="/tabs/home">
+        {{ 'Saisir le code marchand' | t }}
+      </button>
+    } @else {
+      <div class="qr-card">
+        <svg [attr.width]="190" [attr.height]="190" viewBox="0 0 21 21" class="qr">
+          @for (c of cells; track c.x + '-' + c.y) {
+            <rect [attr.x]="c.x" [attr.y]="c.y" width="1" height="1" fill="#06283A" />
+          }
+          @for (f of finders; track f[0] + '-' + f[1]) {
+            <rect [attr.x]="f[0]" [attr.y]="f[1]" width="7" height="7" fill="#06283A" />
+            <rect [attr.x]="f[0] + 1" [attr.y]="f[1] + 1" width="5" height="5" fill="#fff" />
+            <rect [attr.x]="f[0] + 2" [attr.y]="f[1] + 2" width="3" height="3" fill="#06283A" />
+          }
+        </svg>
+        <div class="id">
+          <small>{{ 'Votre identifiant' | t }}</small>
+          <strong>+226 70 12 34 56</strong>
+        </div>
+      </div>
+      <div class="actions">
+        <button type="button" class="outline" (click)="copied.set(true)">
+          <ion-icon name="copy-outline" />
+          {{ (copied() ? 'Copié' : 'Copier') | t }}
+        </button>
+        <button type="button" class="solid" (click)="onShare()">
+          <ion-icon name="share-outline" />
+          {{ 'Partager' | t }}
+        </button>
+      </div>
+      <button type="button" class="request" routerLink="/tabs/transfer">
+        <ion-icon name="document-text-outline" />
+        {{ 'Demander un montant précis' | t }}
+      </button>
+    }
+  </div>
+
+  @if (sheetOpen()) {
+    <div class="sheet-bg" (click)="sheetOpen.set(false)"></div>
+    <div class="sheet">
+      <h3>{{ (isScan() ? 'Compte à débiter' : 'Compte à créditer') | t }}</h3>
+      @for (a of accounts(); track a.id; let i = $index) {
+        <button
+          type="button"
+          class="sheet-row"
+          [class.on]="acctIndex() === i"
+          (click)="selectAccount(i); sheetOpen.set(false)"
+        >
+          <span class="si"><ion-icon [name]="a.icon" /></span>
+          <span class="stxt">
+            <strong>{{ a.name | t }}</strong>
+            <small>{{ a.sub | t }}</small>
+          </span>
+        </button>
+      }
+    </div>
+  }
+</ion-content>

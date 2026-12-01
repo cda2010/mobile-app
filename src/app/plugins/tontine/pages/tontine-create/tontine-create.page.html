@@ -1,0 +1,57 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button type="button" class="back" routerLink="/tontine" [attr.aria-label]="'Retour' | t">
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Créer une tontine' | t }}</h1>
+      <p>{{ 'Cagnotte partagée entre membres' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Nom de la tontine' | t }}</div>
+      <div class="field">
+        <ion-icon name="people-outline" />
+        <ion-input
+          [ngModel]="name()"
+          (ngModelChange)="name.set($event ?? '')"
+          [placeholder]="'ex. Solidarité famille' | t"
+        />
+      </div>
+
+      <div class="label">{{ 'Montant de la cotisation' | t }}</div>
+      <cm-amount-slide
+        [amounts]="amounts"
+        [selected]="amount()"
+        (select)="amount.set($event)"
+      />
+
+      <div class="label">{{ 'Fréquence' | t }}</div>
+      <div class="chips">
+        @for (f of frequencies; track f) {
+          <button type="button" class="chip" [class.on]="frequency() === f" (click)="frequency.set(f)">
+            {{ f | t }}
+          </button>
+        }
+      </div>
+
+      <div class="label">{{ 'Nombre de membres' | t }}</div>
+      <div class="chips">
+        @for (n of seatsOptions; track n) {
+          <button type="button" class="chip" [class.on]="seats() === n" (click)="seats.set(n)">
+            {{ n }}
+          </button>
+        }
+      </div>
+
+      <div class="note">
+        <ion-icon name="information-circle-outline" />
+        <span>{{ 'Pot du tour' | t }} · {{ fcfa(pot()) }}</span>
+      </div>
+
+      <button type="button" class="cta" [disabled]="!canSubmit()" (click)="submit()">
+        {{ 'Créer' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

@@ -1,0 +1,55 @@
+.page { min-height: 100%; background: var(--cm-canvas); }
+.head {
+  padding: calc(1.2rem + env(safe-area-inset-top)) 1.25rem 1.4rem;
+}
+.back {
+  width: 40px; height: 40px; border-radius: 20px; border: 0;
+  background: rgba(255,255,255,0.14); color: #fff;
+  display: grid; place-items: center; font-size: 1.15rem;
+}
+h1 {
+  margin: 1rem 0 0; font-size: 1.45rem; font-weight: 800;
+  letter-spacing: -0.03em; color: #fff;
+}
+.head > p {
+  margin: 0.35rem 0 0; opacity: 0.82; font-weight: 500; font-size: 0.8rem;
+}
+.balance {
+  margin-top: 1.1rem; font-size: 1.85rem; font-weight: 800; color: #fff;
+  letter-spacing: -0.03em;
+}
+.sub {
+  margin-top: 0.25rem; font-size: 0.78rem; font-weight: 650; color: rgba(255,255,255,0.85);
+}
+.sub .ok { color: var(--cm-accent, #7dffa8); }
+.sub .warn { color: #ffcc80; }
+.body { padding: 1.15rem 1.25rem calc(2rem + env(safe-area-inset-bottom)); }
+.sheet {
+  background: #fff; border: 1px solid var(--cm-line); border-radius: 18px;
+  padding: 0.35rem 1.05rem;
+}
+.kv {
+  display: flex; justify-content: space-between; gap: 1rem;
+  padding: 0.85rem 0; border-bottom: 1px solid var(--cm-line);
+  font-size: 0.86rem;
+}
+.kv.last { border-bottom: 0; }
+.kv span { color: var(--cm-label); font-weight: 650; }
+.kv strong { text-align: right; font-weight: 800; color: var(--cm-ink); }
+.cta {
+  width: 100%; height: 56px; margin-top: 1.25rem; border: 0; border-radius: 16px;
+  background: var(--cm-blue); color: var(--cm-on-blue); font-size: 1.05rem; font-weight: 800;
+  font-family: inherit;
+}
+.paid-banner {
+  margin-top: 1.25rem; display: flex; align-items: center; justify-content: center; gap: 0.55rem;
+  padding: 1rem; border-radius: 14px; background: var(--cm-mint-soft); color: var(--cm-mint);
+  font-size: 0.92rem; font-weight: 800;
+}
+.paid-banner ion-icon { font-size: 1.35rem; }
+.empty-wrap {
+  padding: 3rem 1.5rem; text-align: center; color: var(--cm-label);
+}
+.empty-wrap a {
+  display: inline-block; margin-top: 1rem; font-weight: 800; color: var(--cm-blue);
+}

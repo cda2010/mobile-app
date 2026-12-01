@@ -1,0 +1,47 @@
+/** i18n du plugin `marketplace`. */
+export const MESSAGES = {
+  fr: {
+    'marketplace.count': '{{count}} offres',
+    'marketplace.countOne': '{{count}} offre',
+    'marketplace.buyOk': 'Achat confirmé — {{title}} ({{amount}}).',
+    'marketplace.buyFail': 'Offre introuvable.',
+    'Acheter une offre': 'Acheter une offre',
+    'Achat validé': 'Achat validé',
+    Offre: 'Offre',
+    Marchand: 'Marchand',
+    Catégorie: 'Catégorie',
+    Commerçant: 'Commerçant'
+  },
+  en: {
+    'marketplace.count': '{{count}} offers',
+    'marketplace.countOne': '{{count}} offer',
+    'marketplace.buyOk': 'Purchase confirmed — {{title}} ({{amount}}).',
+    'marketplace.buyFail': 'Offer not found.',
+    'Acheter une offre': 'Buy an offer',
+    'Achat validé': 'Purchase confirmed',
+    Offre: 'Offer',
+    Marchand: 'Merchant',
+    Catégorie: 'Category',
+    Commerçant: 'Merchant',
+    'Ouverture du paiement…': 'Starting payment…',
+    'Paiement impossible à démarrer': 'Unable to start payment',
+    'Choisissez une offre à acheter': 'Choose an offer to buy',
+    'Achat marketplace': 'Marketplace purchase',
+    Marketplace: 'Marketplace',
+    'Boutique partenaires': 'Partner store',
+    Offres: 'Offers',
+    Tout: 'All',
+    Shopping: 'Shopping',
+    Food: 'Food',
+    Voyage: 'Travel',
+    Utilités: 'Utilities',
+    Acheter: 'Buy',
+    Favoris: 'Favorites',
+    'Mes achats': 'My purchases',
+    'Aucun achat pour le moment.': 'No purchases yet.',
+    'Offre introuvable.': 'Offer not found.',
+    'Voir les offres': 'Browse offers',
+    Prix: 'Price',
+    Promo: 'Deal'
+  }
+};

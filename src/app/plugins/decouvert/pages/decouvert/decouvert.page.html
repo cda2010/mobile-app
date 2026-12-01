@@ -1,0 +1,73 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Découvert' | t }}</h1>
+      <p>{{ 'Autorisation totale' | t }} · {{ fcfa(store.state().authorizedLimit) }}</p>
+      <div class="balance">{{ fcfa(store.state().used) }}</div>
+      <div class="sub">{{ 'Utilisé' | t }} · {{ 'decouvert.usage' | t: { pct: store.usagePct() } }}</div>
+      <div class="bar">
+        <div
+          class="fill"
+          [class.warn]="store.isHighUsage()"
+          [style.width.%]="store.usagePct()"
+        ></div>
+      </div>
+    </header>
+
+    <div class="body">
+      @if (store.isHighUsage()) {
+        <div class="alert">
+          <ion-icon name="warning-outline" />
+          <span>{{ 'decouvert.highAlert' | t: { pct: store.usagePct() } }}</span>
+        </div>
+      }
+
+      <div class="gauges">
+        <div class="gauge">
+          <div class="gauge-head">
+            <span>{{ 'Utilisé' | t }}</span>
+            <strong>{{ fcfa(store.state().used) }}</strong>
+          </div>
+          <div class="bar sm">
+            <div class="fill warn" [style.width.%]="store.usagePct()"></div>
+          </div>
+          <small>{{ 'decouvert.usage' | t: { pct: store.usagePct() } }}</small>
+        </div>
+        <div class="gauge">
+          <div class="gauge-head">
+            <span>{{ 'Disponible' | t }}</span>
+            <strong>{{ fcfa(store.state().available) }}</strong>
+          </div>
+          <div class="bar sm">
+            <div class="fill ok" [style.width.%]="store.availablePct()"></div>
+          </div>
+          <small>{{ 'decouvert.available' | t: { pct: store.availablePct() } }}</small>
+        </div>
+      </div>
+
+      <div class="sheet">
+        <div class="kv">
+          <span>{{ 'Autorisation totale' | t }}</span>
+          <strong>{{ fcfa(store.state().authorizedLimit) }}</strong>
+        </div>
+        <div class="kv last">
+          <span>{{ 'Prochaine révision' | t }}</span>
+          <strong>{{ reviewLabel(store.state().nextReviewDate) }}</strong>
+        </div>
+      </div>
+
+      <button type="button" class="cta" (click)="requestIncrease()">
+        <ion-icon name="trending-up-outline" />
+        {{ 'Demander une augmentation' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

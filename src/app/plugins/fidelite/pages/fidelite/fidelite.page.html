@@ -1,0 +1,112 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Programme de fidélité' | t }}</h1>
+      <p>{{ store.programmeNom() || ('Mes points' | t) }}</p>
+      <div class="balance">
+        @if (store.status() === 'loading') {
+          {{ 'Chargement…' | t }}
+        } @else if (store.status() === 'error') {
+          {{ 'Indisponible' | t }}
+        } @else if (store.status() === 'empty') {
+          {{ 'Aucun programme' | t }}
+        } @else {
+          {{ pointsLabel() }}
+        }
+      </div>
+      @if (store.status() === 'ready') {
+        <div class="tier-row">
+          <span class="tier-pill">
+            <ion-icon [name]="store.tier().icon" />
+            {{ store.tier().label | t }}
+          </span>
+          <span class="next">{{ nextLabel() }}</span>
+        </div>
+        <div class="bar">
+          <div class="fill" [style.width.%]="store.progressToNext()"></div>
+        </div>
+      }
+    </header>
+
+    <div class="body">
+      <div class="actions">
+        <a class="act" routerLink="/fidelite-rewards">
+          <span class="ai"><ion-icon name="gift-outline" /></span>
+          <span>{{ 'Récompenses' | t }}</span>
+        </a>
+        <a class="act" routerLink="/fidelite-history">
+          <span class="ai"><ion-icon name="time-outline" /></span>
+          <span>{{ 'Historique' | t }}</span>
+        </a>
+      </div>
+
+      <div class="label">{{ 'Avantages' | t }} · {{ store.tier().label | t }}</div>
+      <ul class="perks">
+        @for (p of store.tier().perks; track p) {
+          <li>
+            <ion-icon name="checkmark-circle" />
+            <span>{{ p }}</span>
+          </li>
+        }
+      </ul>
+
+      <div class="label">{{ 'Comment gagner' | t }}</div>
+      <p class="hint">
+        {{
+          'Payez, transférez, réglez vos factures — chaque opération vous rapporte des points.'
+            | t
+        }}
+      </p>
+      @if (store.status() === 'ready') {
+        <div class="label">{{ 'Parrainage' | t }}</div>
+        @if (store.referralCode(); as code) {
+          <p class="code">{{ code }}</p>
+        }
+        <button type="button" class="demo" [disabled]="busy()" (click)="obtenirCode()">
+          <ion-icon name="people-outline" />
+          {{ 'Obtenir mon code' | t }}
+        </button>
+        <div class="join">
+          <input
+            [value]="filleulCode()"
+            (input)="onCodeInput($event)"
+            [attr.placeholder]="'Code reçu' | t"
+            [attr.aria-label]="'Code reçu' | t"
+            autocapitalize="characters"
+          />
+          <button type="button" [disabled]="busy() || !filleulCode().trim()" (click)="accepterCode()">
+            {{ 'Utiliser' | t }}
+          </button>
+        </div>
+      }
+
+      <div class="label hist">{{ 'Historique' | t }}</div>
+      @if (recent().length === 0) {
+        <p class="empty">{{ 'Aucun mouvement.' | t }}</p>
+      } @else {
+        <div class="hist-list">
+          @for (m of recent(); track m.id) {
+            <div class="hist-row">
+              <div>
+                <strong>{{ m.label | t }}</strong>
+                <small>{{ timeLabel(m.at) }}</small>
+              </div>
+              <span class="pts" [class.earn]="m.points > 0" [class.burn]="m.points < 0">
+                {{ formatPts(m.points) }}
+              </span>
+            </div>
+          }
+        </div>
+        <a class="more" routerLink="/fidelite-history">{{ 'Voir l’historique' | t }}</a>
+      }
+    </div>
+  </div>
+</ion-content>

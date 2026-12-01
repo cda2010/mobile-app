@@ -1,0 +1,38 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/placements-detail"
+        [queryParams]="fund() ? { id: fund()!.id } : {}"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Souscription OPCVM' | t }}</h1>
+      @if (fund(); as f) {
+        <p>{{ f.name | t }}</p>
+      }
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Montant à investir' | t }}</div>
+      <cm-amount-slide
+        [amounts]="amounts"
+        [selected]="amount()"
+        (select)="amount.set($event)"
+      />
+
+      @if (fund(); as f) {
+        <p class="hint">
+          {{ 'Montant minimum' | t }} · {{ fcfa(f.minAmount) }}
+        </p>
+      }
+
+      <button type="button" class="cta" [disabled]="!canSubmit()" (click)="submit()">
+        {{ 'Confirmer la souscription' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

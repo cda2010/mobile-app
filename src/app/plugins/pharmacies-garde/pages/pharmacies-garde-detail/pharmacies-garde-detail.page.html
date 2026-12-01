@@ -1,0 +1,81 @@
+<ion-content [fullscreen]="true">
+  @if (pharmacy(); as ph) {
+    <div class="page">
+      <header class="cm-gradient pattern head">
+        <button
+          type="button"
+          class="back"
+          routerLink="/pharmacies-garde"
+          [attr.aria-label]="'Retour' | t"
+        >
+          <ion-icon name="arrow-back" />
+        </button>
+        <h1>{{ ph.name }}</h1>
+        <p>{{ ph.district }} · {{ ph.city }}</p>
+        <div class="sub">
+          <span [class.ok]="ph.onDuty" [class.off]="!ph.onDuty">
+            {{ dutyStatus(ph.onDuty) }}
+          </span>
+          <span class="sep">·</span>
+          <span>{{ dutyLabel() | t }}</span>
+        </div>
+      </header>
+
+      <div class="body">
+        <div class="sheet">
+          <div class="kv">
+            <span>{{ 'Adresse' | t }}</span>
+            <strong>{{ ph.address }}</strong>
+          </div>
+          <div class="kv">
+            <span>{{ 'Ville' | t }}</span>
+            <strong>{{ ph.city }}</strong>
+          </div>
+          <div class="kv">
+            <span>{{ 'Quartier' | t }}</span>
+            <strong>{{ ph.district }}</strong>
+          </div>
+          <div class="kv">
+            <span>{{ 'Téléphone' | t }}</span>
+            <strong>{{ ph.phone }}</strong>
+          </div>
+          <div class="kv" [class.last]="ph.lat == null">
+            <span>{{ 'Horaires' | t }}</span>
+            <strong>{{ openUntil(ph.openUntil) }}</strong>
+          </div>
+          @if (ph.lat != null && ph.lng != null) {
+            <div class="kv last">
+              <span>GPS</span>
+              <strong>{{ ph.lat }}, {{ ph.lng }}</strong>
+            </div>
+          }
+        </div>
+
+        @if (ph.services.length) {
+          <div class="label">{{ 'Services' | t }}</div>
+          <div class="services">
+            @for (svc of ph.services; track svc) {
+              <span class="svc">{{ svc }}</span>
+            }
+          </div>
+        }
+
+        <div class="actions">
+          <button type="button" class="cta secondary" [disabled]="!telHref()" (click)="call()">
+            <ion-icon name="call-outline" />
+            {{ 'Appeler' | t }}
+          </button>
+          <button type="button" class="cta" [disabled]="!routeUrl()" (click)="showRoute()">
+            <ion-icon name="navigate-outline" />
+            {{ 'Itinéraire' | t }}
+          </button>
+        </div>
+      </div>
+    </div>
+  } @else {
+    <div class="empty-wrap">
+      <p>{{ 'Aucune pharmacie trouvée.' | t }}</p>
+      <a routerLink="/pharmacies-garde">{{ 'Pharmacies de garde' | t }}</a>
+    </div>
+  }
+</ion-content>

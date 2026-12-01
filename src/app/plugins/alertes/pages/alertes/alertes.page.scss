@@ -1,0 +1,98 @@
+.page { min-height: 100%; background: var(--cm-canvas); }
+.head {
+  padding: calc(1.2rem + env(safe-area-inset-top)) 1.25rem 1.4rem;
+}
+.back {
+  width: 40px; height: 40px; border-radius: 20px; border: 0;
+  background: rgba(255,255,255,0.14); color: #fff;
+  display: grid; place-items: center; font-size: 1.15rem;
+}
+h1 {
+  margin: 1rem 0 0; font-size: 1.55rem; font-weight: 800;
+  letter-spacing: -0.03em; color: #fff;
+}
+.head > p {
+  margin: 0.35rem 0 0; opacity: 0.82; font-weight: 500; font-size: 0.8rem;
+}
+.stats { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-top: 1rem; }
+.badge {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.4rem 0.75rem; border-radius: 999px; background: rgba(255,255,255,0.16);
+  font-size: 0.72rem; font-weight: 800; color: #fff;
+}
+.badge.warn { background: rgba(255,193,7,0.25); }
+.badge ion-icon { font-size: 0.95rem; color: var(--cm-accent); }
+.body { padding: 1.15rem 1.25rem calc(2rem + env(safe-area-inset-bottom)); }
+.label {
+  margin: 0 0 0.55rem; font-size: 0.72rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--cm-label);
+}
+.label.notifs { margin-top: 1.5rem; }
+.rules { display: flex; flex-direction: column; gap: 0.65rem; }
+.rule-card {
+  padding: 1rem; border-radius: 18px; background: #fff;
+  border: 1px solid var(--cm-line);
+}
+.rule-top {
+  display: flex; align-items: center; gap: 0.75rem;
+}
+.ico {
+  width: 40px; height: 40px; border-radius: 14px; flex: none;
+  background: var(--cm-canvas); color: var(--cm-blue);
+  display: grid; place-items: center; font-size: 1.2rem;
+}
+.titles { flex: 1; min-width: 0; }
+.titles strong {
+  display: block; font-size: 0.95rem; font-weight: 800; color: var(--cm-ink);
+}
+.titles small {
+  display: block; margin-top: 0.1rem; font-size: 0.72rem; font-weight: 650; color: var(--cm-label);
+}
+.thresh-btn {
+  display: inline-flex; align-items: center; gap: 0.35rem;
+  margin-top: 0.65rem; padding: 0.35rem 0.65rem; border-radius: 999px;
+  border: 1px solid var(--cm-line); background: var(--cm-canvas);
+  font-size: 0.72rem; font-weight: 700; color: var(--cm-ink); font-family: inherit;
+}
+.thresh-chips {
+  display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.55rem;
+}
+.chip {
+  min-height: 34px; padding: 0.35rem 0.7rem; border-radius: 999px;
+  border: 1.5px solid var(--cm-line); background: #fff;
+  font-size: 0.75rem; font-weight: 800; color: var(--cm-ink); font-family: inherit;
+}
+.chip.on { border-color: var(--cm-blue); background: var(--cm-blue); color: var(--cm-on-blue); }
+.notif-list { display: flex; flex-direction: column; gap: 0.55rem; }
+.notif {
+  display: flex; align-items: flex-start; gap: 0.75rem;
+  width: 100%; text-align: left; padding: 0.95rem 1rem;
+  border-radius: 16px; background: #fff; border: 1px solid var(--cm-line);
+  color: inherit; font-family: inherit;
+}
+.notif.unread { border-color: var(--cm-blue); background: #f8fbff; }
+.n-ico {
+  width: 36px; height: 36px; border-radius: 12px; flex: none;
+  background: var(--cm-canvas); color: var(--cm-blue);
+  display: grid; place-items: center; font-size: 1.05rem;
+}
+.n-body { flex: 1; min-width: 0; }
+.n-body strong {
+  display: block; font-size: 0.88rem; font-weight: 800; color: var(--cm-ink);
+}
+.n-body p {
+  margin: 0.2rem 0 0; font-size: 0.78rem; font-weight: 600; color: var(--cm-label); line-height: 1.4;
+}
+.n-body small {
+  display: block; margin-top: 0.25rem; font-size: 0.68rem; font-weight: 650; color: var(--cm-faint);
+}
+.dot {
+  width: 8px; height: 8px; border-radius: 50%; flex: none;
+  background: var(--cm-blue); margin-top: 0.35rem;
+}
+.empty {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  padding: 2rem 1rem; background: #fff; border: 1px solid var(--cm-line); border-radius: 18px;
+}
+.empty ion-icon { font-size: 2rem; color: var(--cm-faint); margin-bottom: 0.75rem; }
+.empty strong { font-size: 0.95rem; font-weight: 800; color: var(--cm-ink); }

@@ -1,0 +1,46 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="cm-gradient pattern head">
+      <button
+        type="button"
+        class="back"
+        routerLink="/tabs/services"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Plafonds carte' | t }}</h1>
+      <p>{{ 'Définissez vos plafonds par canal de paiement.' | t }}</p>
+      <div class="balance">{{ fcfa(draft().dailyTotal) }}</div>
+      <div class="sub">{{ 'Plafond journalier' | t }}</div>
+    </header>
+
+    <div class="body">
+      @for (ch of channels; track ch) {
+        <section class="section">
+          <div class="section-head">
+            <strong>{{ channelLabel(ch) | t }}</strong>
+            <span>{{ fcfa(draft()[ch]) }}</span>
+          </div>
+          <p class="hint">{{ channelHint(ch) | t }}</p>
+          <div class="chips">
+            @for (amt of store.amountOptions; track amt) {
+              <button
+                type="button"
+                class="chip"
+                [class.on]="draft()[ch] === amt"
+                (click)="setChannel(ch, amt)"
+              >
+                {{ fcfa(amt) }}
+              </button>
+            }
+          </div>
+        </section>
+      }
+
+      <button type="button" class="cta" (click)="save()">
+        {{ 'Enregistrer' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>

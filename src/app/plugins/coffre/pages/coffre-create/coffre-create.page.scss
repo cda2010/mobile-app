@@ -1,0 +1,38 @@
+.page { min-height: 100%; background: var(--cm-canvas); }
+.plain {
+  padding: calc(1.2rem + env(safe-area-inset-top)) 1.25rem 1.35rem;
+  background: #fff;
+}
+.back {
+  width: 40px; height: 40px; border-radius: 20px; border: 1px solid var(--cm-line);
+  background: #fff; color: var(--cm-ink); display: grid; place-items: center; font-size: 1.15rem;
+}
+h1 {
+  margin: 1rem 0 0; font-size: 1.85rem; font-weight: 800;
+  letter-spacing: -0.03em; color: var(--cm-ink);
+}
+p { margin: 0.4rem 0 0; font-size: 0.82rem; font-weight: 500; color: var(--cm-faint); line-height: 1.45; }
+.body { padding: 0.35rem 1.25rem calc(2rem + env(safe-area-inset-bottom)); }
+.label {
+  margin: 0.85rem 0 0.55rem; font-size: 0.72rem; font-weight: 800;
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--cm-label);
+}
+.field {
+  display: flex; align-items: center; gap: 0.65rem;
+  padding: 0.35rem 0.9rem; min-height: 52px; border-radius: 14px;
+  background: #fff; border: 1px solid var(--cm-line);
+}
+.field ion-icon { color: var(--cm-faint); font-size: 1.2rem; flex: none; }
+.field ion-input { flex: 1; --padding-start: 0; --padding-end: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.chip {
+  min-height: 40px; padding: 0.45rem 0.85rem; border-radius: 999px;
+  border: 1.5px solid var(--cm-line); background: #fff;
+  font-size: 0.82rem; font-weight: 800; color: var(--cm-ink);
+}
+.chip.on { border-color: var(--cm-blue); background: var(--cm-blue); color: var(--cm-on-blue); }
+.cta {
+  width: 100%; height: 56px; margin-top: 1.25rem; border: 0; border-radius: 16px;
+  background: var(--cm-blue); color: var(--cm-on-blue); font-size: 1.05rem; font-weight: 800;
+}
+.cta:disabled { background: var(--cm-line); color: var(--cm-faint); }

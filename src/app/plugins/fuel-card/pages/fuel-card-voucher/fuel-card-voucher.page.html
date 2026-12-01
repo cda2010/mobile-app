@@ -1,0 +1,83 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button
+        type="button"
+        class="back"
+        routerLink="/fuel-card"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Créer un voucher' | t }}</h1>
+      <p>{{ 'Débitée sur la carte sélectionnée' | t }}</p>
+    </header>
+
+    <div class="body">
+      @if (store.cards().length === 0) {
+        <div class="empty">
+          <strong>{{ 'Aucune carte pour le moment.' | t }}</strong>
+          <a class="link" routerLink="/fuel-card-add">{{ 'Ajouter une carte' | t }}</a>
+        </div>
+      } @else if (!code()) {
+        <div class="label">{{ 'Choisissez une carte' | t }}</div>
+        <div class="products">
+          @for (c of store.cards(); track c.id; let last = $last) {
+            <button
+              type="button"
+              class="product"
+              [class.on]="store.isSelected(c.id)"
+              [class.last]="last"
+              (click)="store.select(c.id)"
+            >
+              <span class="pi"><ion-icon name="flame-outline" /></span>
+              <span class="pt">
+                <strong>{{ c.label | t }} · •••• {{ c.last4 }}</strong>
+                <small>{{ 'Solde' | t }} {{ fcfa(c.balance) }}</small>
+              </span>
+            </button>
+          }
+        </div>
+
+        <div class="label">{{ 'Montant du voucher' | t }}</div>
+        <cm-amount-slide
+          [amounts]="amounts"
+          [selected]="amount()"
+          (select)="amount.set($event)"
+        />
+
+        @if (error()) {
+          <div class="err">{{ error() | t }}</div>
+        }
+
+        <div class="note">
+          <ion-icon name="information-circle-outline" />
+          <span>{{ 'Valable 48 h en station partenaire.' | t }}</span>
+        </div>
+
+        <button type="button" class="cta" [disabled]="!canCreate()" (click)="create()">
+          {{ 'Créer un voucher' | t }} · {{ fcfa(amount()) }}
+        </button>
+      } @else {
+        <div class="voucher">
+          <div class="vk">{{ 'Code voucher' | t }}</div>
+          <div class="vc">{{ code() }}</div>
+          <div class="va">{{ fcfa(amount()) }}</div>
+          <p>{{ 'Valable 48 h en station partenaire.' | t }}</p>
+        </div>
+
+        <button type="button" class="cta" (click)="share()">
+          <ion-icon name="share-outline" />
+          {{ 'Partager le voucher' | t }}
+        </button>
+        <button type="button" class="ghost" (click)="copy()">
+          <ion-icon name="copy-outline" />
+          {{ 'Copier le code' | t }}
+        </button>
+        <button type="button" class="ghost soft" (click)="reset()">
+          {{ 'Créer un voucher' | t }}
+        </button>
+      }
+    </div>
+  </div>
+</ion-content>

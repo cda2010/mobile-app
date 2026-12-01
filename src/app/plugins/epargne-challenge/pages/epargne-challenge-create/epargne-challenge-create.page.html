@@ -1,0 +1,53 @@
+<ion-content [fullscreen]="true">
+  <div class="page">
+    <header class="plain">
+      <button
+        type="button"
+        class="back"
+        routerLink="/epargne-challenge"
+        [attr.aria-label]="'Retour' | t"
+      >
+        <ion-icon name="arrow-back" />
+      </button>
+      <h1>{{ 'Créer un défi' | t }}</h1>
+      <p>{{ 'Lancez votre premier défi d’épargne.' | t }}</p>
+    </header>
+
+    <div class="body">
+      <div class="label">{{ 'Titre' | t }}</div>
+      <div class="field">
+        <ion-icon name="flag-outline" />
+        <ion-input
+          [ngModel]="title()"
+          (ngModelChange)="title.set($event ?? '')"
+          [placeholder]="'ex. Vacances' | t"
+        />
+      </div>
+
+      <div class="label">{{ 'Objectif' | t }}</div>
+      <cm-amount-slide
+        [amounts]="targets"
+        [selected]="targetAmount()"
+        (select)="targetAmount.set($event)"
+      />
+
+      <div class="label">{{ 'Durée' | t }}</div>
+      <div class="chips">
+        @for (d of durations; track d) {
+          <button
+            type="button"
+            class="chip"
+            [class.on]="daysTotal() === d"
+            (click)="daysTotal.set(d)"
+          >
+            {{ d }} {{ 'jours' | t }}
+          </button>
+        }
+      </div>
+
+      <button type="button" class="cta" [disabled]="!canSubmit()" (click)="submit()">
+        {{ 'Créer' | t }}
+      </button>
+    </div>
+  </div>
+</ion-content>
